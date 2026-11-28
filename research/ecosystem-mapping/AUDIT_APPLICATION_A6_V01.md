@@ -1,0 +1,31 @@
+# A6 — Recette interne et sécurité, premier passage V01
+
+Statut : audit statique partiel, A6 non clôturée. SHA applicatif 3b00f41168b7f227f0d9aec11b0faab6dcc6df30. Autorisation du porteur de lancer A6 ; aucun accord de publication ni d'admission réelle déduit. Aucun test actif en production, aucune modification applicative, aucun secret extrait, aucun scan historique ou CVE exécuté. Inventaire Git récursif non tronqué et lecture ciblée des fichiers ci-dessous. Les résultats de la recette A5 sont repris comme preuves antérieures, pas comme nouveaux essais A6.
+
+## Constats à traiter
+| ID | Priorité proposée | Constat et preuve | Suite |
+|---|---|---|---|
+| SEC-01 | Haute si panneau exposé | experimental_entry.py:23–41 et experimental_decision_ui.py:112–143 : flag serveur et confirmation contextuelle; experimental_real_admission.py:146–165 : pin SHA, pas authentification. Aucun accès public non autorisé démontré. | Garder désactivé en public, éprouver isolation/authentification effective avant tout usage réel. |
+| SEC-03 | Moyenne préventive | .gitignore:1–10 : pas d'exclusion explicite .env/secrets.toml. Aucun fichier correspondant aux motifs .env*, secrets.toml, id_rsa/id_ed25519, *.pem/*.p12/*.key trouvé dans l'arbre à ce SHA. Ce n'est pas un scan des contenus ou de l'historique. | Scan redacted de l'ensemble des références accessibles puis règles d'exclusion ciblées. |
+| SEC-08 | Moyenne, intégrité du classement | feedback.py:25–45 : déduplication par dictionnaire de session; pages/4_Technologies_Reelles.py:32–47,166–168 : agrégation utilisée dans recommandation historique; real_catalog.py:144–145 : bonus borné à ±6 points avant saturation, match_pending_tools:69–70 tri par votes. Risque de contributions répétées entre sessions, non établi comme attaque réelle. Aucune altération du cadre scientifique ni de l'admission expérimentale établie. | Vérifier sur deux sessions isolées avec stockage temporaire; proposer séparation avis communautaires et rang scientifique, sans changer la version stable. |
+| SEC-08b | À vérifier | experimental_decision_ui.py:143 : clé checkbox constante; si le dossier change pendant une session, vérifier réinitialisation de la confirmation. Aucun contournement démontré. | Tester changement de contexte/pin, consentement explicite lié au dossier. |
+
+## Matrice initiale des douze domaines
+| Domaine | État | Éléments examinés et preuve manquante |
+|---|---|---|
+| SEC-01 | FINDING_CONDITIONAL | Séparation par défaut et pin testés A5; contrôle d'accès effectif non établi. |
+| SEC-02 | NEEDS_CHECK | Session déclarée dans pages et session_context.py; isolement intersession et caches à éprouver. |
+| SEC-03 | FINDING_PREVENTIVE | Arbre courant sans candidats nommés selon motifs ciblés; historique/contenu non scannés. |
+| SEC-04 | NEEDS_CHECK | Versions épinglées; public-web-demo.yml:12–25 installe et teste; audit dépendances et permissions CI non exécutés. |
+| SEC-05 | CONTROL_PRESENT | teacher_workbooks.py:76–119 limites 10 MiB/150 MiB/100 entrées, macros/liens/formules rejetés; teaching_photos.py:5–24 JPEG/PNG, 5 MiB/20 Mpx et réencodage; formative_backup.py:46–67 taille/schéma. Autres entrées et essais spécifiques à couvrir. |
+| SEC-06 | CONTROL_PRESENT | teacher_workbooks.py:38–46 force chaînes XLSX en texte; report_xlsx:213–234 convertit colonnes numériques explicites. longitudinal.py:13–40 codes alphanumériques, date, valeur finie, unité du registre; export_long_csv:56–61 écrit directement les lignes. Vérifier provenance de toutes les valeurs et autres exports, pas de vulnérabilité CSV confirmée. |
+| SEC-07 | NEEDS_CHECK | Requêtes paramétrées du registre déjà relevées; audit des identifiants, HTML et chemins non exhaustif. |
+| SEC-08 | FINDING_RISK | A5 18/18 et 5 empreintes OK; risques d'intégrité des avis historiques et changement de contexte ci-dessus. |
+| SEC-09 | NEEDS_CHECK | Certaines bornes fichiers et lignes présentes; budgets de calcul, entrées pathologiques et concurrence non éprouvés. |
+| SEC-10 | NEEDS_CHECK | Documentation confidentialité existante; traitement effectif photos, dictée, logs, hébergement à vérifier. |
+| SEC-11 | CONTROL_PRESENT | tests/test_teacher_workbooks.py:24–69 comprend roundtrip, formule rejetée, format; recette A6 de restauration à exécuter. |
+| SEC-12 | BLOCKED | A6 non achevée, pas de publication autorisée. |
+
+Aucune notation globale de sécurité. CONTROL_PRESENT signifie contrôle observé dans le code, pas preuve d'efficacité globale. Priorités provisoires à confirmer par tests locaux et scénario de déploiement. Aucune vulnérabilité critique confirmée, aucune absence de vulnérabilités revendiquée. Les vérifications utilisent des données construites, sans noms ni secrets. Prochain bloc : audit historique et dépendances à date, vérification isolée de deux sessions, tests d'import/export et d'intégrité; corrections ciblées seulement après présentation des constats et accord selon gouvernance.
+
+Références : [plan A6](PLAN_AUDIT_SECURITE_A6_V01.md), [OWASP ASVS](https://owasp.org/projects/ASVS/), [OWASP File Upload](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html), [pip-audit](https://github.com/pypa/pip-audit), [recette A5](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46192062868).

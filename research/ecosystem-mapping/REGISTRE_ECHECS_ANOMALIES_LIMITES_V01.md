@@ -89,3 +89,5 @@ RET-020 — CLOS au périmètre recette automatisée : 18/18, 5/5 empreintes fin
 A6 : risques SEC-01/03/08 consignés dans AUDIT_APPLICATION_A6_V01.md ; constat conditionnel/préventif ou risque de classement, pas de vulnérabilité exploitée démontrée. Tests et décisions à venir.
 
 RET-021 — erreur harnais A6 import longitudinal (PYTHONPATH absent), deux suites non exécutées. Retest corrigé lancé. SEC-04 — avis dépendances confirmés par scanner, candidat à tester, pas de correction confirmée. Voir AUDIT_A6_SCANS_V01.json.
+
+RET-021 — CLOS au périmètre harnais ciblé : 49/49 tests réussis après correction PYTHONPATH. RET-022 — deux assertions Vega-Lite en échec dans chacun des environnements candidats ; changement de type amont identifié, retest requis, pas de correction confirmée. SEC-04 — scan candidat sans avis connu selon logs, adoption non réalisée. Voir AUDIT_A6_CANDIDATE_DEPENDENCIES_V01.json.

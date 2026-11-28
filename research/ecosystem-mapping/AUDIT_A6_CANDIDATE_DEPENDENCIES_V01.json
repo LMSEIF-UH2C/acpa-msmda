@@ -1,0 +1,148 @@
+{
+  "date": "2026-11-28",
+  "status": "CANDIDATE_SECURITY_SCAN_PASS_REGRESSION_FAIL",
+  "source_commit": "523c00c3ba2aa8f9a2850ceef6c7c6a83dc70c7b",
+  "candidate": {
+    "pillow": "13.0.0",
+    "streamlit": "1.67.0",
+    "requirements_unchanged": true,
+    "environments": [
+      {
+        "python": "3.12",
+        "install": "success",
+        "pip_check": "success",
+        "requirements_hash": "OK",
+        "tests": 321,
+        "failures": 2,
+        "scan": "No known vulnerabilities found",
+        "artifact": 15284450264,
+        "reported_sha256": "db548cd53259c012f53fcb2f5108f2430e4c9795ae07ff49e9447a49ef8f7a21"
+      },
+      {
+        "python": "3.14",
+        "install": "success",
+        "pip_check": "success",
+        "requirements_hash": "OK",
+        "tests": 321,
+        "failures": 2,
+        "scan": "No known vulnerabilities found",
+        "artifact": 15283504912,
+        "reported_sha256": "0210db60d1c95caad886c8e1b4523eed5e9d4a9ab7c0e262d644912bcce9cfbf"
+      }
+    ],
+    "failed_tests": [
+      "test_lab_results.Page.test_no_raw_json_by_default",
+      "test_lab_runtime.LabRuntimeTests.test_longitudinal_render_and_fallback"
+    ],
+    "observed_failure": "asserted number of arrow_vega_lite_chart elements 0",
+    "upstream_evidence": [
+      "https://github.com/streamlit/streamlit/blob/1.52.0/lib/streamlit/elements/vega_charts.py",
+      "https://github.com/streamlit/streamlit/blob/1.67.0/lib/streamlit/elements/vega_charts.py"
+    ],
+    "hypothesis": "Streamlit renamed enqueue type arrow_vega_lite_chart to vega_lite_chart; documented by source. Retest necessary, rendering not yet independently proven.",
+    "scan_scope": "pip-audit resolved freeze, log reviewed; artifacts not downloaded and exact audited coverage not independently reconstructed in this pass."
+  },
+  "isolated_baseline": {
+    "run": 46196838220,
+    "isolated_tests": "success",
+    "session_context": "PASS_BOUNDED",
+    "feedback_aggregate": 2,
+    "focused_tests": {
+      "teacher_workbooks": 9,
+      "teaching_photos": 2,
+      "longitudinal": 6,
+      "journal_backup": 4,
+      "experimental_ecosystem": 28,
+      "total": 49
+    },
+    "artifact": 15283238820,
+    "reported_sha256": "00ab0dcf9a23c847c0feaa2194f499b79184091e93748ea8b666d4c2f3e2aeda",
+    "baseline_scan": "failure; baseline dependencies unchanged"
+  },
+  "retest": {
+    "commit": "fe765d1d6b63184bb939b0e8e58d33d40f743877",
+    "changes": "Two chart-count assertions accept both upstream chart types, same minimum counts; candidate workflow repeats full tests, scan and dual-entry/internal-panel browser suites under both Python versions.",
+    "runs": [
+      {
+        "id": 46198569253,
+        "name": "Tests ACPA MSMDA",
+        "status": "in_progress",
+        "conclusion": null,
+        "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46198569253"
+      },
+      {
+        "id": 46198569223,
+        "name": "Mobile navigation REC-Y002",
+        "status": "in_progress",
+        "conclusion": null,
+        "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46198569223"
+      },
+      {
+        "id": 46198569224,
+        "name": "Public web demo",
+        "status": "in_progress",
+        "conclusion": null,
+        "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46198569224"
+      },
+      {
+        "id": 46198569220,
+        "name": "Independent R validation",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46198569220"
+      },
+      {
+        "id": 46198564440,
+        "name": "A6 candidate dependency upgrade",
+        "status": "in_progress",
+        "conclusion": null,
+        "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46198564440"
+      }
+    ]
+  },
+  "previous_runs": [
+    {
+      "id": 46196842215,
+      "name": "Independent R validation",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46196842215"
+    },
+    {
+      "id": 46196842184,
+      "name": "Tests ACPA MSMDA",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46196842184"
+    },
+    {
+      "id": 46196842194,
+      "name": "Public web demo",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46196842194"
+    },
+    {
+      "id": 46196842191,
+      "name": "Mobile navigation REC-Y002",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46196842191"
+    },
+    {
+      "id": 46196838220,
+      "name": "A6 isolated security verification",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46196838220"
+    },
+    {
+      "id": 46196838316,
+      "name": "A6 candidate dependency upgrade",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46196838316"
+    }
+  ],
+  "limits": "No dependency adoption, no business logic or production change; browser retest pending; no certification, no real admission."
+}

@@ -48,3 +48,12 @@ A6 résultats 46195713403 : 4/4 régressions générales réussies, job scans FA
 - [Public web demo](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46196842194) — in_progress/pending
 - [A6 candidate dependency upgrade](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46196838316) — in_progress/pending
 - [A6 isolated security verification](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46196838220) — completed/failure
+
+## Candidat de mise à niveau : deuxième passage
+A6 : run 46196838316, candidat Pillow13.0.0/Streamlit1.67.0 installé avec pip check réussi et requirements originaux intacts sous Python3.12/3.14. pip-audit annonce No known vulnerabilities found sur les deux freezes résolus (logs relus; artefacts et couverture exacte non revérifiés ici). Régressions 319/321 chacune, 638/642 exécutions; deux échecs identiques sur comptage de graphiques Lab. Source officielle Streamlit confirme changement de type enqueue arrow_vega_lite_chart (1.52) vers vega_lite_chart (1.67); hypothèse du harnais à confirmer par retest, pas preuve de rendu réel. RET-022 : tests acceptent les deux types, seuils graphiques inchangés; commit fe765d1d6b63184bb939b0e8e58d33d40f743877 modifie seulement deux fichiers de tests et workflow candidat, ajoute parcours navigateur A2/A5 dans chaque environnement (Chromium/WebKit, FR/AR/EN, preuve d'intégrité), versions non adoptées. RET-021 : job isolé du run 46196838220 réussi, 49/49 tests ciblés (9 Excel,2 photo,6 longitudinal,4 journal,28 moteur expérimental), deux AppTest contexte borné et déduplication votes par session observée; scan baseline reste en échec. Quatre régressions générales réussies au SHA précédent. Voir AUDIT_A6_CANDIDATE_DEPENDENCIES_V01.json. Aucun changement moteur ni requirements ni main; A6 ouverte, aucune admission réelle ni publication.
+
+- [Tests ACPA MSMDA](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46198569253) — in_progress/pending
+- [Mobile navigation REC-Y002](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46198569223) — in_progress/pending
+- [Public web demo](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46198569224) — in_progress/pending
+- [Independent R validation](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46198569220) — completed/success
+- [A6 candidate dependency upgrade](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46198564440) — in_progress/pending

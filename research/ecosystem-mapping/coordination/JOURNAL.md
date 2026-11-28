@@ -114,3 +114,5 @@
 | 2026-11-28 | interactive_assistant | INT-APP-A6-0021 | Scans et tests isolés | Workflow et deux scripts ajoutés; aucun succès présumé | [Commit](https://github.com/LMSEIF-UH2C/acpa-msmda/commit/5750a31ae63e686dc22154ba4828181b1634ed53) | Lire résultats |
 
 | 2026-11-28 | interactive_assistant | INT-APP-A6-0021 | Résultats scans + candidat | 0 secret détecté, 2 paquets avec avis, AppTest borné réussi, retest harnais et candidat | [AUDIT_A6_SCANS_V01.json](../AUDIT_A6_SCANS_V01.json) | Vérifier CI |
+
+| 2026-11-28 | interactive_assistant | INT-APP-A6-0021 | Candidat sécurité et retest graphiques | scans candidats sans avis, 638/642, 49/49 ciblés baseline | [AUDIT_A6_CANDIDATE_DEPENDENCIES_V01.json](../AUDIT_A6_CANDIDATE_DEPENDENCIES_V01.json) | Recette navigateur et régressions |

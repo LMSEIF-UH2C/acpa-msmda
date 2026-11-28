@@ -6,6 +6,7 @@ on:
       - '.github/workflows/experimental-security-upgrade.yml'
       - 'tests/test_lab_results.py'
       - 'tests/test_lab_runtime.py'
+      - 'scripts/check_internal_review_panel.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,12 +30,15 @@ jobs:
           mkdir -p a6-candidate-evidence
           sha256sum requirements.txt > a6-candidate-evidence/original-requirements.sha256
           sed -e 's/^pillow==11\.3\.0$/pillow==13.0.0/' -e 's/^streamlit==1\.52\.0$/streamlit==1.67.0/' requirements.txt > a6-candidate-evidence/candidate-requirements.txt
+          # Pin the seven additional packages resolved identically in both audited candidates.
+          printf '%s\n' anyio==4.16.0 h11==0.16.0 itsdangerous==2.2.0 python-multipart==0.0.34 starlette==1.10.0 uvicorn==0.55.0 websockets==17.4 >> a6-candidate-evidence/candidate-requirements.txt
           grep -Fx 'pillow==13.0.0' a6-candidate-evidence/candidate-requirements.txt
           grep -Fx 'streamlit==1.67.0' a6-candidate-evidence/candidate-requirements.txt
           python -m venv /tmp/a6-candidate
           /tmp/a6-candidate/bin/python -m pip install -r a6-candidate-evidence/candidate-requirements.txt
           /tmp/a6-candidate/bin/python -m pip check
           /tmp/a6-candidate/bin/python -m pip freeze > a6-candidate-evidence/resolved.txt
+          echo '7a9f9f743eca3eea825f90398b405393e53538448518e64638c147e0c460a939  a6-candidate-evidence/resolved.txt' | sha256sum -c -
           sha256sum -c a6-candidate-evidence/original-requirements.sha256
       - name: Full regression on candidate environment
         env:
@@ -49,6 +53,21 @@ jobs:
           python -m venv /tmp/a6-auditor
           /tmp/a6-auditor/bin/python -m pip install pip-audit==2.10.1
           /tmp/a6-auditor/bin/python -m pip_audit --no-deps --disable-pip --vulnerability-service pypi -r a6-candidate-evidence/resolved.txt -f json -o a6-candidate-evidence/dependency-audit.json
+      - name: Verify exact audit coverage
+        if: always()
+        run: |
+          python - <<'PY'
+          import json,re
+          from pathlib import Path
+          p=Path("a6-candidate-evidence")
+          norm=lambda name: re.sub(r"[-_.]+","-",name.lower())
+          expected={norm(n):v for n,v in (line.split("==",1) for line in (p/"resolved.txt").read_text().splitlines())}
+          rows=json.loads((p/"dependency-audit.json").read_text())["dependencies"]
+          audited={norm(x["name"]):x["version"] for x in rows if "vulns" in x and "skip_reason" not in x}
+          assert expected==audited and len(rows)==len(expected)==50
+          assert not any(x["vulns"] for x in rows)
+          print("A6_CANDIDATE_AUDIT_COVERAGE 50/50 no advisories")
+          PY
       - name: Install browser harness into separate environment
         if: always()
         run: |

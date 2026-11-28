@@ -42,7 +42,15 @@ def main():
                                 widget=panel.get_by_test_id("stCheckbox").filter(
                                     has=page.get_by_role("checkbox",name=labels[2],exact=True))
                                 expect(widget).to_have_count(1,timeout=15000)
-                                indicator=widget.locator('label[data-baseweb="checkbox"] > span').first
+                                # Streamlit 1.52 uses BaseWeb; 1.67 uses React Aria.
+                                # Both selectors target the visible indicator, not the hidden input.
+                                old_indicator=widget.locator('label[data-baseweb="checkbox"] > span').first
+                                new_indicator=widget.locator('label[data-react-aria-pressable="true"] > div:not([data-testid])')
+                                if old_indicator.count():
+                                    indicator=old_indicator
+                                else:
+                                    expect(new_indicator).to_have_count(1,timeout=15000)
+                                    indicator=new_indicator
                                 expect(indicator).to_be_visible(timeout=15000)
                                 indicator.scroll_into_view_if_needed(timeout=15000)
                                 indicator.tap(timeout=15000)

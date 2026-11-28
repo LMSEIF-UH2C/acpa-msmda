@@ -118,3 +118,5 @@
 | 2026-11-28 | interactive_assistant | INT-APP-A6-0021 | Candidat sécurité et retest graphiques | scans candidats sans avis, 638/642, 49/49 ciblés baseline | [AUDIT_A6_CANDIDATE_DEPENDENCIES_V01.json](../AUDIT_A6_CANDIDATE_DEPENDENCIES_V01.json) | Recette navigateur et régressions |
 
 | 2026-11-28 | interactive_assistant | INT-APP-A6-0021 | Retest candidat et DOM React Aria | 642/642, 36/36 dual-entry, 12/36 panneau; 50/50 audit exact, retest | [AUDIT_A6_CANDIDATE_DEPENDENCIES_V01.json](../AUDIT_A6_CANDIDATE_DEPENDENCIES_V01.json) | Vérifier CI |
+
+| 2026-11-28 | interactive_assistant | INT-APP-A6-0021 | Retest tactile et journal | candidat 34/36 panneau, baseline panneau 18/18, mobile 15/17; corrections scripts | [AUDIT_A6_CANDIDATE_DEPENDENCIES_V01.json](../AUDIT_A6_CANDIDATE_DEPENDENCIES_V01.json) | Vérifier CI |

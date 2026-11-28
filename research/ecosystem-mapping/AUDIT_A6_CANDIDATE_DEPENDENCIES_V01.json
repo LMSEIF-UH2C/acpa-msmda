@@ -1,6 +1,6 @@
 {
   "date": "2026-11-28",
-  "status": "CANDIDATE_SCAN_PASS_FULL_REGRESSION_PASS_INTERNAL_BROWSER_RETEST_PENDING",
+  "status": "CANDIDATE_SCAN_PASS_TOUCH_AND_JOURNAL_RETEST_PENDING",
   "source_commit": "523c00c3ba2aa8f9a2850ceef6c7c6a83dc70c7b",
   "candidate": {
     "pillow": "13.0.0",
@@ -231,27 +231,6 @@
     "commit": "a8c39d66981daca01080bb70ac898f5eb9f3a84e",
     "workflows": [
       {
-        "id": 46199779049,
-        "name": "Mobile navigation REC-Y002",
-        "status": "in_progress",
-        "conclusion": null,
-        "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46199779049"
-      },
-      {
-        "id": 46199779033,
-        "name": "Tests ACPA MSMDA",
-        "status": "in_progress",
-        "conclusion": null,
-        "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46199779033"
-      },
-      {
-        "id": 46199778995,
-        "name": "Public web demo",
-        "status": "in_progress",
-        "conclusion": null,
-        "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46199778995"
-      },
-      {
         "id": 46199778990,
         "name": "Independent R validation",
         "status": "completed",
@@ -259,21 +238,136 @@
         "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46199778990"
       },
       {
-        "id": 46199775208,
-        "name": "A6 candidate dependency upgrade",
-        "status": "in_progress",
-        "conclusion": null,
-        "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46199775208"
+        "id": 46199779033,
+        "name": "Tests ACPA MSMDA",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46199779033"
+      },
+      {
+        "id": 46199778995,
+        "name": "Public web demo",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46199778995"
+      },
+      {
+        "id": 46199779049,
+        "name": "Mobile navigation REC-Y002",
+        "status": "completed",
+        "conclusion": "failure",
+        "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46199779049"
       },
       {
         "id": 46199775178,
         "name": "A5 internal review panel acceptance",
-        "status": "in_progress",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "success",
         "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46199775178"
+      },
+      {
+        "id": 46199775208,
+        "name": "A6 candidate dependency upgrade",
+        "status": "completed",
+        "conclusion": "failure",
+        "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46199775208"
       }
     ],
-    "results_verified": false,
-    "scope": "Dual DOM visible indicator, exact freeze pinned, strict audit coverage; no adoption yet."
+    "results_verified": true,
+    "scope": "Dual DOM visible indicator, exact freeze pinned, strict audit coverage; no adoption yet.",
+    "actual": {
+      "stats": [
+        {
+          "name": "candidate (3.14)",
+          "regression": "321",
+          "dual": 18,
+          "panel_pass": 16,
+          "panel_fail": 2,
+          "artifact_sha": "f82907f45d690283e33a03e8bac45f0e4db909f380e924aa4d23e8c4f629f2b2",
+          "artifact_id": "15285202099"
+        },
+        {
+          "name": "candidate (3.12)",
+          "regression": "321",
+          "dual": 18,
+          "panel_pass": 18,
+          "panel_fail": 0,
+          "artifact_sha": "6afe01ab4641ec34e7b5cb2e1462d2de6f430253649fb3a11808d981a79ef482",
+          "artifact_id": "15285681249"
+        }
+      ],
+      "coverage_per_env": 50,
+      "advisories": 0,
+      "archive_3_14": {
+        "id": 15285202099,
+        "sha256": "f82907f45d690283e33a03e8bac45f0e4db909f380e924aa4d23e8c4f629f2b2",
+        "crc_ok": true,
+        "sha256_matches_log": true,
+        "failed_html_inspected": 2
+      },
+      "baseline_panel": {
+        "run": 46199775178,
+        "passed": 18,
+        "hash_checks_passed": 5
+      },
+      "baseline_mobile": {
+        "run": 46199779049,
+        "passed": 15,
+        "total": 17,
+        "failed": [
+          "Journal · créneau enregistré",
+          "Journal · génération des séances"
+        ],
+        "hypothesis": "fixture relies on default current time, may cross midnight; actual time not recorded"
+      }
+    }
+  },
+  "label_touch_and_journal_retest": {
+    "commit": "aa5104ad50ea581fcc6e367b382395bd2fd8c529",
+    "workflows": [
+      {
+        "id": 46200393969,
+        "name": "Public web demo",
+        "status": "in_progress",
+        "conclusion": null,
+        "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46200393969"
+      },
+      {
+        "id": 46200393968,
+        "name": "Tests ACPA MSMDA",
+        "status": "in_progress",
+        "conclusion": null,
+        "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46200393968"
+      },
+      {
+        "id": 46200393972,
+        "name": "Mobile navigation REC-Y002",
+        "status": "in_progress",
+        "conclusion": null,
+        "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46200393972"
+      },
+      {
+        "id": 46200393994,
+        "name": "Independent R validation",
+        "status": "in_progress",
+        "conclusion": null,
+        "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46200393994"
+      },
+      {
+        "id": 46200389470,
+        "name": "A5 internal review panel acceptance",
+        "status": "in_progress",
+        "conclusion": null,
+        "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46200389470"
+      },
+      {
+        "id": 46200389487,
+        "name": "A6 candidate dependency upgrade",
+        "status": "in_progress",
+        "conclusion": null,
+        "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46200389487"
+      }
+    ],
+    "results_verified": false
   }
 }

@@ -67,3 +67,13 @@ A6 : run 46198564440 terminal ; 4/4 régressions baseline success. Candidat Pyth
 - [Independent R validation](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46199778990) — completed/success
 - [A6 candidate dependency upgrade](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46199775208) — in_progress/pending
 - [A5 internal review panel acceptance](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46199775178) — in_progress/pending
+
+## Quatrième passage candidat
+A6 run 46199775208 terminal failure : candidats Python3.12/3.14 642/642 tests, couverture audit exacte 50/50 par environnement sans avis, dual-entry réussi dans les deux. Panneau 18/18 (3.12) et 16/18 (3.14) ; échecs Chromium AR empty/positive : indicateur trouvé et tap exécuté, mais checkbox reste unchecked. Empreintes finales 5/5 sous 3.12, non atteintes sous 3.14. Archive 15285202099 téléchargée, CRC OK, SHA256 local f82907f45d690283e33a03e8bac45f0e4db909f380e924aa4d23e8c4f629f2b2, concordance avec log true ; deux HTML inspectés, input non coché, label React Aria et texte visibles dans DOM. Cause exacte non établie, RET-023 ouvert. Baseline panneau 18/18 et 5 empreintes OK (46199775178). Baseline mobile 46199779049 échec AppTest 15/17, créneau invalide puis 0 séance; code page time_input sans valeur explicite et test ne fixe pas l'heure, validation interdit dépassement minuit. Hypothèse dépendance horloge runner tardive à confirmer, RET-024 ouvert. Commit aa5104ad50ea581fcc6e367b382395bd2fd8c529 modifie exclusivement scripts de recette : React Aria tap du label visible plutôt que carré décoratif étroit, capture géométrie hit-test, anciennes assertions et scénario BaseWeb maintenus; horaire scolaire fixe 08:00 dans test journal. Pas de contournement ni fallback, aucun changement métier/requirements/main. Retests à vérifier, adoption non réalisée, A6 ouverte.
+
+- [Public web demo](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46200393969) — in_progress/pending
+- [Tests ACPA MSMDA](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46200393968) — in_progress/pending
+- [Mobile navigation REC-Y002](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46200393972) — in_progress/pending
+- [Independent R validation](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46200393994) — in_progress/pending
+- [A5 internal review panel acceptance](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46200389470) — in_progress/pending
+- [A6 candidate dependency upgrade](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46200389487) — in_progress/pending

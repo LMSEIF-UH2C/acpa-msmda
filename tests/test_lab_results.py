@@ -242,7 +242,7 @@ class Page(unittest.TestCase):
         self.assertTrue(any(x.startswith("Investiguer") for x in expanders))
         investigate = next(e for e in app.expander if e.label.startswith("Investiguer"))
         self.assertEqual(len(app.json), len(investigate.json))   # JSON seulement dans « Investiguer »
-        self.assertGreaterEqual(len(app.get("arrow_vega_lite_chart")), 1)
+        self.assertGreaterEqual(len(app.get("arrow_vega_lite_chart")) + len(app.get("vega_lite_chart")), 1)
         # Carte « Comprendre » d'abord ; le détail des participants vient après, dans un volet replié.
         order = [e.label for e in app.expander]
         detail = next(i for i, x in enumerate(order) if x.startswith("Participants complets") or "/" in x)

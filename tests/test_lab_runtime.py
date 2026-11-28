@@ -37,7 +37,7 @@ class LabRuntimeTests(unittest.TestCase):
         app.multiselect(key="lab_study_occasions").set_value(["T1","T2","T3","T4"]).run()
         app.button(key="lab_study_panel").click().run()
         self.assertFalse(app.exception, str(app.exception))
-        self.assertGreaterEqual(len(app.get("arrow_vega_lite_chart")), 2)
+        self.assertGreaterEqual(len(app.get("arrow_vega_lite_chart")) + len(app.get("vega_lite_chart")), 2)
         with patch("altair.Chart", side_effect=TypeError("unexpected keyword argument 'closed'")):
             app.button(key="lab_study_panel").click().run()
         self.assertFalse(app.exception, str(app.exception))

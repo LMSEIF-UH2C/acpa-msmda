@@ -1,0 +1,54 @@
+name: A6 candidate dependency upgrade
+on:
+  push:
+    branches: [integration/ecosystem-v030]
+    paths:
+      - '.github/workflows/experimental-security-upgrade.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.12', '3.14']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Resolve candidate only; preserve project requirements
+        run: |
+          mkdir -p a6-candidate-evidence
+          sha256sum requirements.txt > a6-candidate-evidence/original-requirements.sha256
+          sed -e 's/^pillow==11\.3\.0$/pillow==13.0.0/' -e 's/^streamlit==1\.52\.0$/streamlit==1.67.0/' requirements.txt > a6-candidate-evidence/candidate-requirements.txt
+          grep -Fx 'pillow==13.0.0' a6-candidate-evidence/candidate-requirements.txt
+          grep -Fx 'streamlit==1.67.0' a6-candidate-evidence/candidate-requirements.txt
+          python -m venv /tmp/a6-candidate
+          /tmp/a6-candidate/bin/python -m pip install -r a6-candidate-evidence/candidate-requirements.txt
+          /tmp/a6-candidate/bin/python -m pip check
+          /tmp/a6-candidate/bin/python -m pip freeze > a6-candidate-evidence/resolved.txt
+          sha256sum -c a6-candidate-evidence/original-requirements.sha256
+      - name: Full regression on candidate environment
+        env:
+          PYTHONPATH: src
+        run: |
+          set -o pipefail
+          /tmp/a6-candidate/bin/python -m unittest discover -s tests -v 2>&1 | tee a6-candidate-evidence/regression.log
+      - name: Scan resolved candidate packages independently of test result
+        if: always()
+        run: |
+          test -s a6-candidate-evidence/resolved.txt
+          python -m venv /tmp/a6-auditor
+          /tmp/a6-auditor/bin/python -m pip install pip-audit==2.10.1
+          /tmp/a6-auditor/bin/python -m pip_audit --no-deps --disable-pip --vulnerability-service pypi -r a6-candidate-evidence/resolved.txt -f json -o a6-candidate-evidence/dependency-audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a6-candidate-python-${{ matrix.python }}
+          path: a6-candidate-evidence/

@@ -53,9 +53,13 @@ jobs:
         run: |
           mkdir -p a6-test-evidence
           set -o pipefail
+          export PYTHONPATH="$PWD/src"
+          failed=0
           for test in test_teacher_workbooks.py test_teaching_photos.py test_longitudinal.py test_journal_backup.py test_experimental_ecosystem.py; do
-            python -m unittest discover -s tests -p "$test" -v 2>&1 | tee "a6-test-evidence/$test.log" || exit 1
+            python -m unittest discover -s tests -p "$test" -v 2>&1 | tee "a6-test-evidence/$test.log" || failed=1
+            grep -Eq 'Ran [1-9][0-9]* tests?' "a6-test-evidence/$test.log" || failed=1
           done
+          exit "$failed"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -1,10 +1,18 @@
 {
   "schema_version": 1,
-  "revision": 71,
+  "revision": 72,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": null,
+  "lock": {
+    "actor": "interactive_assistant",
+    "intervention_id": "INT-APP-A6-0020",
+    "task_id": "A6",
+    "acquired_utc": "2026-11-28T22:04:38.191Z",
+    "base_head": "5b3624091aa11d23cd0d50109f09e9207896cb83",
+    "run_refs": [],
+    "resume_note": "Owner authorizes A6 launch in conversation. Read-only first pass, exact app SHA 3b00f41168b7f227f0d9aec11b0faab6dcc6df30; no release, production test, security patch or real admission."
+  },
   "last_handoff": {
     "actor": "interactive_assistant",
     "intervention_id": "INT-APP-A5-0019",
@@ -339,7 +347,7 @@
       },
       {
         "id": "A6",
-        "status": "READY",
+        "status": "IN_PROGRESS",
         "deps": [
           "A5"
         ],
@@ -347,7 +355,7 @@
         "security_preparation": {
           "status": "PLAN_AND_LIMITED_STATIC_PREAUDIT_ONLY",
           "evidence": "../PLAN_AUDIT_SECURITE_A6_V01.md",
-          "scope": "contextualized security and scientific integrity, no certification; A6 still blocked"
+          "scope": "Contextual security and scientific integrity, no certification; A6 started"
         },
         "next": "Begin read-only security and internal acceptance audit on exact integration SHA, using PLAN_AUDIT_SECURITE_A6_V01.md; no activation of real admission, no release until owner approval and applicable gates."
       },

@@ -1,6 +1,6 @@
 # Checklist de coordination — 28/11/2026
-Référence V0.1.71; [état machine](ETAT.json) faisant foi. [Règles](README.md) · [Journal](JOURNAL.md).
-**Verrou : LIBRE. A5 TECH_VERIFIED, A6 READY (piste applicative); jalons scientifiques inchangés.** [Dossier de passage](../GATE_VALIDATION_EQUIPE_V01.md).
+Référence V0.1.72; [état machine](ETAT.json) faisant foi. [Règles](README.md) · [Journal](JOURNAL.md).
+**Verrou : A6 — INT-APP-A6-0020 (assistant interactif).** [Dossier de passage](../GATE_VALIDATION_EQUIPE_V01.md).
 14 acquis techniques, 5 interventions humaines, 5 bloqués. Récupération historique terminée au périmètre disponible; proposition de limitation à approuver, aucun passage confirmatoire autorisé.
 | ID | Phase | Jalon | État | Responsable | Dépendances | Preuve / suite |
 |---|---:|---|---|---|---|---|
@@ -119,3 +119,6 @@ A5 RET-020 : run 46187951357 terminal 6/18 PASS invalid_pin, 12/18 FAIL avant in
 
 ## État courant — révision 71
 Clôture technique A5 au SHA 3b00f41168b7f227f0d9aec11b0faab6dcc6df30 : 5/5 workflows terminaux success ; panneau 46192062868, 18/18 cas uniques (6 positifs synthétiques, 6 dossier vide, 6 pin invalide), FR/AR/EN × Chromium/WebKit ; 5/5 contrôles SHA finaux OK. Archive 15282531139 téléchargée et SHA256 recalculé conforme f4073116876c3f1ac2702e78aa4d9dc7d5e156e56a0cb576f8cb1f8dc2535daa, CRC OK, 18 captures et 18 résultats PASS, trois logs sans traceback. RET-020 clos au périmètre de la recette automatisée, sans modification moteur ; échecs précédents conservés. Qualification Calc F14 : preuves fonctionnelles bornées mais contexte cible et neuf portes non établis ; décision d'abstention motivée (aucun manifeste approuvé, aucun candidat réel admis). A5 TECH_VERIFIED pour livraison expérimentale de l'interface, pas validation opérationnelle réelle. A6 READY pour recette interne et audit sécurité, avec maintien des restrictions et des conditions d'admission/publication; A7 BLOCKED. Aucune donnée élève, pas de validation indépendante nouvelle, pas de changement main. Le dossier Calc demeure réouvrable sur preuves et décision explicite; ne pas assimiler cette clôture technique à une autorisation de recommandation réelle.
+
+## Réservation A6 — révision 72
+Audit lecture seule autorisé par le porteur; SHA applicatif 3b00f41168b7f227f0d9aec11b0faab6dcc6df30.

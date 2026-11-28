@@ -104,3 +104,5 @@
 | 2026-11-28 | interactive_assistant | INT-APP-A5-0019 | RET-020 + qualification F14 | 6/18, sélecteur relatif corrigé, matrice neuf portes | [MATRICE_QUALIFICATION_CALC_F14_V01.md](../MATRICE_QUALIFICATION_CALC_F14_V01.md) | Retest et revue contextuelle |
 
 | 2026-11-28 | interactive_assistant | INT-APP-A5-0019 | Clôture A5 et libération | 18/18 navigateur, 5/5 CI, abstention contextuelle Calc ; A6 READY | [Run](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46192062868) | Réserver A6 |
+
+| 2026-11-28 | interactive_assistant | INT-APP-A6-0020 | Réservation A6 | Accord du porteur, audit lecture seule, SHA 3b00f41168b7f227f0d9aec11b0faab6dcc6df30 | [Plan](../PLAN_AUDIT_SECURITE_A6_V01.md) | Contrôles ciblés |

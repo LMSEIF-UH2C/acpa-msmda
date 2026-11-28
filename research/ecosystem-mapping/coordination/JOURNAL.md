@@ -112,3 +112,5 @@
 | 2026-11-28 | interactive_assistant | INT-APP-A6-0021 | Réservation A6 | Poursuite autorisée, tests isolés et scans expurgés | [Audit](../AUDIT_APPLICATION_A6_V01.md) | Recette ciblée |
 
 | 2026-11-28 | interactive_assistant | INT-APP-A6-0021 | Scans et tests isolés | Workflow et deux scripts ajoutés; aucun succès présumé | [Commit](https://github.com/LMSEIF-UH2C/acpa-msmda/commit/5750a31ae63e686dc22154ba4828181b1634ed53) | Lire résultats |
+
+| 2026-11-28 | interactive_assistant | INT-APP-A6-0021 | Résultats scans + candidat | 0 secret détecté, 2 paquets avec avis, AppTest borné réussi, retest harnais et candidat | [AUDIT_A6_SCANS_V01.json](../AUDIT_A6_SCANS_V01.json) | Vérifier CI |

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 75,
+  "revision": 76,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
@@ -11,13 +11,14 @@
     "acquired_utc": "2026-11-28T22:13:22.906Z",
     "base_head": "cd32c250b3c24f6106d53e0e2a292162c740fdc9",
     "run_refs": [
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46195718342",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46195718403",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46195718321",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46195718331",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46195713403"
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46196842215",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46196842191",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46196842184",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46196842194",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46196838316",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46196838220"
     ],
-    "resume_note": "A6 : commit 5750a31ae63e686dc22154ba4828181b1634ed53 ajoute exclusivement workflow experimental-security-a6.yml et deux scripts de test (aucun code métier). Gitleaks 8.30.1 officiel, archive Linux SHA256 épinglé d'après métadonnées release ; checkout profondeur complète et git --all, compte refs/commits, redaction 100%, seuls comptes par règle publiés (pas secret, chemin ou ligne). Périmètre refs récupérées, pas toutes références supprimées, faux négatifs possibles. pip-audit 2.10.1, service PyPI, liste épinglée requirements.txt sans résolution, couverture des paquets déclarés et inconnus contrôlée; pas audit OS ni dépendances non déclarées. Jobs isolés : deux instances Streamlit AppTest, contexte activité/effectif, pas deux clients WebSocket réels ; votes via deux dictionnaires de session et stockage temporaire, preuve de périmètre de déduplication seulement ; relance tests Excel, photo, données longitudinales, sauvegardes journal et admission expérimentale. Aucun test public, aucun secret publié, aucun correctif métier ni admission réelle. Résultats à vérifier avant conclusion; scans non nuls ou incomplets bloquent succès de job. A7 demeure bloquée."
+    "resume_note": "A6 résultats 46195713403 : 4/4 régressions générales réussies, job scans FAIL (avis réels), job tests FAIL (harnais). Gitleaks 8.30.1 : 88 refs, 757 commits accessibles, non shallow, 0 correspondance, pas preuve absence de secret. pip-audit 2.10.1 PyPI : 43/43 paquets, 80 lignes avis, 61 identifiants paquet-avis distincts (59 Pillow 11.3.0, 2 Streamlit 1.52.0), alias inter-ID et exploitabilité non établis. Dossiers de preuve AUDIT_A6_SCANS_V01.json ; archives référencées, empreintes déclarées non recalculées. AppTest activité/effectif isolés PASS borné ; vote même session rejeté, deux dictionnaires distincts agrégat 2 confirmé ; pas test deux navigateurs, pas attaque réelle. Excel 9/9, photo 2/2 ; longitudinal erreur import acpa_msmda, deux suites suivantes non lancées. RET-021 : harnais PYTHONPATH et arrêt prématuré corrigés, cinq suites poursuivies avec échec final si une suite échoue ou zéro test. SEC-04 : versions correctives minimales incompatibles entre elles (Streamlit 1.54.0 Pillow<13) ; candidat Pillow13.0.0/Streamlit1.67.0 compatible selon métadonnées, non testé jusqu'ici, nouveau workflow isolé Python3.12/3.14, pip check, freeze, scan complet résolu, suite générale. Commit 523c00c3ba2aa8f9a2850ceef6c7c6a83dc70c7b uniquement deux workflows; requirements et code métier inchangés. Nouvelle architecture ASGI et dépendances supplémentaires à vérifier; recette navigateur nécessaire avant adoption. Aucun patch métier, aucune publication ni admission réelle. A6 reste ouverte."
   },
   "last_handoff": {
     "actor": "interactive_assistant",
@@ -359,11 +360,11 @@
         ],
         "scope": "Recette interne documentée, contrôles techniques et pédagogiques sur preuves, acceptation explicite du porteur; pas de panel expert supplémentaire obligatoire pour la version expérimentale.",
         "security_preparation": {
-          "status": "ISOLATED_AUDIT_RUNS_STARTED",
+          "status": "SECURITY_FINDINGS_CANDIDATE_RETEST_PENDING",
           "evidence": "../AUDIT_APPLICATION_A6_V01.md",
           "scope": "12 domains initial matrix, targeted static checks only; no certification"
         },
-        "next": "Inspect exact-SHA terminal results of scan and isolated-tests, verify redacted summaries and focused tests; distinguish findings from errors; propose fixes with evidence before changing app. Extend real two-browser session coverage and remaining audit domains.",
+        "next": "Verify all terminal CI, candidate dependency resolution and audited coverage plus full suite, then real browser regression; review feedback integrity and remaining domains; do not adopt requirements until evidence passes.",
         "evidence": "../AUDIT_APPLICATION_A6_V01.md"
       },
       {
@@ -375,9 +376,9 @@
         ]
       }
     ],
-    "integration_commit": "5750a31ae63e686dc22154ba4828181b1634ed53",
+    "integration_commit": "523c00c3ba2aa8f9a2850ceef6c7c6a83dc70c7b",
     "pr": 82,
-    "regression_status": "PENDING_A6_ISOLATED_SECURITY_CHECKS",
+    "regression_status": "PENDING_A6_UPGRADE_CANDIDATE_AND_HARNESS_RETEST",
     "next_task": "A6",
     "dual_entry": {
       "stable": "v0.2.0 baseline, default",

@@ -87,3 +87,5 @@ RET-020 — A5 RET-020 : run 46187951357 terminal 6/18 PASS invalid_pin, 12/18 F
 RET-020 — CLOS au périmètre recette automatisée : 18/18, 5/5 empreintes finales, archive vérifiée ; les tentatives négatives sont conservées. Aucun constat de défaut moteur établi. [Run](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46192062868).
 
 A6 : risques SEC-01/03/08 consignés dans AUDIT_APPLICATION_A6_V01.md ; constat conditionnel/préventif ou risque de classement, pas de vulnérabilité exploitée démontrée. Tests et décisions à venir.
+
+RET-021 — erreur harnais A6 import longitudinal (PYTHONPATH absent), deux suites non exécutées. Retest corrigé lancé. SEC-04 — avis dépendances confirmés par scanner, candidat à tester, pas de correction confirmée. Voir AUDIT_A6_SCANS_V01.json.

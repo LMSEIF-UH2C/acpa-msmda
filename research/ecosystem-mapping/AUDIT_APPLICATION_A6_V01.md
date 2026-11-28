@@ -38,3 +38,13 @@ A6 : commit 5750a31ae63e686dc22154ba4828181b1634ed53 ajoute exclusivement workfl
 - [Independent R validation](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46195718321) — in_progress/pending
 - [Public web demo](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46195718331) — in_progress/pending
 - [A6 isolated security verification](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46195713403) — in_progress/pending
+
+## Résultats du premier audit exécutable
+A6 résultats 46195713403 : 4/4 régressions générales réussies, job scans FAIL (avis réels), job tests FAIL (harnais). Gitleaks 8.30.1 : 88 refs, 757 commits accessibles, non shallow, 0 correspondance, pas preuve absence de secret. pip-audit 2.10.1 PyPI : 43/43 paquets, 80 lignes avis, 61 identifiants paquet-avis distincts (59 Pillow 11.3.0, 2 Streamlit 1.52.0), alias inter-ID et exploitabilité non établis. Dossiers de preuve AUDIT_A6_SCANS_V01.json ; archives référencées, empreintes déclarées non recalculées. AppTest activité/effectif isolés PASS borné ; vote même session rejeté, deux dictionnaires distincts agrégat 2 confirmé ; pas test deux navigateurs, pas attaque réelle. Excel 9/9, photo 2/2 ; longitudinal erreur import acpa_msmda, deux suites suivantes non lancées. RET-021 : harnais PYTHONPATH et arrêt prématuré corrigés, cinq suites poursuivies avec échec final si une suite échoue ou zéro test. SEC-04 : versions correctives minimales incompatibles entre elles (Streamlit 1.54.0 Pillow<13) ; candidat Pillow13.0.0/Streamlit1.67.0 compatible selon métadonnées, non testé jusqu'ici, nouveau workflow isolé Python3.12/3.14, pip check, freeze, scan complet résolu, suite générale. Commit 523c00c3ba2aa8f9a2850ceef6c7c6a83dc70c7b uniquement deux workflows; requirements et code métier inchangés. Nouvelle architecture ASGI et dépendances supplémentaires à vérifier; recette navigateur nécessaire avant adoption. Aucun patch métier, aucune publication ni admission réelle. A6 reste ouverte.
+
+- [Independent R validation](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46196842215) — completed/success
+- [Mobile navigation REC-Y002](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46196842191) — in_progress/pending
+- [Tests ACPA MSMDA](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46196842184) — in_progress/pending
+- [Public web demo](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46196842194) — in_progress/pending
+- [A6 candidate dependency upgrade](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46196838316) — in_progress/pending
+- [A6 isolated security verification](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46196838220) — completed/failure

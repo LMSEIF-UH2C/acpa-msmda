@@ -50,9 +50,21 @@ def main():
                                     indicator=old_indicator
                                 else:
                                     expect(new_indicator).to_have_count(1,timeout=15000)
-                                    indicator=new_indicator
+                                    # The actual React Aria label is also a visible touch target.
+                                    # Exercise the text label rather than the narrow decorative square.
+                                    indicator=widget.locator('label[data-react-aria-pressable="true"]').get_by_test_id("stWidgetLabel")
+                                    expect(indicator).to_have_count(1,timeout=15000)
                                 expect(indicator).to_be_visible(timeout=15000)
                                 indicator.scroll_into_view_if_needed(timeout=15000)
+                                # Record real browser hit-test geometry for any further failure.
+                                hit=indicator.evaluate("""el => {
+                                    const r=el.getBoundingClientRect();
+                                    const x=r.x+r.width/2,y=r.y+r.height/2;
+                                    const h=document.elementFromPoint(x,y);
+                                    return {rect:[r.x,r.y,r.width,r.height],hit_tag:h?.tagName,
+                                            hit_testid:h?.getAttribute('data-testid'),inside:!!h&&el.contains(h)};
+                                }""")
+                                print("A5_CONFIRM_TARGET "+json.dumps({"engine":engine.name,"language":lang,"mode":mode,"hit":hit}),flush=True)
                                 indicator.tap(timeout=15000)
                                 expect(checkbox).to_be_checked(timeout=15000)
                                 expect(action).to_be_enabled(timeout=15000)

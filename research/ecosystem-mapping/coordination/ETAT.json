@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 79,
+  "revision": 80,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
@@ -11,14 +11,14 @@
     "acquired_utc": "2026-11-28T22:13:22.906Z",
     "base_head": "cd32c250b3c24f6106d53e0e2a292162c740fdc9",
     "run_refs": [
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46200393969",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46200393968",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46200393972",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46200393994",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46200389470",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46200389487"
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46203807879",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46203807855",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46203808224",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46203807850",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46203804751",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46203804645"
     ],
-    "resume_note": "A6 run 46199775208 terminal failure : candidats Python3.12/3.14 642/642 tests, couverture audit exacte 50/50 par environnement sans avis, dual-entry réussi dans les deux. Panneau 18/18 (3.12) et 16/18 (3.14) ; échecs Chromium AR empty/positive : indicateur trouvé et tap exécuté, mais checkbox reste unchecked. Empreintes finales 5/5 sous 3.12, non atteintes sous 3.14. Archive 15285202099 téléchargée, CRC OK, SHA256 local f82907f45d690283e33a03e8bac45f0e4db909f380e924aa4d23e8c4f629f2b2, concordance avec log true ; deux HTML inspectés, input non coché, label React Aria et texte visibles dans DOM. Cause exacte non établie, RET-023 ouvert. Baseline panneau 18/18 et 5 empreintes OK (46199775178). Baseline mobile 46199779049 échec AppTest 15/17, créneau invalide puis 0 séance; code page time_input sans valeur explicite et test ne fixe pas l'heure, validation interdit dépassement minuit. Hypothèse dépendance horloge runner tardive à confirmer, RET-024 ouvert. Commit aa5104ad50ea581fcc6e367b382395bd2fd8c529 modifie exclusivement scripts de recette : React Aria tap du label visible plutôt que carré décoratif étroit, capture géométrie hit-test, anciennes assertions et scénario BaseWeb maintenus; horaire scolaire fixe 08:00 dans test journal. Pas de contournement ni fallback, aucun changement métier/requirements/main. Retests à vérifier, adoption non réalisée, A6 ouverte."
+    "resume_note": "A6 : SHA aa5104ad, 6/6 workflows terminaux success. Run candidat 46200389487 : 642/642 tests (321 par Python3.12/3.14), 36/36 dual-entry, 36/36 panneau interne, 12/12 contrôles SHA registre/dossiers (1+5 par environnement), exact freeze 50/50 audit et 0 avis connu par environnement. Archives 15285269345 et 15284654079 téléchargées; SHA256 locaux concordants d9bd091b68e26dc8615e2c27d55f21a59955ebb0a1d7f6eeb71b95f9bea1b0cf et 2f7b20fc0d1279c269058416ac631e634dfb5a6c78d40d15e5733a338dcdf171, CRC OK, freeze SHA 7a9f9f743eca3eea825f90398b405393e53538448518e64638c147e0c460a939 identique; comparaison indépendante 50 noms normalisés/versions exactement, aucun ignoré/avis, 18/18 résultats panneau par archive. Baseline panneau 18/18 + 5 empreintes (46200389470), recette modules 17/17 (46200393972). RET-023 et RET-024 CLOS au périmètre recette, pas preuve exhaustive ni résolution d'un défaut moteur. Adoption contrôlée autorisée par porteur : commit 4baba2ad3bc8d8ef273fc7938fa36a009f028d69 modifie requirements.txt (Pillow13.0.0, Streamlit1.67.0, sept pins additionnels; autres 41 versions inchangées) et deux workflows sécurité pour tester les requirements réellement adoptés, sans duplication de pins; 50 lignes relues. Retest post-intégration lancé, exact freeze et couverture exigés. SEC-04 : adoption effectuée, clôture après résultats post-intégration; pas de certification ni absence future de CVE. Main/base stable b4727bf9 inchangée, aucun changement moteur, aucune publication/admission réelle. A6 reste ouverte pour rendu réel Lab, isolation navigateur et autres domaines sécurité."
   },
   "last_handoff": {
     "actor": "interactive_assistant",
@@ -360,11 +360,11 @@
         ],
         "scope": "Recette interne documentée, contrôles techniques et pédagogiques sur preuves, acceptation explicite du porteur; pas de panel expert supplémentaire obligatoire pour la version expérimentale.",
         "security_preparation": {
-          "status": "PINNED_CANDIDATE_TOUCH_RETEST_PENDING",
+          "status": "ADOPTED_PINNED_DEPENDENCIES_POST_INTEGRATION_PENDING",
           "evidence": "../AUDIT_APPLICATION_A6_V01.md",
           "scope": "12 domains initial matrix, targeted static checks only; no certification"
         },
-        "next": "Verify terminal candidate and baseline retests, strict 18/18 panel both environments, journal 17/17, hash controls. Adopt pinned candidate only after success; test actual Lab browser rendering and two-browser sessions then remaining A6 domains.",
+        "next": "Verify post-integration CI (actual adopted requirements, exact 50-package scan, full regression, browser, mobile, focused tests). Then close SEC-04 bounded, execute Lab real browser rendering and two-browser session isolation, continue remaining A6 controls; no publication or real admission.",
         "evidence": "../AUDIT_APPLICATION_A6_V01.md"
       },
       {
@@ -376,9 +376,9 @@
         ]
       }
     ],
-    "integration_commit": "aa5104ad50ea581fcc6e367b382395bd2fd8c529",
+    "integration_commit": "4baba2ad3bc8d8ef273fc7938fa36a009f028d69",
     "pr": 82,
-    "regression_status": "PENDING_A6_LABEL_TOUCH_AND_JOURNAL_RETEST",
+    "regression_status": "PENDING_A6_ADOPTED_DEPENDENCIES_VERIFICATION",
     "next_task": "A6",
     "dual_entry": {
       "stable": "v0.2.0 baseline, default",

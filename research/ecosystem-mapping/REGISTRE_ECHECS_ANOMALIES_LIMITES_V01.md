@@ -95,3 +95,5 @@ RET-021 — CLOS au périmètre harnais ciblé : 49/49 tests réussis après cor
 RET-022 — CLOS pour assertions de graphiques AppTest (642/642), rendu visuel réel Lab à vérifier. RET-023 — changement DOM React Aria, 24 échecs harnais avant interaction, correctif compatible BaseWeb/React Aria lancé, résultat à établir. SEC-04 — audit exact 50/50 par environnement, 0 avis connu, adoption non réalisée.
 
 RET-023 — reste OUVERT : 2 échecs d'interaction Chromium AR sous candidat 3.14 ; DOM inspecté, tap du label visible et diagnostic géométrique ajoutés, pas de succès présumé. RET-024 — recette journal baseline 15/17, hypothèse horloge de test; heure explicite 08:00, retest requis. Aucun défaut moteur confirmé.
+
+RET-023 et RET-024 — CLOS au périmètre des recettes automatisées : 36/36 panneau candidat, 18/18 baseline, 17/17 modules. SEC-04 — ensemble vérifié adopté sur branche expérimentale; contrôles post-intégration à vérifier avant clôture bornée. Historique des échecs conservé.

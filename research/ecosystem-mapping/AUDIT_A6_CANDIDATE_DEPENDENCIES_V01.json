@@ -1,6 +1,6 @@
 {
   "date": "2026-11-28",
-  "status": "CANDIDATE_SCAN_PASS_TOUCH_AND_JOURNAL_RETEST_PENDING",
+  "status": "CANDIDATE_VERIFIED_DEPENDENCIES_ADOPTED_POST_INTEGRATION_PENDING",
   "source_commit": "523c00c3ba2aa8f9a2850ceef6c7c6a83dc70c7b",
   "candidate": {
     "pillow": "13.0.0",
@@ -326,48 +326,179 @@
     "commit": "aa5104ad50ea581fcc6e367b382395bd2fd8c529",
     "workflows": [
       {
-        "id": 46200393969,
-        "name": "Public web demo",
-        "status": "in_progress",
-        "conclusion": null,
-        "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46200393969"
+        "id": 46200393994,
+        "name": "Independent R validation",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46200393994"
       },
       {
         "id": 46200393968,
         "name": "Tests ACPA MSMDA",
-        "status": "in_progress",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "success",
         "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46200393968"
+      },
+      {
+        "id": 46200393969,
+        "name": "Public web demo",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46200393969"
       },
       {
         "id": 46200393972,
         "name": "Mobile navigation REC-Y002",
-        "status": "in_progress",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "success",
         "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46200393972"
-      },
-      {
-        "id": 46200393994,
-        "name": "Independent R validation",
-        "status": "in_progress",
-        "conclusion": null,
-        "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46200393994"
-      },
-      {
-        "id": 46200389470,
-        "name": "A5 internal review panel acceptance",
-        "status": "in_progress",
-        "conclusion": null,
-        "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46200389470"
       },
       {
         "id": 46200389487,
         "name": "A6 candidate dependency upgrade",
-        "status": "in_progress",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "success",
         "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46200389487"
+      },
+      {
+        "id": 46200389470,
+        "name": "A5 internal review panel acceptance",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46200389470"
       }
     ],
-    "results_verified": false
+    "results_verified": true,
+    "actual": {
+      "candidate_regression": 642,
+      "candidate_dual_entry": 36,
+      "candidate_panel": 36,
+      "candidate_hash_checks": 12,
+      "baseline_panel": 18,
+      "baseline_module_flows": 17,
+      "all_workflows_success": 6,
+      "archives": [
+        {
+          "python": "3.14",
+          "id": 15285269345,
+          "sha256": "d9bd091b68e26dc8615e2c27d55f21a59955ebb0a1d7f6eeb71b95f9bea1b0cf",
+          "verified": true,
+          "crc_ok": true
+        },
+        {
+          "python": "3.12",
+          "id": 15284654079,
+          "sha256": "2f7b20fc0d1279c269058416ac631e634dfb5a6c78d40d15e5733a338dcdf171",
+          "verified": true,
+          "crc_ok": true
+        }
+      ],
+      "resolved_sha256": "7a9f9f743eca3eea825f90398b405393e53538448518e64638c147e0c460a939",
+      "packages_per_environment": 50,
+      "exact_audit_coverage": true,
+      "skipped": 0,
+      "advisories": 0
+    }
+  },
+  "adoption": {
+    "commit": "4baba2ad3bc8d8ef273fc7938fa36a009f028d69",
+    "requirements_pins": [
+      "altair==6.0.0",
+      "anyio==4.16.0",
+      "arabic-reshaper==3.1.0",
+      "attrs==26.1.0",
+      "blinker==1.9.0",
+      "cachetools==6.2.6",
+      "certifi==2026.11.20",
+      "charset-normalizer==3.5.2",
+      "click==8.5.1",
+      "defusedxml==0.7.1",
+      "et-xmlfile==2.0.0",
+      "gitdb==4.0.12",
+      "gitpython==3.2.1",
+      "h11==0.16.0",
+      "idna==3.20",
+      "itsdangerous==2.2.0",
+      "jinja2==3.1.6",
+      "jsonschema-specifications==2025.9.1",
+      "jsonschema==4.26.0",
+      "markupsafe==3.0.4",
+      "narwhals==2.29.0",
+      "numpy==2.5.5",
+      "openpyxl==3.1.5",
+      "packaging==25.0",
+      "pandas==2.3.3",
+      "pillow==13.0.0",
+      "protobuf==6.33.6",
+      "pyarrow==26.0.1",
+      "pydeck==0.9.3",
+      "python-bidi==0.6.12",
+      "python-dateutil==4.0.0",
+      "python-multipart==0.0.34",
+      "pytz==2026.6",
+      "referencing==0.37.0",
+      "reportlab==4.4.4",
+      "requests==2.34.2",
+      "rpds-py==2026.9.1",
+      "scipy==1.18.1",
+      "smmap==5.0.3",
+      "starlette==1.10.0",
+      "streamlit==1.67.0",
+      "tenacity==9.2.1",
+      "toml==0.10.2",
+      "tornado==6.6.1",
+      "typing-extensions==4.16.0",
+      "tzdata==2026.6",
+      "urllib3==2.8.0",
+      "uvicorn==0.55.0",
+      "watchdog==6.0.0",
+      "websockets==17.4"
+    ],
+    "workflows": [
+      {
+        "id": 46203807879,
+        "name": "Public web demo",
+        "status": "in_progress",
+        "conclusion": null,
+        "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46203807879"
+      },
+      {
+        "id": 46203807855,
+        "name": "Independent R validation",
+        "status": "in_progress",
+        "conclusion": null,
+        "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46203807855"
+      },
+      {
+        "id": 46203808224,
+        "name": "Tests ACPA MSMDA",
+        "status": "in_progress",
+        "conclusion": null,
+        "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46203808224"
+      },
+      {
+        "id": 46203807850,
+        "name": "Mobile navigation REC-Y002",
+        "status": "in_progress",
+        "conclusion": null,
+        "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46203807850"
+      },
+      {
+        "id": 46203804751,
+        "name": "A6 adopted dependency verification",
+        "status": "in_progress",
+        "conclusion": null,
+        "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46203804751"
+      },
+      {
+        "id": 46203804645,
+        "name": "A6 isolated security verification",
+        "status": "in_progress",
+        "conclusion": null,
+        "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46203804645"
+      }
+    ],
+    "results_verified": false,
+    "scope": "Experimental integration only; exact candidate requirements adopted, security and regression rechecks pending; main unchanged."
   }
 }

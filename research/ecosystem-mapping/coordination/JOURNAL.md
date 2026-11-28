@@ -120,3 +120,5 @@
 | 2026-11-28 | interactive_assistant | INT-APP-A6-0021 | Retest candidat et DOM React Aria | 642/642, 36/36 dual-entry, 12/36 panneau; 50/50 audit exact, retest | [AUDIT_A6_CANDIDATE_DEPENDENCIES_V01.json](../AUDIT_A6_CANDIDATE_DEPENDENCIES_V01.json) | Vérifier CI |
 
 | 2026-11-28 | interactive_assistant | INT-APP-A6-0021 | Retest tactile et journal | candidat 34/36 panneau, baseline panneau 18/18, mobile 15/17; corrections scripts | [AUDIT_A6_CANDIDATE_DEPENDENCIES_V01.json](../AUDIT_A6_CANDIDATE_DEPENDENCIES_V01.json) | Vérifier CI |
+
+| 2026-11-28 | interactive_assistant | INT-APP-A6-0021 | Adoption dépendances vérifiées | 6/6 CI, 642/642, 72/72 navigateur, 17/17 modules; adoption expérimentale 50 pins | [AUDIT_A6_CANDIDATE_DEPENDENCIES_V01.json](../AUDIT_A6_CANDIDATE_DEPENDENCIES_V01.json) | Vérifier post-intégration |

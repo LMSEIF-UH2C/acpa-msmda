@@ -1,32 +1,18 @@
 {
   "schema_version": 1,
-  "revision": 70,
+  "revision": 71,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": {
-    "actor": "interactive_assistant",
-    "intervention_id": "INT-APP-A5-0019",
-    "task_id": "A5",
-    "acquired_utc": "2026-11-28T18:05:58.979Z",
-    "base_head": "12f6b300aa2d853ae4f5d0412cc52015fcad984c",
-    "run_refs": [
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46192067636",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46192067643",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46192067745",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46192067675",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46192062868"
-    ],
-    "resume_note": "A5 RET-020 : run 46187951357 terminal 6/18 PASS invalid_pin, 12/18 FAIL avant interaction, sélecteur filter(has=checkbox) utilise un locator déjà scoped au panneau au lieu d'un locator relatif. Les quatre régressions sont success. Archive 15281175143 SHA256 déclaré a6f1d62de769c442ff8fc4fa5af158967ed1eb6ee0fef78e8166e37eea0de83a (non recalculé dans cette passe). Correctif script seul 3b00f41168b7f227f0d9aec11b0faab6dcc6df30 : has=page.get_by_role(...) relatif, assert unicité widget, tap et assertions inchangées, 18 cas toujours exigés; résultat non présumé. Nouveau document MATRICE_QUALIFICATION_CALC_F14_V01.md consolide preuves et limites des neuf portes et ressources Calc F14, aucune porte promue, aucun manifeste approuvé, aucun test hors ligne ou scolaire nouveau. A6 sécurité préparée, périmètre inchangé; main stable inchangée."
-  },
+  "lock": null,
   "last_handoff": {
     "actor": "interactive_assistant",
-    "intervention_id": "INT-APP-A4-0018",
+    "intervention_id": "INT-APP-A5-0019",
     "completed": "2026-11-28",
-    "summary": "Clôture technique A4 limitée au prototype isolé : 5/5 workflows du commit b81690de terminaux success, logs A4 Python 3.12 et 3.14 relus, 26 tests chacun (52/52), mêmes résultats 10 scénarios et 100 pools (graine 20261128), 34/34 liaisons documentaires et 0 admission. Couverture obligatoire complète I 2/10, P≤2 7/10, E 8/10; S01 seul gain E vs P, trois outils; S02 absence de configuration complète (budget), S10 exigence non modélisée; S04 et S06 un outil suffit. Ce sont des fixtures construites, non des effets empiriques. A4 TECH_VERIFIED pour périmètre expérimental uniquement, pas de comparaison réelle appariée, ni qualification opérationnelle des 34 pistes. A5 READY, verrou A4 libéré. A6 recette interne conformément à la décision du porteur; gates confirmatoires inchangées.",
+    "summary": "Clôture technique A5 au SHA 3b00f41168b7f227f0d9aec11b0faab6dcc6df30 : 5/5 workflows terminaux success ; panneau 46192062868, 18/18 cas uniques (6 positifs synthétiques, 6 dossier vide, 6 pin invalide), FR/AR/EN × Chromium/WebKit ; 5/5 contrôles SHA finaux OK. Archive 15282531139 téléchargée et SHA256 recalculé conforme f4073116876c3f1ac2702e78aa4d9dc7d5e156e56a0cb576f8cb1f8dc2535daa, CRC OK, 18 captures et 18 résultats PASS, trois logs sans traceback. RET-020 clos au périmètre de la recette automatisée, sans modification moteur ; échecs précédents conservés. Qualification Calc F14 : preuves fonctionnelles bornées mais contexte cible et neuf portes non établis ; décision d'abstention motivée (aucun manifeste approuvé, aucun candidat réel admis). A5 TECH_VERIFIED pour livraison expérimentale de l'interface, pas validation opérationnelle réelle. A6 READY pour recette interne et audit sécurité, avec maintien des restrictions et des conditions d'admission/publication; A7 BLOCKED. Aucune donnée élève, pas de validation indépendante nouvelle, pas de changement main. Le dossier Calc demeure réouvrable sur preuves et décision explicite; ne pas assimiler cette clôture technique à une autorisation de recommandation réelle.",
     "next_task": null,
-    "next_application_task": "A5",
-    "evidence": "../AUDIT_APPLICATION_A4_V01.json"
+    "next_application_task": "A6",
+    "evidence": "../AUDIT_APPLICATION_A5_V01.json"
   },
   "priority_queue": [],
   "tasks": [
@@ -343,16 +329,17 @@
       },
       {
         "id": "A5",
-        "status": "IN_PROGRESS",
+        "status": "TECH_VERIFIED",
         "deps": [
           "A4"
         ],
-        "next": "Verify terminal 18-case retest and integrity hash. Review Calc F14 contextual matrix; validate target context and necessary evidence or abstain. No real admission without explicit approved dossier; A6 security remains prepared.",
-        "evidence": "../AUDIT_APPLICATION_A5_V01.json"
+        "next": "A6 internal acceptance and security audit; real Calc dossier remains unapproved, reopen only on actual context evidence and explicit decision.",
+        "evidence": "../AUDIT_APPLICATION_A5_V01.json",
+        "scope": "Interface expérimentale, admission interne conditionnelle et abstention vérifiées techniquement; aucun candidat réel admis."
       },
       {
         "id": "A6",
-        "status": "BLOCKED",
+        "status": "READY",
         "deps": [
           "A5"
         ],
@@ -361,7 +348,8 @@
           "status": "PLAN_AND_LIMITED_STATIC_PREAUDIT_ONLY",
           "evidence": "../PLAN_AUDIT_SECURITE_A6_V01.md",
           "scope": "contextualized security and scientific integrity, no certification; A6 still blocked"
-        }
+        },
+        "next": "Begin read-only security and internal acceptance audit on exact integration SHA, using PLAN_AUDIT_SECURITE_A6_V01.md; no activation of real admission, no release until owner approval and applicable gates."
       },
       {
         "id": "A7",
@@ -374,8 +362,8 @@
     ],
     "integration_commit": "3b00f41168b7f227f0d9aec11b0faab6dcc6df30",
     "pr": 82,
-    "regression_status": "PENDING_RELATIVE_CHECKBOX_LOCATOR_RETEST",
-    "next_task": "A5",
+    "regression_status": "SUCCESS_A5_TECHNICAL_CLOSURE",
+    "next_task": "A6",
     "dual_entry": {
       "stable": "v0.2.0 baseline, default",
       "experimental": "opt-in separate route; no automatic switch or promotion before documented owner acceptance and applicable evidence gates"

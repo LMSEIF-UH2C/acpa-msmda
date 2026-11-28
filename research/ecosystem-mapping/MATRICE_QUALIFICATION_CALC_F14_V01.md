@@ -28,3 +28,5 @@ Ressources : coût logiciel et coût obligatoire total à distinguer ; budget nu
 1. Recette positive et négative A5 : 18/18, intégrité du registre, logs.
 2. Consolider conditions de la variante cible ; contrôler fonctionnement local réellement hors réseau si exigé et documenter les contraintes, solliciter uniquement les confirmations indispensables du porteur.
 3. Évaluer le dossier sur la base des preuves ; si incomplet, abstention motivée. Ne jamais assouplir les portes pour obtenir un candidat. A6 sécurité et recette interne selon plan distinct.
+## Décision de clôture technique A5
+Abstention motivée : les neuf portes et les ressources du contexte scolaire cible restent insuffisamment établies ; aucun manifeste approuvé, aucun candidat admis. Les preuves fonctionnelles restent acquises dans leurs limites. La clôture technique de l'interface ne vaut pas qualification opérationnelle de Calc. Réouverture du dossier sur preuves contextuelles et décision explicite.

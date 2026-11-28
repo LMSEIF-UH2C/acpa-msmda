@@ -91,3 +91,5 @@ A6 : risques SEC-01/03/08 consignés dans AUDIT_APPLICATION_A6_V01.md ; constat 
 RET-021 — erreur harnais A6 import longitudinal (PYTHONPATH absent), deux suites non exécutées. Retest corrigé lancé. SEC-04 — avis dépendances confirmés par scanner, candidat à tester, pas de correction confirmée. Voir AUDIT_A6_SCANS_V01.json.
 
 RET-021 — CLOS au périmètre harnais ciblé : 49/49 tests réussis après correction PYTHONPATH. RET-022 — deux assertions Vega-Lite en échec dans chacun des environnements candidats ; changement de type amont identifié, retest requis, pas de correction confirmée. SEC-04 — scan candidat sans avis connu selon logs, adoption non réalisée. Voir AUDIT_A6_CANDIDATE_DEPENDENCIES_V01.json.
+
+RET-022 — CLOS pour assertions de graphiques AppTest (642/642), rendu visuel réel Lab à vérifier. RET-023 — changement DOM React Aria, 24 échecs harnais avant interaction, correctif compatible BaseWeb/React Aria lancé, résultat à établir. SEC-04 — audit exact 50/50 par environnement, 0 avis connu, adoption non réalisée.

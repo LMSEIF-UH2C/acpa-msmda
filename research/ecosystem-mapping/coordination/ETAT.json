@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 77,
+  "revision": 78,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
@@ -11,13 +11,14 @@
     "acquired_utc": "2026-11-28T22:13:22.906Z",
     "base_head": "cd32c250b3c24f6106d53e0e2a292162c740fdc9",
     "run_refs": [
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46198569253",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46198569223",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46198569224",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46198569220",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46198564440"
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46199779049",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46199779033",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46199778995",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46199778990",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46199775208",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46199775178"
     ],
-    "resume_note": "A6 : run 46196838316, candidat Pillow13.0.0/Streamlit1.67.0 installé avec pip check réussi et requirements originaux intacts sous Python3.12/3.14. pip-audit annonce No known vulnerabilities found sur les deux freezes résolus (logs relus; artefacts et couverture exacte non revérifiés ici). Régressions 319/321 chacune, 638/642 exécutions; deux échecs identiques sur comptage de graphiques Lab. Source officielle Streamlit confirme changement de type enqueue arrow_vega_lite_chart (1.52) vers vega_lite_chart (1.67); hypothèse du harnais à confirmer par retest, pas preuve de rendu réel. RET-022 : tests acceptent les deux types, seuils graphiques inchangés; commit fe765d1d6b63184bb939b0e8e58d33d40f743877 modifie seulement deux fichiers de tests et workflow candidat, ajoute parcours navigateur A2/A5 dans chaque environnement (Chromium/WebKit, FR/AR/EN, preuve d'intégrité), versions non adoptées. RET-021 : job isolé du run 46196838220 réussi, 49/49 tests ciblés (9 Excel,2 photo,6 longitudinal,4 journal,28 moteur expérimental), deux AppTest contexte borné et déduplication votes par session observée; scan baseline reste en échec. Quatre régressions générales réussies au SHA précédent. Voir AUDIT_A6_CANDIDATE_DEPENDENCIES_V01.json. Aucun changement moteur ni requirements ni main; A6 ouverte, aucune admission réelle ni publication."
+    "resume_note": "A6 : run 46198564440 terminal ; 4/4 régressions baseline success. Candidat Python3.12/3.14 : 642/642 tests, 36/36 dual-entry, 12/12 contrôles décisionnels inclus, 2/2 empreintes registre dual-entry, scan 2/2 sans avis. Panneau interne 12/36 PASS (invalid_pin), 24/36 FAIL avant confirmation, empreintes finales non atteintes. Archives 15284727739 et 15284484333 téléchargées, SHA256 recalculés conformes b9461d36a5196888cea5e6c952d78777984ca83d768965812cef7de06fb50c9e et 0eac91b52cfc70c9408241f0384bfb301bb1e0829f77a019334f1dc4d2d701cd, CRC OK, 12 HTML échec chacune. Freeze identique 50 paquets, SHA 7a9f9f743eca3eea825f90398b405393e53538448518e64638c147e0c460a939, égalité exacte des 50 noms normalisés et versions dans chaque rapport pip-audit, 0 ignoré et 0 avis. RET-022 résolu au périmètre test AppTest, pas preuve de rendu réel des graphiques Lab. RET-023 : DOM archivé confirme React Aria label[data-react-aria-pressable=true] avec div indicateur visible au lieu de BaseWeb label[data-baseweb=checkbox] > span. Commit a8c39d66981daca01080bb70ac898f5eb9f3a84e : adaptation harnais aux deux DOM, tap/état/activation et critères inchangés ; sept dépendances supplémentaires épinglées dans candidat (anyio4.16.0, h11 0.16.0, itsdangerous2.2.0, python-multipart0.0.34, starlette1.10.0, uvicorn0.55.0, websockets17.4), empreinte freeze et couverture audit 50/50 exactes exigées. Aucun changement requirements ou moteur; A6 ouverte, SEC-04 non clos, pas de publication/admission. Retest à vérifier."
   },
   "last_handoff": {
     "actor": "interactive_assistant",
@@ -359,11 +360,11 @@
         ],
         "scope": "Recette interne documentée, contrôles techniques et pédagogiques sur preuves, acceptation explicite du porteur; pas de panel expert supplémentaire obligatoire pour la version expérimentale.",
         "security_preparation": {
-          "status": "CANDIDATE_SCAN_CLEAR_BROWSER_RETEST_PENDING",
+          "status": "PINNED_CANDIDATE_BROWSER_RETEST_PENDING",
           "evidence": "../AUDIT_APPLICATION_A6_V01.md",
           "scope": "12 domains initial matrix, targeted static checks only; no certification"
         },
-        "next": "Verify terminal candidate full suites and browser A2/A5 plus scans, exact audited coverage and artifacts; adopt candidate only after compatible evidence, then continue remaining security domains.",
+        "next": "Verify terminal candidate and baseline panel retests, full regression, exact pinned 50-package audit and hash controls. Adopt candidate only after success; test Lab visual rendering, two browser sessions and remaining A6 security controls.",
         "evidence": "../AUDIT_APPLICATION_A6_V01.md"
       },
       {
@@ -375,9 +376,9 @@
         ]
       }
     ],
-    "integration_commit": "fe765d1d6b63184bb939b0e8e58d33d40f743877",
+    "integration_commit": "a8c39d66981daca01080bb70ac898f5eb9f3a84e",
     "pr": 82,
-    "regression_status": "PENDING_A6_CHART_COMPATIBILITY_AND_CANDIDATE_BROWSER",
+    "regression_status": "PENDING_A6_REACT_ARIA_BROWSER_AND_PINNED_CANDIDATE",
     "next_task": "A6",
     "dual_entry": {
       "stable": "v0.2.0 baseline, default",

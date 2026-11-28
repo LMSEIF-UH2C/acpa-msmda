@@ -57,3 +57,13 @@ A6 : run 46196838316, candidat Pillow13.0.0/Streamlit1.67.0 installé avec pip c
 - [Public web demo](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46198569224) — in_progress/pending
 - [Independent R validation](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46198569220) — completed/success
 - [A6 candidate dependency upgrade](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46198564440) — in_progress/pending
+
+## Troisième passage candidat
+A6 : run 46198564440 terminal ; 4/4 régressions baseline success. Candidat Python3.12/3.14 : 642/642 tests, 36/36 dual-entry, 12/12 contrôles décisionnels inclus, 2/2 empreintes registre dual-entry, scan 2/2 sans avis. Panneau interne 12/36 PASS (invalid_pin), 24/36 FAIL avant confirmation, empreintes finales non atteintes. Archives 15284727739 et 15284484333 téléchargées, SHA256 recalculés conformes b9461d36a5196888cea5e6c952d78777984ca83d768965812cef7de06fb50c9e et 0eac91b52cfc70c9408241f0384bfb301bb1e0829f77a019334f1dc4d2d701cd, CRC OK, 12 HTML échec chacune. Freeze identique 50 paquets, SHA 7a9f9f743eca3eea825f90398b405393e53538448518e64638c147e0c460a939, égalité exacte des 50 noms normalisés et versions dans chaque rapport pip-audit, 0 ignoré et 0 avis. RET-022 résolu au périmètre test AppTest, pas preuve de rendu réel des graphiques Lab. RET-023 : DOM archivé confirme React Aria label[data-react-aria-pressable=true] avec div indicateur visible au lieu de BaseWeb label[data-baseweb=checkbox] > span. Commit a8c39d66981daca01080bb70ac898f5eb9f3a84e : adaptation harnais aux deux DOM, tap/état/activation et critères inchangés ; sept dépendances supplémentaires épinglées dans candidat (anyio4.16.0, h11 0.16.0, itsdangerous2.2.0, python-multipart0.0.34, starlette1.10.0, uvicorn0.55.0, websockets17.4), empreinte freeze et couverture audit 50/50 exactes exigées. Aucun changement requirements ou moteur; A6 ouverte, SEC-04 non clos, pas de publication/admission. Retest à vérifier.
+
+- [Mobile navigation REC-Y002](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46199779049) — in_progress/pending
+- [Tests ACPA MSMDA](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46199779033) — in_progress/pending
+- [Public web demo](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46199778995) — in_progress/pending
+- [Independent R validation](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46199778990) — completed/success
+- [A6 candidate dependency upgrade](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46199775208) — in_progress/pending
+- [A5 internal review panel acceptance](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46199775178) — in_progress/pending

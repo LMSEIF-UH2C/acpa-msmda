@@ -1,10 +1,18 @@
 {
   "schema_version": 1,
-  "revision": 73,
+  "revision": 74,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": null,
+  "lock": {
+    "actor": "interactive_assistant",
+    "intervention_id": "INT-APP-A6-0021",
+    "task_id": "A6",
+    "acquired_utc": "2026-11-28T22:13:22.906Z",
+    "base_head": "cd32c250b3c24f6106d53e0e2a292162c740fdc9",
+    "run_refs": [],
+    "resume_note": "Owner authorizes continuation. Isolated security checks; redacted secret scans, dependency audit and local fixtures. No production tests, release or operational admission."
+  },
   "last_handoff": {
     "actor": "interactive_assistant",
     "intervention_id": "INT-APP-A6-0020",
@@ -339,7 +347,7 @@
       },
       {
         "id": "A6",
-        "status": "READY",
+        "status": "IN_PROGRESS",
         "deps": [
           "A5"
         ],

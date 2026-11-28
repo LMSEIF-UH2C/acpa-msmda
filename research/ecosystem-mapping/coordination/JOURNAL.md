@@ -108,3 +108,5 @@
 | 2026-11-28 | interactive_assistant | INT-APP-A6-0020 | Réservation A6 | Accord du porteur, audit lecture seule, SHA 3b00f41168b7f227f0d9aec11b0faab6dcc6df30 | [Plan](../PLAN_AUDIT_SECURITE_A6_V01.md) | Contrôles ciblés |
 
 | 2026-11-28 | interactive_assistant | INT-APP-A6-0020 | Premier audit A6 et libération | Matrice 12 domaines, constats statiques, pas de correctif ni validation finale | [AUDIT_APPLICATION_A6_V01.md](../AUDIT_APPLICATION_A6_V01.md) | Scans et tests locaux |
+
+| 2026-11-28 | interactive_assistant | INT-APP-A6-0021 | Réservation A6 | Poursuite autorisée, tests isolés et scans expurgés | [Audit](../AUDIT_APPLICATION_A6_V01.md) | Recette ciblée |

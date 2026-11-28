@@ -1,6 +1,6 @@
 # Checklist de coordination — 28/11/2026
-Référence V0.1.73; [état machine](ETAT.json) faisant foi. [Règles](README.md) · [Journal](JOURNAL.md).
-**Verrou : LIBRE. A6 READY pour poursuite de la recette, premier audit partiel réalisé.** [Dossier de passage](../GATE_VALIDATION_EQUIPE_V01.md).
+Référence V0.1.74; [état machine](ETAT.json) faisant foi. [Règles](README.md) · [Journal](JOURNAL.md).
+**Verrou : A6 — INT-APP-A6-0021 (assistant interactif).** [Dossier de passage](../GATE_VALIDATION_EQUIPE_V01.md).
 14 acquis techniques, 5 interventions humaines, 5 bloqués. Récupération historique terminée au périmètre disponible; proposition de limitation à approuver, aucun passage confirmatoire autorisé.
 | ID | Phase | Jalon | État | Responsable | Dépendances | Preuve / suite |
 |---|---:|---|---|---|---|---|
@@ -125,3 +125,6 @@ Audit lecture seule autorisé par le porteur; SHA applicatif 3b00f41168b7f227f0d
 
 ## État courant — révision 73
 A6 autorisée par porteur, réservation INT-APP-A6-0020, premier passage statique ciblé au SHA 3b00f41168b7f227f0d9aec11b0faab6dcc6df30. Inventaire arbre non tronqué, aucun nom de secret correspondant aux motifs ciblés (pas scan historique/contenu); protections imports XLSX/JSON/photos observées, typage export XLSX, validation codes CSV; risques conditionnels accès panneau, hygiène secrets, avis anonymes par session influençant classement historique (bonus ±6 avant saturation, aucun effet empirique ni attaque prouvée), clé de confirmation contexte à vérifier. Matrice 12 domaines dans AUDIT_APPLICATION_A6_V01.md. Aucun test actif/scan CVE, aucun correctif, aucune publication, admission réelle 0. Bloc borné achevé, verrou libéré, A6 READY pour contrôles locaux et scans; A7 BLOCKED. Aucun changement des jalons scientifiques.
+
+## Réservation A6 — révision 74
+Tests locaux et scans expurgés; SHA 3b00f41168b7f227f0d9aec11b0faab6dcc6df30.

@@ -4,6 +4,7 @@ on:
     branches: [integration/ecosystem-v030]
     paths:
       - '.github/workflows/experimental-security-a6.yml'
+      - 'requirements.txt'
       - 'scripts/audit_a6_security.py'
       - 'scripts/check_a6_session_integrity.py'
   workflow_dispatch:

@@ -1,9 +1,10 @@
-name: A6 candidate dependency upgrade
+name: A6 adopted dependency verification
 on:
   push:
     branches: [integration/ecosystem-v030]
     paths:
       - '.github/workflows/experimental-security-upgrade.yml'
+      - 'requirements.txt'
       - 'tests/test_lab_results.py'
       - 'tests/test_lab_runtime.py'
       - 'scripts/check_internal_review_panel.py'
@@ -25,13 +26,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - name: Resolve candidate only; preserve project requirements
+      - name: Verify adopted pinned requirements in clean environment
         run: |
           mkdir -p a6-candidate-evidence
           sha256sum requirements.txt > a6-candidate-evidence/original-requirements.sha256
-          sed -e 's/^pillow==11\.3\.0$/pillow==13.0.0/' -e 's/^streamlit==1\.52\.0$/streamlit==1.67.0/' requirements.txt > a6-candidate-evidence/candidate-requirements.txt
-          # Pin the seven additional packages resolved identically in both audited candidates.
-          printf '%s\n' anyio==4.16.0 h11==0.16.0 itsdangerous==2.2.0 python-multipart==0.0.34 starlette==1.10.0 uvicorn==0.55.0 websockets==17.4 >> a6-candidate-evidence/candidate-requirements.txt
+          cp requirements.txt a6-candidate-evidence/candidate-requirements.txt
           grep -Fx 'pillow==13.0.0' a6-candidate-evidence/candidate-requirements.txt
           grep -Fx 'streamlit==1.67.0' a6-candidate-evidence/candidate-requirements.txt
           python -m venv /tmp/a6-candidate

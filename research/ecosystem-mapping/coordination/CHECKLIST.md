@@ -1,5 +1,5 @@
 # Checklist de coordination — 28/11/2026
-Référence V0.1.74; [état machine](ETAT.json) faisant foi. [Règles](README.md) · [Journal](JOURNAL.md).
+Référence V0.1.75; [état machine](ETAT.json) faisant foi. [Règles](README.md) · [Journal](JOURNAL.md).
 **Verrou : A6 — INT-APP-A6-0021 (assistant interactif).** [Dossier de passage](../GATE_VALIDATION_EQUIPE_V01.md).
 14 acquis techniques, 5 interventions humaines, 5 bloqués. Récupération historique terminée au périmètre disponible; proposition de limitation à approuver, aucun passage confirmatoire autorisé.
 | ID | Phase | Jalon | État | Responsable | Dépendances | Preuve / suite |
@@ -128,3 +128,6 @@ A6 autorisée par porteur, réservation INT-APP-A6-0020, premier passage statiqu
 
 ## Réservation A6 — révision 74
 Tests locaux et scans expurgés; SHA 3b00f41168b7f227f0d9aec11b0faab6dcc6df30.
+
+## Checkpoint A6 — révision 75
+A6 : commit 5750a31ae63e686dc22154ba4828181b1634ed53 ajoute exclusivement workflow experimental-security-a6.yml et deux scripts de test (aucun code métier). Gitleaks 8.30.1 officiel, archive Linux SHA256 épinglé d'après métadonnées release ; checkout profondeur complète et git --all, compte refs/commits, redaction 100%, seuls comptes par règle publiés (pas secret, chemin ou ligne). Périmètre refs récupérées, pas toutes références supprimées, faux négatifs possibles. pip-audit 2.10.1, service PyPI, liste épinglée requirements.txt sans résolution, couverture des paquets déclarés et inconnus contrôlée; pas audit OS ni dépendances non déclarées. Jobs isolés : deux instances Streamlit AppTest, contexte activité/effectif, pas deux clients WebSocket réels ; votes via deux dictionnaires de session et stockage temporaire, preuve de périmètre de déduplication seulement ; relance tests Excel, photo, données longitudinales, sauvegardes journal et admission expérimentale. Aucun test public, aucun secret publié, aucun correctif métier ni admission réelle. Résultats à vérifier avant conclusion; scans non nuls ou incomplets bloquent succès de job. A7 demeure bloquée.

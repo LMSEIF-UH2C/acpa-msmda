@@ -110,3 +110,5 @@
 | 2026-11-28 | interactive_assistant | INT-APP-A6-0020 | Premier audit A6 et libération | Matrice 12 domaines, constats statiques, pas de correctif ni validation finale | [AUDIT_APPLICATION_A6_V01.md](../AUDIT_APPLICATION_A6_V01.md) | Scans et tests locaux |
 
 | 2026-11-28 | interactive_assistant | INT-APP-A6-0021 | Réservation A6 | Poursuite autorisée, tests isolés et scans expurgés | [Audit](../AUDIT_APPLICATION_A6_V01.md) | Recette ciblée |
+
+| 2026-11-28 | interactive_assistant | INT-APP-A6-0021 | Scans et tests isolés | Workflow et deux scripts ajoutés; aucun succès présumé | [Commit](https://github.com/LMSEIF-UH2C/acpa-msmda/commit/5750a31ae63e686dc22154ba4828181b1634ed53) | Lire résultats |

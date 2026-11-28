@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 74,
+  "revision": 75,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
@@ -10,8 +10,14 @@
     "task_id": "A6",
     "acquired_utc": "2026-11-28T22:13:22.906Z",
     "base_head": "cd32c250b3c24f6106d53e0e2a292162c740fdc9",
-    "run_refs": [],
-    "resume_note": "Owner authorizes continuation. Isolated security checks; redacted secret scans, dependency audit and local fixtures. No production tests, release or operational admission."
+    "run_refs": [
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46195718342",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46195718403",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46195718321",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46195718331",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46195713403"
+    ],
+    "resume_note": "A6 : commit 5750a31ae63e686dc22154ba4828181b1634ed53 ajoute exclusivement workflow experimental-security-a6.yml et deux scripts de test (aucun code métier). Gitleaks 8.30.1 officiel, archive Linux SHA256 épinglé d'après métadonnées release ; checkout profondeur complète et git --all, compte refs/commits, redaction 100%, seuls comptes par règle publiés (pas secret, chemin ou ligne). Périmètre refs récupérées, pas toutes références supprimées, faux négatifs possibles. pip-audit 2.10.1, service PyPI, liste épinglée requirements.txt sans résolution, couverture des paquets déclarés et inconnus contrôlée; pas audit OS ni dépendances non déclarées. Jobs isolés : deux instances Streamlit AppTest, contexte activité/effectif, pas deux clients WebSocket réels ; votes via deux dictionnaires de session et stockage temporaire, preuve de périmètre de déduplication seulement ; relance tests Excel, photo, données longitudinales, sauvegardes journal et admission expérimentale. Aucun test public, aucun secret publié, aucun correctif métier ni admission réelle. Résultats à vérifier avant conclusion; scans non nuls ou incomplets bloquent succès de job. A7 demeure bloquée."
   },
   "last_handoff": {
     "actor": "interactive_assistant",
@@ -353,11 +359,11 @@
         ],
         "scope": "Recette interne documentée, contrôles techniques et pédagogiques sur preuves, acceptation explicite du porteur; pas de panel expert supplémentaire obligatoire pour la version expérimentale.",
         "security_preparation": {
-          "status": "PARTIAL_STATIC_AUDIT",
+          "status": "ISOLATED_AUDIT_RUNS_STARTED",
           "evidence": "../AUDIT_APPLICATION_A6_V01.md",
           "scope": "12 domains initial matrix, targeted static checks only; no certification"
         },
-        "next": "Run secret-history and dependency scans with redaction; local two-session isolation, feedback integrity and import/export tests; present findings before corrective patches.",
+        "next": "Inspect exact-SHA terminal results of scan and isolated-tests, verify redacted summaries and focused tests; distinguish findings from errors; propose fixes with evidence before changing app. Extend real two-browser session coverage and remaining audit domains.",
         "evidence": "../AUDIT_APPLICATION_A6_V01.md"
       },
       {
@@ -369,9 +375,9 @@
         ]
       }
     ],
-    "integration_commit": "3b00f41168b7f227f0d9aec11b0faab6dcc6df30",
+    "integration_commit": "5750a31ae63e686dc22154ba4828181b1634ed53",
     "pr": 82,
-    "regression_status": "SUCCESS_A5_TECHNICAL_CLOSURE",
+    "regression_status": "PENDING_A6_ISOLATED_SECURITY_CHECKS",
     "next_task": "A6",
     "dual_entry": {
       "stable": "v0.2.0 baseline, default",

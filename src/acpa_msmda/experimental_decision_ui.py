@@ -109,24 +109,41 @@ def render_decision(path, lang):
                 else:
                     if not unsupported:
                         from .exploratory_composition import explore, compose
-                        options = explore(required, optional, offline, int(budget), int(devices), request)
+                        options = explore(required, optional, offline, int(budget), int(devices), request, lang=lang)
                         st.subheader(msg("Pistes de composition à vérifier","مسارات تركيب للتحقق","Composition leads to verify"))
-                        st.caption(msg("Correspondances heuristiques, pas une couverture validée. Vérifiez coûts, compatibilité et confidentialité.","مطابقات استكشافية وليست تغطية مثبتة. تحقق من التكلفة والتوافق والخصوصية.","Heuristic matches, not validated coverage. Check costs, compatibility and privacy."))
+                        st.caption(msg("Pistes documentaires ou lexicales, non validées en situation. Coût réel par séance, capacité simultanée, plateforme, confidentialité et accessibilité restent à vérifier.","مسارات وثائقية أو لفظية غير مثبتة ميدانياً. يجب التحقق من الكلفة الفعلية وعدد الأجهزة والمنصة والخصوصية وإمكانية الوصول.","Documentary or lexical leads, not validated in practice. Session cost, simultaneous capacity, platform, privacy and accessibility remain to be checked."))
                         combination = compose(options, required, optional)
+                        def show_group(group, key):
+                            for tool in group["tools"]:
+                                st.write(tool["name"] + " — " + ", ".join(fn(x) for x in tool["roles"]))
+                                st.caption("; ".join(fn(role) + ": " + (msg("usage documenté","استخدام موثق","documented use") if evidence == "documentary" else msg("indice lexical","مؤشر لفظي","lexical lead")) for role, evidence in tool["role_evidence"].items()))
+                                if tool.get("price_label"):
+                                    st.caption(msg("Prix affiché par la source (pas le coût de séance)","سعر المصدر وليس كلفة الحصة","Source price, not session cost") + ": " + tool["price_label"])
+                                if tool.get("platforms"):
+                                    st.caption(msg("Plateformes annoncées","المنصات المعلنة","Listed platforms") + ": " + ", ".join(tool["platforms"]))
+                                if tool.get("offline_announced"):
+                                    st.caption(msg("Hors ligne annoncé, à vérifier","العمل دون إنترنت معلن ويحتاج للتحقق","Offline use advertised; verify"))
+                                st.link_button(msg("Source documentaire","المصدر الوثائقي","Documentary source"), tool["source_url"], key=f"composition_{key}_{tool['id']}")
+                            for field, title in (("missing", msg("Besoins obligatoires sans piste","حاجات إلزامية دون مسار","Required needs without leads")), ("missing_optional", msg("Besoins facultatifs sans piste","حاجات اختيارية دون مسار","Optional needs without leads"))):
+                                if group[field]:
+                                    st.caption(title + ": " + ", ".join(fn(x) for x in group[field]))
                         if combination["tools"]:
                             st.write(msg("Composition exploratoire proposée","تركيب استكشافي مقترح","Suggested exploratory combination"))
-                            for tool in combination["tools"]:
-                                st.write(tool["name"] + " — " + ", ".join(fn(x) for x in tool["roles"]))
-                            if combination["missing"]:
-                                st.caption(msg("Besoins sans piste","حاجات دون مسار","Needs without leads") + ": " + ", ".join(fn(x) for x in combination["missing"]))
+                            show_group(combination, "primary")
+                            for index, alternative in enumerate(combination["alternatives"]):
+                                with st.expander(msg("Alternative","بديل","Alternative") + f" {index+1}"):
+                                    show_group(alternative, f"alt_{index}")
+                        else:
+                            st.warning(msg("Aucune piste compatible avec les filtres documentaires.","لا توجد مسارات توافق المرشحات الوثائقية.","No lead passes the documentary filters."))
+                            show_group(combination, "empty")
                         for option in options:
                             st.write(fn(option["function"]))
                             for tool in option["tools"]:
                                 st.write(tool["name"])
-                                st.link_button(msg("Source officielle","المصدر الرسمي","Official source"), tool["source_url"], key=f"composition_source_{option['function']}_{tool['id']}")
+                                st.link_button(msg("Source documentaire","المصدر الوثائقي","Documentary source"), tool["source_url"], key=f"composition_source_{option['function']}_{tool['id']}")
                             if not option["tools"]:
                                 st.caption(msg("Aucune piste identifiée pour ce besoin.","لم يتم تحديد مسار لهذه الحاجة.","No lead identified for this need."))
-                    st.warning(msg("Aucune recommandation opérationnelle","لا توجد توصية تشغيلية","No operational recommendation"))
+                    st.warning(msg("Aucune recommandation opérationnelle validée","لا توجد توصية تشغيلية مثبتة","No validated operational recommendation"))
                     st.caption(msg("Couverture non évaluée : preuves contextuelles, identité et correspondances fonctionnelles à établir.",
                                    "لم يتم تقييم التغطية: يجب إثبات الأدلة السياقية والهوية وتطابق الوظائف.",
                                    "Coverage not assessed: contextual evidence, identity and function mapping remain to be established."))

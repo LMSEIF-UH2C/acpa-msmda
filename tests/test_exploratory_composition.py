@@ -9,7 +9,7 @@ def test_exploratory_constraints():
             {"id":"b","name":"B","source_url":"https://example.org","matched_terms":["evaluation"],"offline_hint":False},
             {"id":"c","name":"C","source_url":"https://example.org","matched_terms":["evaluation"],"offline_hint":True,"device":True},
         ]}
-    rows = explore(["F03"], ["F13"], True, 0, 1, recommender=fake)
+    rows = explore(["F03"], ["F13"], True, 0, 1, recommender=fake, loader=lambda: [])
     assert [x["id"] for x in rows[0]["tools"]] == ["a"]
     assert rows[1]["tools"] == []
     assert explore(["F03"], [], False, 0, 0, recommender=fake)[0]["tools"] == []
@@ -40,3 +40,44 @@ class CompositionRegression(unittest.TestCase):
         self.assertTrue(result["tools"])
         self.assertEqual(result["missing"], [])
         self.assertTrue(all(tool["source_url"].startswith("https://") for tool in result["tools"]))
+
+    def test_real_user_scenario_and_languages(self):
+        import json
+        from acpa_msmda.exploratory_composition import compose
+        required = ["F03", "F05", "F10"]
+        optional = ["F06", "F04", "F02", "F01"]
+        for lang in ("fr", "ar", "en"):
+            rows = explore(required, optional, False, 0, 30, lang=lang)
+            result = compose(rows, required, optional)
+            print("COMPOSITION_REAL", lang, json.dumps(result, ensure_ascii=False))
+            self.assertTrue(result["tools"], rows)
+            self.assertFalse(result["missing"], rows)
+            self.assertTrue(all(not t["session_cost_verified"] for t in result["tools"]))
+            self.assertEqual(len({t["id"] for t in result["tools"]}), len(result["tools"]))
+        for offline, budget, devices in ((True, 0, 1), (False, 50, 1), (False, 0, 0)):
+            result = compose(explore(required, optional, offline, budget, devices), required, optional)
+            print("COMPOSITION_CONSTRAINTS", offline, budget, devices, json.dumps(result, ensure_ascii=False))
+            if offline:
+                self.assertTrue(all(t["offline_announced"] for t in result["tools"]))
+            if not devices:
+                self.assertFalse(result["tools"])
+                self.assertEqual(set(result["missing"]), set(required))
+
+    def test_explicit_functions_and_cost_uncertainty(self):
+        data = [{"id":"x","name":"First aid","source_url":"https://example.org/aid","uses":["first aid"],"evidence_status":"OFFICIAL_SOURCE_FEATURES_ONLY","store":{"price":"Gratuit","platforms":["iOS"]}},
+                {"id":"y","name":"Quiz","source_url":"https://example.org/quiz","store":{"price":"Payant"}},
+                {"id":"z","name":"Class messaging","source_url":"https://example.org/msg","store":{"uses_internet":True}}]
+        rows = explore(["F11","F12","F13"], [], False, 0, 1, loader=lambda:data)
+        self.assertEqual([len(r["tools"]) for r in rows], [1,0,1])
+        self.assertEqual(rows[2]["tools"][0]["evidence"], "documentary")
+        self.assertFalse(rows[2]["tools"][0]["session_cost_verified"])
+        self.assertFalse(any(r["tools"] for r in explore(["F11","F12","F13"], [], True, 0, 1, loader=lambda:data)))
+
+    def test_fourth_tool_only_for_missing_required_role(self):
+        from acpa_msmda.exploratory_composition import compose
+        roles = ["F01","F02","F03","F04"]
+        rows = [{"function":role,"tools":[{"id":role,"name":role}]} for role in roles]
+        result = compose(rows, roles, [])
+        self.assertEqual(len(result["tools"]), 4)
+        self.assertEqual(result["missing"], [])
+        self.assertEqual(len(compose(rows, roles[:3], roles[3:])["tools"]), 3)

@@ -248,3 +248,6 @@ Rev111 : règle explicite du porteur de préservation intégrale des acquis et r
 
 ## Révision 112
 F6_F7_PREP réservé ; F1 résiduel vérifiable en lecture seule ; aucune publication.
+
+## Révision 113
+Rev113 : contrôle structurel sur arbres Git non tronqués, 9/9 pages,41→48 sources,47→53 fichiers tests,10→12 data,43→43 assets,7→20 scripts, zéro suppression dans ces six familles ; assets/data communs SHA blob identiques. F6 nouveau harnais six contextes historiques et trois scénarios fictifs, suites unitaires des deux SHA et mêmes 17 parcours AppTest, workflow sur branche recherche uniquement. F7 fiche de démonstration et secours créée, essai physique/hors Internet non réalisé. Nouvelle tentative DOI et API Zenodo échouée, concordance archive/hébergeur toujours non attestée. A6 et F3 acquis, aucune modification applicative ni publication. Aucun succès F6 présumé ; verrou conservé.

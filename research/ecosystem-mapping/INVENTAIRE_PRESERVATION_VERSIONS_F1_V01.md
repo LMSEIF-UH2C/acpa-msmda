@@ -16,3 +16,6 @@ Conclusion : inventaire Git vérifié, préservation des références documenté
 
 ## Révision 109
 Nouvelle tentative DOI et Zenodo non accessible ; aucune concordance archive/service confirmée.
+
+## Rev113
+Nouvelle tentative DOI et API Zenodo non accessible ; aucune concordance archive/hébergement confirmée.

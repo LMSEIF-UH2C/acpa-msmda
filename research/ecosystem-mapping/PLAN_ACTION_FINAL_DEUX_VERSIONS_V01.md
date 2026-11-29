@@ -43,3 +43,6 @@ Rev109 : V191 finale retrouvée et passages E5/E6 lus, pagination imprimée 160�
 
 ## Clarification contraignante rev111
 Les deux plateformes conservent tous leurs acquis respectifs ; les correspondances E5/E6 sont des orientations dominantes, non des spécifications de réduction. Voir RAPPORT_SCIENTIFIQUE_EVOLUTIF.md, arbitrage rev111. F3 TECH_VERIFIED borné, F1 partielle, F2 ancrage documentaire vérifié. F4 reste proposition, pas acquis. F6 contrôle les acquis propres à chaque version, pas une mise à niveau forcée. A7/F8 BLOCKED.
+
+## Rev113
+Rev113 : contrôle structurel sur arbres Git non tronqués, 9/9 pages,41→48 sources,47→53 fichiers tests,10→12 data,43→43 assets,7→20 scripts, zéro suppression dans ces six familles ; assets/data communs SHA blob identiques. F6 nouveau harnais six contextes historiques et trois scénarios fictifs, suites unitaires des deux SHA et mêmes 17 parcours AppTest, workflow sur branche recherche uniquement. F7 fiche de démonstration et secours créée, essai physique/hors Internet non réalisé. Nouvelle tentative DOI et API Zenodo échouée, concordance archive/hébergeur toujours non attestée. A6 et F3 acquis, aucune modification applicative ni publication. Aucun succès F6 présumé ; verrou conservé.

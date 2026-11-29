@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 99,
+  "revision": 100,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
@@ -10,8 +10,14 @@
     "task_id": "A6",
     "acquired_utc": "2026-11-29T09:05:37.318Z",
     "base_head": "1e4b749f4f13c1107880a8d6f5b11d0810f9e21a",
-    "run_refs": [],
-    "resume_note": "Configuration effective locale, démonstration par défaut sans route expérimentale ni revue interne, harmonisation documentation et dossier de recette. Aucun déploiement."
+    "run_refs": [
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46245862912",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46245862942",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46245862929",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46245862944",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46245857435"
+    ],
+    "resume_note": "A6 — révision 100, intervention INT-APP-A6-0025, réservation rev99 977b2fa0f9059893f7e15c98a04de5119baa00cb. Commit expérimental 09420373213e10951d2fca6239b480022c0a021c : trois documents DEPLOYMENT.md, SECURITY.md, docs/privacy-deployment.md harmonisés pour candidat v0.3.0 non publié : flags public désactivés, contrôle d'accès indépendant en interne, distinction session et avis JSONL, limites de confidentialité et dictée distante, CI bornées et approbation explicite avant publication. Aucun changement de logique applicative, moteur, catalogue, dépendances déclarées, main ni paramètres hébergement. Nouveau script scripts/check_a6_final_config.py et workflow .github/workflows/experimental-final-config.yml : lecture via API config Streamlit dans processus de sonde distinct avec même environnement local (CORS true, XSRF true, maxUploadSize 10, gatherUsageStats false), flags absents puis 0 et absence de config interne ; deux serveurs localhost sur ports 8501/8502, Chromium/WebKit × FR/EN/AR × deux modes, 12 parcours, navigation racine et requête directe de route expérimentale, absence bouton/titre/panneau, 24 captures attendues ; aucun secret collecté (options allowlistées), aucune requête volontaire à service public, aucune donnée personnelle. Options de liaison/ports passées explicitement au lancement, la sonde séparée ne prouve pas configuration effective de l'hébergeur. Playwright installé uniquement en environnement CI, pas dans requirements. 5 workflows non terminaux au dernier contrôle : 46245862912, 46245862942, 46245862929, 46245862944, 46245857435. Aucun résultat présumé ; A6 IN_PROGRESS, A7 BLOCKED, verrou conservé. Prochain jalon : vérification des 5 workflows terminaux et archive de preuves, revue des limites restantes, dossier d'acceptation explicite du porteur. Pas de publication automatique, pas de test physique ni preuve hors Internet complet."
   },
   "last_handoff": {
     "actor": "interactive_assistant",
@@ -357,7 +363,7 @@
           "evidence": "../MATRICE_SECURITE_A6_CONSOLIDEE_V01.md",
           "scope": "SEC-04 dépendances/CI vérifiées ; OS/runtime et limites restantes documentés."
         },
-        "next": "Recette de configuration locale finale, harmonisation documentation sécurité/confidentialité, dossier d'acceptation explicite porteur ; A7 reste bloquée.",
+        "next": "Vérifier les 5 workflows terminaux, les 2 sondes de configuration et 12 parcours navigateur/24 captures ; si preuves conformes, préparer acceptation explicite du porteur et maintenir A7 bloquée jusqu'à autorisation distincte.",
         "evidence": "../AUDIT_APPLICATION_A6_V01.md"
       },
       {
@@ -369,9 +375,9 @@
         ]
       }
     ],
-    "integration_commit": "c16f0f48b5ae777085e0406144c6971615b15fcc",
+    "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",
     "pr": 82,
-    "regression_status": "RET027_RET028_VERIFIED_BOUNDED",
+    "regression_status": "PENDING_A6_FINAL_CONFIG",
     "next_task": "A6",
     "dual_entry": {
       "stable": "v0.2.0 baseline, default",

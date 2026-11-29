@@ -160,3 +160,5 @@
 | 2026-11-29 | interactive_assistant | INT-APP-A6-0024 | Retest terminal, revue configuration et libération | 5/5 CI, 14/14 PDF, 8/8 JSON et graphiques, RET-027/028 clos bornés, A6 READY | [Run](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46245011153) | Configuration locale et acceptation |
 
 | 2026-11-29 | interactive_assistant | INT-APP-A6-0025 | Réservation A6 configuration | HEAD 1e4b749f, A5 TECH_VERIFIED | Configuration effective locale et documentation |
+
+| 2026-11-29 | interactive_assistant | INT-APP-A6-0025 | Recette configuration lancée | 3 documents harmonisés, 2 sondes et 12 parcours prévus, cinq CI actives | [Workflow](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46245857435) | Vérifier preuves |

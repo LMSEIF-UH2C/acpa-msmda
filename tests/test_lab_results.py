@@ -55,6 +55,32 @@ class Content(unittest.TestCase):
             self.assertTrue(r.conditions and r.limits, method)
             self.assertTrue(lr.investigate_payload(result).startswith("{"), method)
 
+    def test_mixed_anova_study_context_preserves_all_effects(self):
+        import json
+        i18n.use("en")
+        raw = results()["mixed_anova"]
+        before = copy.deepcopy(raw)
+        result = lr.with_study_context(raw, method="mixed_anova", instrument="cooper", unit="m",
+                                       protocol="P1", occasions=OCC, group=None)
+        self.assertEqual(raw, before)
+        self.assertEqual(result["occasions"], 3)
+        self.assertEqual(result["occasion_labels"], OCC)
+        self.assertIsNone(result["selected_group"])
+        exported = json.loads(lr.investigate_payload(result))
+        table = lr.build("mixed_anova", result).tables[0][1]
+        self.assertEqual(len(table), 3)
+        for row, effect in zip(table, ("group", "time", "group_time")):
+            self.assertEqual(exported[effect], raw[effect])
+            self.assertEqual(row["F"], lr.num(raw[effect]["F"]))
+            self.assertEqual(row["ddl1"], raw[effect]["df1"])
+            self.assertEqual(row["ddl2"], raw[effect]["df2"])
+            self.assertEqual(row["p"], lr.pval(raw[effect]["p"]))
+            self.assertEqual(row["η²p"], lr.num(raw[effect]["partial_eta2"]))
+        self.assertNotIn(("Group", str(raw["group"])), lr.metadata(result, "mixed_anova"))
+        with self.assertRaises(ValueError):
+            lr.with_study_context({"method": "wrong"}, method="mixed_anova", instrument="cooper",
+                                  unit="m", protocol="P1", occasions=OCC, group=None)
+
     def test_no_invented_interval_or_effect(self):
         i18n.use("fr")
         res = results()

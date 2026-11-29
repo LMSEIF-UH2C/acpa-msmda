@@ -26,6 +26,9 @@ def fixture(tag):
 
 def download_pdf(page,prefix,tag,photo):
     button=page.get_by_role("button",name="Scénario (PDF)",exact=True)
+    # Evidence from the failed Chromium download: button ancestor was data-stale=true.
+    wrapper=button.locator("xpath=ancestor::*[@data-testid='stElementContainer'][1]")
+    expect(wrapper).to_have_attribute("data-stale","false",timeout=30000)
     with page.expect_download(timeout=30000) as event:
         lab.click(button)
     raw=Path(event.value.path()).read_bytes()
@@ -155,8 +158,28 @@ def graph_case(engine,method,label,group,occasions):
         raw=lab.download(page,"lab_study_analysis_export")
         result=json.loads(raw)
         assert result["method"]==method and result["unit"]=="m"
-        assert result["group"]==group
-        assert result["occasions"]==occasions or (method=="mixed_anova" and result["occasions"]==2)
+        if method=="mixed_anova":
+            assert result["selected_group"] is None and result["occasions"]==2
+            assert result["occasion_labels"]==occasions
+            # Independent balanced 2x2 oracle: between-group t on subject averages,
+            # interaction t on changes; time tests the average change with pooled error.
+            avg_a=[statistics.mean(pair) for pair in VALUES["A"]]
+            avg_b=[statistics.mean(pair) for pair in VALUES["B"]]
+            d_a=[b-a for a,b in VALUES["A"]]; d_b=[b-a for a,b in VALUES["B"]]
+            def f_reference(a,b,sign=-1):
+                return (statistics.mean(a)+sign*statistics.mean(b))**2/(statistics.variance(a)/len(a)+statistics.variance(b)/len(b))
+            reference={"group":(f_reference(avg_a,avg_b),0.0010582462245915564),
+                       "time":(f_reference(d_a,d_b,1),0.3801043611196269),
+                       "group_time":(f_reference(d_a,d_b),0.006914577539409441)}
+            for effect,(f,p) in reference.items():
+                observed=result[effect]
+                assert (observed["df1"],observed["df2"])==(1,6)
+                assert math.isclose(observed["F"],f,rel_tol=1e-10),observed
+                assert math.isclose(observed["p"],p,rel_tol=1e-10),observed
+                assert math.isclose(observed["partial_eta2"],f/(f+6),rel_tol=1e-10),observed
+            assert "Mean (m)" in chart.inner_text() or any("Mean (m)" in v for v in labels)
+        else:
+            assert result["group"]==group and result["occasions"]==occasions
         if method=="pearson":
             a,b=zip(*VALUES["A"])
             assert result["n"]==len(a) and math.isclose(result["r"],statistics.correlation(a,b),rel_tol=1e-10)

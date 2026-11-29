@@ -204,7 +204,10 @@ with st.expander(study_labels[0]):
                         except (ValueError, TypeError, ArithmeticError):
                             st.error({"fr":"Données insuffisantes ou incompatibles avec ce test.","en":"Insufficient or incompatible data for this test.","ar":"البيانات غير كافية أو غير ملائمة لهذا الاختبار."}[current()])
                         else:
-                            result.update({"method":method,"instrument":instrument,"unit":registry[instrument]["unit"],"protocol":protocol,"occasions":occasions,"group":group})
+                            from acpa_msmda import lab_results
+                            result = lab_results.with_study_context(result, method=method, instrument=instrument,
+                                                                    unit=registry[instrument]["unit"], protocol=protocol,
+                                                                    occasions=occasions, group=group)
                             if not independent:
                                 result.update({"n_eligible":panel["n_total"],"n_complete":panel["n_complete"],"n_excluded":panel["n_excluded"]})
                             import scipy

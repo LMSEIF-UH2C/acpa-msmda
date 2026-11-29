@@ -389,6 +389,19 @@ def build(method: str, result: dict, panel_values: Sequence[Sequence[float]] | N
     return r
 
 
+def with_study_context(result: dict, *, method: str, instrument: str, unit: str, protocol: str,
+                       occasions: list[str], group: str | None) -> dict:
+    """Attach study metadata without overwriting statistics (mixed ANOVA group effect and k)."""
+    fields = {"method": method, "instrument": instrument, "unit": unit, "protocol": protocol}
+    if method == "mixed_anova":
+        fields.update({"occasion_labels": list(occasions), "selected_group": group})
+    else:
+        fields.update({"occasions": list(occasions), "group": group})
+    if result.keys() & fields.keys():
+        raise ValueError("Study metadata collides with a statistical result")
+    return {**result, **fields}
+
+
 def investigate_payload(result: dict) -> str:
     """JSON complet du résultat, tel que calculé (pour l'export de reproductibilité)."""
     return json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False)
@@ -399,7 +412,8 @@ def metadata(result: dict, method: str) -> list[tuple[str, str]]:
 
     rows = [(t("Méthode"), method), (t("Moteur statistique"), "SciPy " + str(result.get("scipy_version", "–"))),
             ("Python", platform.python_version())]
-    for key, label in (("instrument", "Instrument"), ("protocol", "Protocole"), ("group", "Groupe")):
+    group_key = "selected_group" if method == "mixed_anova" else "group"
+    for key, label in (("instrument", "Instrument"), ("protocol", "Protocole"), (group_key, "Groupe")):
         if result.get(key) is not None:
             rows.append((t(label), str(result[key])))
     return rows
@@ -486,7 +500,7 @@ def chart(method: str, result: dict, *, panel_values=None, columns=None, partici
         rows = [{"group": g, "occasion": o, "value": mean(float(r[j]) for r in vals)}
                 for g, vals in zip(group_labels or [], group_panels) if vals for j, o in enumerate(cols)]
         return alt.Chart(pd.DataFrame(rows)).mark_line(point=True, strokeWidth=3).encode(
-            x=alt.X("occasion:N", sort=cols, title=t("Occasion")), y=alt.Y("value:Q", title=t("Moyenne"), scale=alt.Scale(zero=False)),
+            x=alt.X("occasion:N", sort=cols, title=t("Occasion")), y=alt.Y("value:Q", title=t("Moyenne") + (f" ({value_title})" if unit else ""), scale=alt.Scale(zero=False)),
             color=alt.Color("group:N", title=t("Groupe")), tooltip=["group", "occasion", alt.Tooltip("value:Q", format=".2f")]), notes
     if method in ("welch", "mann_whitney", "one_way") and samples:
         notes.append(box_note)

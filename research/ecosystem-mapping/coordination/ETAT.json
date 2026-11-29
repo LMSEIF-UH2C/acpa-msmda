@@ -1,10 +1,18 @@
 {
   "schema_version": 1,
-  "revision": 118,
+  "revision": 119,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": null,
+  "lock": {
+    "actor": "interactive_assistant",
+    "intervention_id": "INT-APP-F1-FINAL-0001",
+    "task_id": "F1_F2",
+    "acquired_utc": "2026-11-29",
+    "base_head": "1e33ad4965cff4dcff31e581e5fae7ae325e1dea",
+    "run_refs": [],
+    "resume_note": "Vérification résiduelle F1 : références GitHub, archive Zenodo et hébergement autorisé, lecture seule. Aucun changement de plateformes ni publication."
+  },
   "last_handoff": {
     "actor": "interactive_assistant",
     "intervention_id": "INT-APP-F7-KIT-0001",
@@ -391,7 +399,7 @@
       },
       {
         "id": "F1_F2",
-        "status": "READY",
+        "status": "IN_PROGRESS",
         "deps": [
           "A7_DUAL_PLAN"
         ],

@@ -325,3 +325,6 @@ Recette spécifique de composition et audit rédactionnel. Web 46307356301 et R 
 
 
 **État courant rev137 :** ONLINE_V3_COMPOSITION IN_PROGRESS, candidat 47d5999c599988c7502066433c123d17114b0b10, [CI en cours](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46319128935). Aucune promotion. F1/ONLINE_V3_HOST/F7_PHYSICAL WAIT_HUMAN; A7/F8 BLOCKED.
+
+
+**État courant rev138 :** Premier correctif 47d5999 : 348 tests/mode et Web/R success; résultat réel mixte Android/iOS/plateforme inconnue, correction 58fa46f9b5c0d481bf836560c8df729b67c24b6d. Recette nouveau SHA en cours; R déjà success. Pas de promotion avant terminal.

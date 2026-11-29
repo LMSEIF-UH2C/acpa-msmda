@@ -17,7 +17,6 @@ sys.path.insert(0, str(ROOT / "src"))
 os.environ["ACPA_EXPERIMENTAL_INTERNAL_REVIEW"] = "0"
 os.environ.pop("ACPA_EXPERIMENTAL_REVIEW_CONFIG", None)
 os.environ.pop("ACPA_EXPERIMENTAL_REVIEW_CONFIG_SHA256", None)
-os.environ.pop("ACPA_EXPERIMENTAL_DB", None)
 
 @st.cache_resource(show_spinner=False)
 def preview_register():
@@ -40,6 +39,8 @@ try:
 except (FileNotFoundError, KeyError):
     enabled = False
 os.environ["ACPA_EXPERIMENTAL_ECOSYSTEM"] = "1" if enabled else "0"
+if not enabled:
+    os.environ.pop("ACPA_EXPERIMENTAL_DB", None)
 if enabled:
     try:
         directory, db = preview_register()
@@ -47,6 +48,7 @@ if enabled:
         os.environ["ACPA_FEEDBACK_PATH"] = str(Path(directory.name) / "preview-votes.jsonl")
     except Exception:
         os.environ["ACPA_EXPERIMENTAL_ECOSYSTEM"] = "0"
+        os.environ.pop("ACPA_EXPERIMENTAL_DB", None)
         st.error("Experimental register unavailable; preview disabled.")
         st.stop()
 runpy.run_path(str(ROOT / "app.py"), run_name="__main__")

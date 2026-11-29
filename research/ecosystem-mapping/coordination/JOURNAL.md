@@ -130,3 +130,5 @@
 | 2026-11-29 | interactive_assistant | INT-APP-A6-0022 | Recette réelle Lab lancée | Six paires de contextes, valeurs de référence et exports, résultats en cours | [Run](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46205650506) | Vérifier résultats terminaux et artefacts |
 
 | 2026-11-29 | interactive_assistant | INT-APP-A6-0022 | Recette Lab initiale et retest RET-025 | 2/6 paires réussies, quatre sessions complètes, archive SHA/CRC vérifiée; quatre échecs interaction conservés; retest lancé | [Initial](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46205650506) · [Retest](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46206114018) | Vérifier résultats et preuves |
+
+| 2026-11-29 | interactive_assistant | INT-APP-A6-0022 | RET-025 retest et SEC-08b | 3/6 paires réussies, 6 SVG/JSON conformes, archive SHA/CRC vérifiée; 3 échecs Chromium conservés; diagnostic géométrie et confirmation liée au pin, neuf runs lancés | [Retest](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46206114018) · [Nouveau](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46238478418) | Vérifier terminal et preuves |

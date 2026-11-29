@@ -128,3 +128,5 @@
 | 2026-11-29T00:14:55.318Z | interactive_assistant | INT-APP-A6-0022 | Réservation A6 | Rendu Lab réel et isolation navigateur; aucun résultat présumé | ETAT.json | Préparer harnais local |
 
 | 2026-11-29 | interactive_assistant | INT-APP-A6-0022 | Recette réelle Lab lancée | Six paires de contextes, valeurs de référence et exports, résultats en cours | [Run](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46205650506) | Vérifier résultats terminaux et artefacts |
+
+| 2026-11-29 | interactive_assistant | INT-APP-A6-0022 | Recette Lab initiale et retest RET-025 | 2/6 paires réussies, quatre sessions complètes, archive SHA/CRC vérifiée; quatre échecs interaction conservés; retest lancé | [Initial](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46205650506) · [Retest](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46206114018) | Vérifier résultats et preuves |

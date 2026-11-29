@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 83,
+  "revision": 84,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
@@ -11,13 +11,13 @@
     "acquired_utc": "2026-11-29T00:14:55.318Z",
     "base_head": "39b913d06cf9ded7ad73f2e73464567481ac72fa",
     "run_refs": [
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46205650506",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46205654590",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46205654562",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46205654682",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46205654557"
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46206114018",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46206117833",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46206117794",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46206117758",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46206117775"
     ],
-    "resume_note": "A6 — recette navigateur Lab, 29/11/2026, commit applicatif 7ea62eef3bc9a0fc98cd8d967392c659b95cd157 : ajout exclusif de scripts/check_a6_lab_browser.py et .github/workflows/experimental-lab-browser.yml, aucun changement métier, requirements, main ni catalogue. Workflow 46205650506 déclenché et in_progress au contrôle, quatre régressions générales également actives (46205654590, 46205654562, 46205654682, 46205654557). Protocole prospectif : Chromium/WebKit × FR/EN/AR (six paires de contextes indépendants, 12 sessions prévues; A mobile 390×844, B bureau 1280×900; même serveur local, panneau expérimental désactivé; Python 3.12, exigences adoptées, Playwright 1.52.0 dans environnement séparé). CSV synthétiques importés via interface : A 4 participants/8 mesures Cooper m, T1 moyenne 1650, T2 1700, delta +50; B 5/10, T1 2300, T2 2240, delta −60. t apparié, calcul de référence indépendant par statistics/math (n, dl, moyenne différence, dz, t); contrôle métrique affichée et JSON téléchargé (valeurs, méthode, groupe, unité, occasions, effectifs), CSV intégral comparé aux entrées et recontrôlé après effacement de B. Capture réelle du graphique, dimensions et pixels proches du bleu de la courbe moyenne; preuve partielle du rendu peint, DOM/accessibilité archivés si disponibles. Ne démontre pas à lui seul chaque coordonnée, axe ou valeur graphique; pas de validation visuelle humaine, de test matériel, journal/photos, export PDF, authentification ou sécurité globale. Aucun résultat navigateur encore obtenu, critères prospectifs inchangés en cas de retest; sauvegarder échecs et captures. A6 IN_PROGRESS, verrou conservé, A7 BLOCKED, aucune admission réelle ni publication."
+    "resume_note": "A6 — premier résultat navigateur Lab (29/11/2026), run 46205650506 terminal failure, 4/4 workflows généraux success. Six paires prévues : 2/6 PASS (WebKit EN et AR), 4/6 interrompues (Chromium FR/EN timeout option T1, Chromium AR timeout méthode t apparié, WebKit FR checkbox étude non cochée en B). Quatre sessions complètes sur douze prévues, pas de conclusion pour les huit autres. Les quatre sessions complètes ont produit CSV/JSON conformes, moyennes différentielles A +50 m (n=4, t=3.8729833462, dz=1.9364916731), B −60 m (n=5, t=−4.2426406871, dz=−1.8973665961), effacement de B sans effet sur A pour les deux paires. Archive 15287925557 téléchargée, 5509902 octets, SHA256 local 1527232173b5956d3663248cbdddef199e02f113f2f0b5bce9b7ec4e87b3c1f7 identique au digest GitHub, CRC OK. Quatre JSON de preuve, quatre SVG réellement capturés en PNG (288×351 mobile, 782×351 bureau); labels DOM : T1/T2, axe m et moyennes A 1650/1700, B 2300/2240, EN/AR; inspection visuelle directe de deux captures (EN A, AR B), cohérentes avec valeurs/direction. Pas de validation exhaustive des coordonnées ni de tous les types de graphiques. Huit HTML d'échec et captures conservés. Inspection ciblée : dans Chromium FR/EN, groupe A sélectionné, menu occasions aria-expanded=false, aucun role=option; AR, T1/T2 sélectionnés mais menu méthode fermé; WebKit FR B case non cochée, aucun import B. Le DOM React Aria expose un bouton explicite aria-haspopup=listbox et une étiquette textuelle cliquable. RET-025 OUVERT : interactions non abouties, cause exacte non prouvée, aucun défaut du moteur ou d'isolation démontré dans ces quatre paires. Retest : commit 8ea0af7445d773d75a731cd02d918a20282db90b, script de test uniquement : cibler toggle observé, attendre expansion et option visible, éviter le scroll explicite de l'option après ouverture, vérifier la sélection, interaction tactile mobile et souris bureau sur contrôles ciblés, label texte checkbox, attente 15 s. Aucun seuil ni oracle retiré, mêmes six paires et mêmes contrôles; aucun correctif métier, aucune modification main/catalogue/requirements. Cinq nouveaux runs déclenchés, résultats non présumés : recette 46206114018 et régressions 46206117833, 46206117794, 46206117758, 46206117775. A6 IN_PROGRESS, verrou conservé, A7 BLOCKED. Après retest : vérifier preuve graphique/exports et poursuivre intégrité décisionnelle et isolation journal distinctement."
   },
   "last_handoff": {
     "actor": "interactive_assistant",
@@ -363,7 +363,7 @@
           "evidence": "../AUDIT_APPLICATION_A6_V01.md",
           "scope": "SEC-04 remédiation dépendances vérifiée sur deux environnements; permissions/actions CI et OS/runtime restent hors périmètre. A6 ouverte."
         },
-        "next": "Lire les cinq runs terminaux et les captures/exports synthétiques, distinguer erreurs de harnais, défauts de rendu et isolement; poursuivre ensuite axe/valeurs graphiques, journal et SEC-08/08b.",
+        "next": "Vérifier retest RET-025 (six paires, preuves et régressions); poursuivre intégrité décisionnelle SEC-08/08b et journal, sans extrapolation à une sécurité globale.",
         "evidence": "../AUDIT_APPLICATION_A6_V01.md"
       },
       {
@@ -375,9 +375,9 @@
         ]
       }
     ],
-    "integration_commit": "7ea62eef3bc9a0fc98cd8d967392c659b95cd157",
+    "integration_commit": "8ea0af7445d773d75a731cd02d918a20282db90b",
     "pr": 82,
-    "regression_status": "PENDING_A6_REAL_LAB_BROWSER",
+    "regression_status": "PENDING_A6_LAB_BROWSER_RETEST_RET025",
     "next_task": "A6",
     "dual_entry": {
       "stable": "v0.2.0 baseline, default",

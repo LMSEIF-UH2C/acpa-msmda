@@ -17,11 +17,20 @@ def parse_long_csv(data: bytes, registry: dict, delimiter: str = ";") -> list[di
     """Strict UTF-8 CSV; blank value means missing, never zero. Reject entire invalid import."""
     if delimiter not in (";", ",") or len(data) > MAX_BYTES:
         raise ValueError("Invalid delimiter or file size")
-    reader = csv.DictReader(io.StringIO(data.decode("utf-8-sig")), delimiter=delimiter)
-    if tuple(reader.fieldnames or ()) != FIELDS:
-        raise ValueError("Expected columns: " + delimiter.join(FIELDS))
+    reader = csv.DictReader(io.StringIO(data.decode("utf-8-sig")), delimiter=delimiter, strict=True)
+    try:
+        if tuple(reader.fieldnames or ()) != FIELDS:
+            raise ValueError("Expected columns: " + delimiter.join(FIELDS))
+    except csv.Error as exc:
+        raise ValueError("Invalid CSV header") from exc
+
+    def checked_rows():
+        try:
+            yield from reader
+        except csv.Error as exc:
+            raise ValueError("Invalid CSV syntax or field length") from exc
     rows, keys, groups = [], set(), {}
-    for line, row in enumerate(reader, 2):
+    for line, row in enumerate(checked_rows(), 2):
         if len(rows) >= MAX_ROWS or None in row or any(v is None for v in row.values()):
             raise ValueError(f"Invalid row or row limit: {line}")
         row = {k: v.strip() for k, v in row.items()}
@@ -123,7 +132,12 @@ def parse_long_xlsx(data: bytes, registry: dict) -> list[dict]:
                 raise ValueError("Workbook must contain one sheet")
             rel = ET.fromstring(z.read("xl/_rels/workbook.xml.rels"))
             rid = sheets[0].get("{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id")
-            target = next(r.get("Target") for r in rel if r.get("Id")==rid)
+            relation = next(r for r in rel if r.get("Id")==rid)
+            if relation.get("TargetMode", "Internal") != "Internal":
+                raise ValueError("External worksheet relationship")
+            target = relation.get("Target")
+            if not isinstance(target, str):
+                raise ValueError("Missing worksheet path")
             path = target.lstrip("/") if target.startswith("/") else "xl/"+target
             if not re.fullmatch(r"xl/worksheets/sheet[0-9]+\.xml", path):
                 raise ValueError("Unsupported sheet path")

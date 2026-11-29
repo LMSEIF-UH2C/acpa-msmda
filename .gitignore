@@ -8,3 +8,16 @@ venv/
 
 # Avis des enseignants (données locales)
 data/feedback/
+
+# Secrets de déploiement locaux (ne pas versionner)
+.env
+.env.*
+!.env.example
+!.env.sample
+.streamlit/secrets.toml
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519

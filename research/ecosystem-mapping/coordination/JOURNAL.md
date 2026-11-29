@@ -248,3 +248,7 @@ PR 83, SHA 08594a356d0cbace381a8b9572f54c137aeb0f84. Validation R 46306745685 r�
 
 ### Révision 135 — réservation INT-APP-V3-CLOSURE-0003
 Recette spécifique de composition et audit rédactionnel. Web 46307356301 et R 46307356266 réussis; recette ON/OFF non attestée. Aucun changement main ni publication.
+
+
+## Révision 136 — reprise du même verrou logique
+29/11/2026 UTC — interactive_assistant, INT-APP-V3-CLOSURE-0003, ONLINE_V3_COMPOSITION. Délégation de finalisation reçue; ChatGPT reprend son propre verrou, sans prétendre exécuter Claude. HEAD de départ 589485d3472aedae7947ac59008241c5164677e2. Runs staging terminalisés : 46307351965 ON/OFF success (push), 46307356301 web success et 46307356266 R success. Le connecteur filtré PR omettait les push. Pas de promotion à ce stade; audit des contraintes, restitution et tests concrets en cours. A7/F8 inchangés.

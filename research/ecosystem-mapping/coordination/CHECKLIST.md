@@ -319,3 +319,6 @@ PR 83, SHA 08594a356d0cbace381a8b9572f54c137aeb0f84. Validation R 46306745685 r�
 
 ### Révision 135 — réservation INT-APP-V3-CLOSURE-0003
 Recette spécifique de composition et audit rédactionnel. Web 46307356301 et R 46307356266 réussis; recette ON/OFF non attestée. Aucun changement main ni publication.
+
+
+**État courant rev136 :** verrou INT-APP-V3-CLOSURE-0003 repris par le même acteur logique; ON/OFF retrouvé, audit fonctionnel avant promotion. La référence machine prévaut sur les entrées historiques.

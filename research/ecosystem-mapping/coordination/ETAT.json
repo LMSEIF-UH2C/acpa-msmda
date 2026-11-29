@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 135,
+  "revision": 136,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
@@ -10,8 +10,12 @@
     "task_id": "ONLINE_V3_COMPOSITION",
     "acquired_utc": "2026-11-29",
     "base_head": "dae519b0f0bb151b96d8252246e5c4c61414e175",
-    "run_refs": [],
-    "resume_note": "Recette spécifique et audit rédactionnel; aucune publication."
+    "run_refs": [
+      46307351965,
+      46307356301,
+      46307356266
+    ],
+    "resume_note": "Reprise par le même acteur logique ChatGPT (aucune attribution à Claude). Runs applicatifs précédents terminaux; recette ON/OFF push retrouvée. Audit et corrections ciblées avant promotion."
   },
   "last_handoff": {
     "actor": "interactive_assistant",

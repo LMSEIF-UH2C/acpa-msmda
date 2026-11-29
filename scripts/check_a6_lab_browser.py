@@ -28,13 +28,24 @@ def click(el):
     el.evaluate("(el) => el.scrollIntoView({block:'center',inline:'nearest'})")
     el.click()
 
+def interact(page, el, *, scroll=True):
+    # Real pointer interaction: touch on the mobile context, mouse on desktop.
+    if scroll:
+        el.scroll_into_view_if_needed(timeout=15000)
+    if page.viewport_size["width"] == 390:
+        el.tap(timeout=15000)
+    else:
+        el.click(timeout=15000)
+
 def check_checkbox(page, name):
     wrap = key(page, name)
     box = wrap.get_by_role("checkbox")
     expect(box).to_have_count(1)
     if not box.is_checked():
-        click(wrap.locator("label"))
-    expect(box).to_be_checked()
+        label = wrap.locator('label[data-react-aria-pressable="true"]').get_by_test_id("stWidgetLabel")
+        expect(label).to_have_count(1)
+        interact(page, label)
+    expect(box).to_be_checked(timeout=15000)
 
 def prepare(page, lang):
     page.goto(BASE + "/Performance_Lab?lang=" + lang, wait_until="domcontentloaded")
@@ -63,8 +74,27 @@ def upload(page, lang, tag):
     expect(key(page, "lab_study_export")).to_be_visible()
 
 def select(page, name, option):
-    click(key(page, name).get_by_role("combobox"))
-    click(page.get_by_role("option", name=option, exact=True))
+    wrap = key(page, name)
+    combo = wrap.get_by_role("combobox")
+    expect(wrap).to_have_attribute("data-stale", "false", timeout=15000)
+    # Observed React Aria DOM exposes an explicit listbox toggle.
+    # Do not scroll the document to center a transient popup option.
+    toggle = wrap.locator('button[aria-haspopup="listbox"]')
+    expect(toggle).to_have_count(1)
+    if combo.get_attribute("aria-expanded") != "true":
+        interact(page, toggle)
+    expect(combo).to_have_attribute("aria-expanded", "true", timeout=15000)
+    item = page.get_by_role("option", name=option, exact=True)
+    expect(item).to_be_visible(timeout=15000)
+    interact(page, item, scroll=False)
+    if name == "lab_study_occasions":
+        expect(wrap.get_by_test_id("stMultiSelectTagsContainer").get_by_text(option, exact=True)).to_be_visible(timeout=15000)
+        if combo.get_attribute("aria-expanded") == "true":
+            page.keyboard.press("Escape")
+        expect(combo).to_have_attribute("aria-expanded", "false", timeout=15000)
+    else:
+        expect(combo).to_have_value(option, timeout=15000)
+    expect(wrap).to_have_attribute("data-stale", "false", timeout=15000)
 
 def download(page, name):
     with page.expect_download(timeout=30000) as event:
@@ -84,10 +114,7 @@ def assert_csv(page, tag):
 def analyze(page, lang, tag, prefix):
     select(page, "lab_study_group", tag)
     select(page, "lab_study_occasions", "T1")
-    # In some Streamlit versions multiselect remains open; Escape closes without changing value.
-    page.keyboard.press("Escape")
     select(page, "lab_study_occasions", "T2")
-    page.keyboard.press("Escape")
     select(page, "lab_study_method", LABELS[lang][1])
     check_checkbox(page, "lab_study_assumptions")
     click(key(page, "lab_study_panel").get_by_role("button"))

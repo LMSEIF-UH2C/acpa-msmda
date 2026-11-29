@@ -1,22 +1,10 @@
 {
   "schema_version": 1,
-  "revision": 126,
+  "revision": 127,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": {
-    "actor": "interactive_assistant",
-    "intervention_id": "INT-APP-V3-UI-0001",
-    "task_id": "ONLINE_V3_UI",
-    "acquired_utc": "2026-11-29",
-    "base_head": "06adfc0572202ce9a9a70a6c63cfa88d983ab8e4",
-    "run_refs": [
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46267324170",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46267441786",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46268208951"
-    ],
-    "resume_note": "Rev126 : porteur approuve explicitement Explorer > Sélectionner / Combiner, cinq destinations principales (Accueil, Évaluer, Explorer, Scénario, Espace EPS), deux raccourcis distincts à l'accueil, vert sélection et bleu composition, préserver en-têtes et confidentialité des compteurs. La recette précédente 46267441786 sur 1c7c78ffeb2d3296aa734a4bcf80bb4f23a9bde0 est terminale success, 335/335 tests dans chacun des modes ON et OFF (670 exécutions, 335 distincts), pip check OK. Nouveau commit staging 46d8ef3bf344051ba91a5dc5c47c179ee89b88d3 : 5 onglets dans les deux modes, Explorer actif sur les deux routes, sous-navigation native à deux liens (Sélectionner/Combiner FR, Select/Combine EN, اختيار/دمج AR), liens accessibles seulement si expérimental ON, route existante experimental-ecosystem préservée avec fichier de page dédié, accès directs accueil, indicateurs expérimentaux internes toujours masqués, fonctionnalités et moteurs inchangés. Recette 46268208951 lancée, non terminale : 335 tests par mode et navigateur FR/AR/EN, 5 liens, bascule bidirectionnelle, accès direct, 320/390px, diagnostic/abstention/simulation FR et OFF sans route. Pas de succès présumé ; ne promouvoir que SHA validé vers deploy/v030-preview (c22b68d...), main et candidat A6 intacts. Pas de nouvelle release. Verrou conservé jusqu'à preuve terminale."
-  },
+  "lock": null,
   "last_handoff": {
     "actor": "interactive_assistant",
     "intervention_id": "INT-APP-ONLINE-0001",
@@ -475,18 +463,18 @@
           "ONLINE_V3_PREP"
         ],
         "scope": "Créer instance séparée Streamlit, OFF initialement, visibilité privée confirmée avant ON ; fournir URL attribuée, aucune release scientifique.",
-        "next": "Confirmer visibilité privée, référence hébergée, recette complète en ligne après harmonisation UI.",
-        "evidence": "https://github.com/LMSEIF-UH2C/acpa-msmda/blob/deploy/v030-preview/docs/hosted-preview-v030.md ; URL et écran activé confirmés par captures du porteur le 29/11/2026, pas de vérification privée ni recette complète."
+        "next": "Actualiser v3 après synchronisation Streamlit, vérifier entête bleu v0.3.0, 5 onglets, Explorer Sélectionner/Combiner, absence de compteurs expérimentaux, accès privé et v2 ; recette physique non encore attestée.",
+        "evidence": "https://github.com/LMSEIF-UH2C/acpa-msmda/blob/deploy/v030-preview/docs/hosted-preview-v030.md ; URL et écran activé confirmés par captures du porteur le 29/11/2026, pas de vérification privée ni recette complète. ; code transféré SHA 46d8ef3bf344051ba91a5dc5c47c179ee89b88d3."
       },
       {
         "id": "ONLINE_V3_UI",
-        "status": "IN_PROGRESS",
+        "status": "TECH_VERIFIED",
         "deps": [
           "ONLINE_V3_PREP"
         ],
         "scope": "Restitution enseignant trilingue, identité v3, cinq cartes et couleurs, suppression visuelle des indicateurs internes, aucun changement moteur.",
-        "next": "Vérifier recette terminale 46268208951 et archives ; corriger éventuel défaut puis promotion fast-forward SHA validé, recette hébergée.",
-        "evidence": "https://github.com/LMSEIF-UH2C/acpa-msmda/tree/staging/v030-ui-harmony ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46267324170 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46267441786 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46268208951"
+        "next": "Vérification effective Streamlit et accès contrôlé par porteur via ONLINE_V3_HOST.",
+        "evidence": "https://github.com/LMSEIF-UH2C/acpa-msmda/tree/staging/v030-ui-harmony ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46267324170 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46267441786 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46268208951 ; https://github.com/LMSEIF-UH2C/acpa-msmda/commit/46d8ef3bf344051ba91a5dc5c47c179ee89b88d3"
       }
     ],
     "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",

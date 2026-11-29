@@ -24,3 +24,7 @@ Les résultats négatifs, limites et décisions sont conservés dans le rapport 
 
 ## Réception complémentaire du 29/11/2026
 La recette ON/OFF du run 46271252145 a réussi. Le SHA 34fa55704e3da3a232e2a38833c925da1ed4baa1 est promu vers deploy/v030-preview. Je conserve la v2 et retiens une clôture sans nouvelles fonctionnalités. Les essais physiques, la synchronisation distante et les preuves F1 restent ouverts.
+
+
+## Consolidation v3 — rev137, 29/11/2026
+Le candidat précédent f47cd1239f27353b5ab71d81adb0d46b058b19c8 a obtenu 345 tests par mode ON/OFF et recette navigateur terminale success ([run 46307351965](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46307351965)). Le run push était absent de la consultation limitée aux PR. Le candidat corrigé 47d5999c599988c7502066433c123d17114b0b10 introduit une recherche documentaire bornée, une qualification par rôle, des alternatives et un contrôle prudent des contraintes connues ; aucune couverture pédagogique validée, aucune tarification de séance ni compatibilité non documentée ne sont affirmées. [Recette spécifique](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46319128935) en cours, pas de succès anticipé. Déploiement maintenu au SHA 34fa55704e3da3a232e2a38833c925da1ed4baa1 jusqu'à validation. La v2 et le candidat accepté A6 restent distincts. Les résultats E5/E6 ne sont pas transférés au nouveau logiciel. A7/F8 et conditions confirmatoires inchangés.

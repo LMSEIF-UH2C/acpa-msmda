@@ -1,6 +1,6 @@
 # Plan d'action final — coexistence ACPA/MSMDA v0.2.0 et v0.3.0
 
-29 novembre 2026 — orientation du porteur : « Mon idée rest de pouvoir utiliser les deux version la première relativement à mon étude 5 de la thèse et la deuxième pour l’étude e6 ! » Plan proposé en réponse. A6 acceptée rev102 ; A7 préparation documentaire rev103 ; publication non autorisée. Ce document ne modifie aucun jalon scientifique ni condition de publication.
+29 novembre 2026 — mon orientation (citation originale) : « Mon idée rest de pouvoir utiliser les deux version la première relativement à mon étude 5 de la thèse et la deuxième pour l’étude e6 ! » Plan proposé en réponse. A6 acceptée rev102 ; A7 préparation documentaire rev103 ; publication non autorisée. Ce document ne modifie aucun jalon scientifique ni condition de publication.
 
 ## Objectif
 
@@ -26,7 +26,7 @@ Conserver v0.2.0 (approche ciblée, prolongement opérationnel de l'étude 5) et
 | F7 | Soutenance | Deux parcours démontrables, fiches de scénario, preuves, sauvegarde locale, essai physique/hors Internet sur poste de soutenance | À faire ; aucun essai réel présumé |
 | F8 | Autorisation, diffusion et archivage | Décision explicite et conditions A7 remplies ; v0.2.0 préservée ; v0.3.0 tag/release et DOI spécifique, service séparé autorisé et vérifié, manifeste, documentation et retour arrière | BLOCKED, non autorisé |
 
-F1–F7 préparatoires dans les limites des autorisations ; tout changement de code à valider avant exécution, pas de déploiement public ni fusion main. F4 est indépendant du cœur de A7 : le porteur peut choisir de livrer ces exports dans un jalon ultérieur, sans retarder l'accès aux deux versions. F6 cible les scénarios logiciels et la reproductibilité, pas une comparaison d'efficacité pédagogique. Ne pas rouvrir automatiquement les jalons A1–A6 validés au SHA accepté.
+F1–F7 préparatoires dans les limites des autorisations ; tout changement de code à valider avant exécution, pas de déploiement public ni fusion main. F4 est indépendant du cœur de A7 : je peux choisir de livrer ces exports dans un jalon ultérieur, sans retarder l'accès aux deux versions. F6 cible les scénarios logiciels et la reproductibilité, pas une comparaison d'efficacité pédagogique. Ne pas rouvrir automatiquement les jalons A1–A6 validés au SHA accepté.
 
 ## Priorité immédiate
 
@@ -56,3 +56,7 @@ Rev123 : recette locale de l'entrée hébergée au SHA c22b68d546d6b27fdc97d06d2
 
 ## Orientation finale de rédaction
 Je retiens le gel des fonctionnalités et la clôture conjointe technique et éditoriale. Les décisions personnelles sont exprimées à la première personne, les contributions collectives attestées au pluriel, les résultats de façon neutre. Les preuves historiques restent intactes.
+
+
+## Consolidation v3 — rev137, 29/11/2026
+Le candidat précédent f47cd1239f27353b5ab71d81adb0d46b058b19c8 a obtenu 345 tests par mode ON/OFF et recette navigateur terminale success ([run 46307351965](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46307351965)). Le run push était absent de la consultation limitée aux PR. Le candidat corrigé 47d5999c599988c7502066433c123d17114b0b10 introduit une recherche documentaire bornée, une qualification par rôle, des alternatives et un contrôle prudent des contraintes connues ; aucune couverture pédagogique validée, aucune tarification de séance ni compatibilité non documentée ne sont affirmées. [Recette spécifique](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46319128935) en cours, pas de succès anticipé. Déploiement maintenu au SHA 34fa55704e3da3a232e2a38833c925da1ed4baa1 jusqu'à validation. La v2 et le candidat accepté A6 restent distincts. Les résultats E5/E6 ne sont pas transférés au nouveau logiciel. A7/F8 et conditions confirmatoires inchangés.

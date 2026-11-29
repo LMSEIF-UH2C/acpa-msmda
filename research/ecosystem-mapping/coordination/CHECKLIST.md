@@ -322,3 +322,6 @@ Recette spécifique de composition et audit rédactionnel. Web 46307356301 et R 
 
 
 **État courant rev136 :** verrou INT-APP-V3-CLOSURE-0003 repris par le même acteur logique; ON/OFF retrouvé, audit fonctionnel avant promotion. La référence machine prévaut sur les entrées historiques.
+
+
+**État courant rev137 :** ONLINE_V3_COMPOSITION IN_PROGRESS, candidat 47d5999c599988c7502066433c123d17114b0b10, [CI en cours](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46319128935). Aucune promotion. F1/ONLINE_V3_HOST/F7_PHYSICAL WAIT_HUMAN; A7/F8 BLOCKED.

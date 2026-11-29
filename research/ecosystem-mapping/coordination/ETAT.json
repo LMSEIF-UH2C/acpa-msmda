@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 136,
+  "revision": 137,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
@@ -13,9 +13,10 @@
     "run_refs": [
       46307351965,
       46307356301,
-      46307356266
+      46307356266,
+      46319128935
     ],
-    "resume_note": "Reprise par le même acteur logique ChatGPT (aucune attribution à Claude). Runs applicatifs précédents terminaux; recette ON/OFF push retrouvée. Audit et corrections ciblées avant promotion."
+    "resume_note": "Correctif staging 47d5999c599988c7502066433c123d17114b0b10; CI 46319128935 en cours. Audit rédactionnel ciblé des six documents actifs; pas de promotion avant contrôle terminal."
   },
   "last_handoff": {
     "actor": "interactive_assistant",
@@ -500,8 +501,8 @@
         "id": "ONLINE_V3_COMPOSITION",
         "status": "IN_PROGRESS",
         "scope": "Composition exploratoire bornée, sans admission scientifique",
-        "evidence": "https://github.com/LMSEIF-UH2C/acpa-msmda/pull/83",
-        "next": "Vérifier tests spécifiques, recette et contraintes avant promotion."
+        "evidence": "https://github.com/LMSEIF-UH2C/acpa-msmda/pull/83 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46319128935",
+        "next": "Examiner résultats concrets COMPOSITION_REAL/CONSTRAINTS, vérifier recette ON/OFF et erreurs; corriger puis promouvoir uniquement SHA effectivement testé. F1/F7 physiques et A7/F8 distincts."
       }
     ],
     "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",

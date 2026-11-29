@@ -1,0 +1,31 @@
+name: A2 isolated experimental technology register
+on:
+  push:
+    branches: [integration/ecosystem-v030]
+    paths:
+      - 'src/acpa_msmda/experimental_*.py'
+      - 'tests/test_experimental_registry.py'
+      - 'data/experimental_documentary_leads.json'
+      - 'scripts/build_experimental_register.py'
+      - 'app.py'
+      - '.github/workflows/experimental-register.yml'
+permissions:
+  contents: read
+jobs:
+  register:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.12','3.14']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s tests -p test_experimental_registry.py -v
+      - run: python scripts/build_experimental_register.py --db /tmp/acpa-experiment.sqlite --date 2026-11-28
+      - run: python scripts/build_experimental_register.py --db /tmp/acpa-experiment.sqlite --date 2026-11-28
+      - run: python -m unittest discover -s tests -p test_catalogue_bridge.py -v

@@ -432,12 +432,13 @@ def page_header(module: Module, note: str | None = None, title: str | None = Non
                 eyebrow: str = APP_NAME, tagline: str | None = None) -> None:
     """Bandeau d'en-tête lumineux : nom de l'application, titre du module et sa description."""
     import streamlit as st
+    from html import escape
 
     with st.container(key="hero"):
-        st.markdown(f'<span class="eyebrow">{t(eyebrow)}</span>', unsafe_allow_html=True)
+        st.markdown(f'<span class="eyebrow">{escape(t(eyebrow))}</span>', unsafe_allow_html=True)
         st.title(t(title or module.title))
         if tagline:
-            st.markdown(f'<p class="tagline">{t(tagline)}</p>', unsafe_allow_html=True)
+            st.markdown(f'<p class="tagline">{escape(t(tagline))}</p>', unsafe_allow_html=True)
         st.caption(t(module.summary) + (" " + t(note) if note else ""))
 
 

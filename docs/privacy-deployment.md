@@ -10,9 +10,15 @@
 - Les liens vers les éditeurs ouvrent des services externes soumis à leurs propres conditions. Vérifier les permissions, l'âge requis, le coût et les règles institutionnelles.
 - Les compagnons hors ligne et vidéo sont expérimentaux et séparés du service public.
 
+## Périmètre expérimental
+
+La démonstration publique conserve `ACPA_EXPERIMENTAL_ECOSYSTEM` et `ACPA_EXPERIMENTAL_INTERNAL_REVIEW` à 0 ou absents. Le parcours expérimental documentaire ne prouve pas une qualification scientifique ; le panneau de revue interne n'est pas un dispositif d'authentification. Ne l'activer que dans un environnement privé autorisé doté de contrôles d'accès indépendants. Aucune donnée personnelle ni dossier réel de revue ne doit être publié.
+
+Les paramètres du dépôt activent CORS et XSRF, limitent les chargements à 10 Mo (bornes spécifiques plus strictes) et désactivent la télémétrie Streamlit. Ces paramètres ne prouvent pas l'absence de logs, la durée de rétention ou la conformité de l'hébergeur. L'isolation des sessions et les exports ont été vérifiés sur fixtures synthétiques, et non sur des données d'élèves ou des appareils physiques.
+
 ## Déploiement
 
-Lancer avec Python 3.12 et les dépendances du dépôt : `streamlit run app.py`. Vérifier les deux workflows GitHub, puis tester la démonstration publique dans un navigateur visiteur. En cas d'erreur de démarrage, consulter les logs dans le tableau de bord Streamlit, vérifier le dépôt, la branche et les dépendances, puis redémarrer si nécessaire. Sauvegarder le travail avant tout redémarrage. Ne pas masquer une exception persistante.
+Lancer avec Python 3.12 et les dépendances du dépôt : `streamlit run app.py`. Vérifier les workflows applicables au SHA candidat et la recette locale avant toute publication. Après approbation explicite de publication, vérifier la configuration effective du déploiement et tester la démonstration dans un navigateur visiteur avec des données fictives uniquement. En cas d'erreur de démarrage, consulter les logs dans le tableau de bord Streamlit, vérifier le dépôt, la branche et les dépendances, puis redémarrer si nécessaire. Sauvegarder le travail avant tout redémarrage. Ne pas masquer une exception persistante.
 
 La recette réelle doit couvrir les trois langues, les petits écrans, les exports et la restauration. Un succès CI ne garantit ni conformité réglementaire ni accessibilité complète. L'utilisation institutionnelle nécessite une revue des conditions d'hébergement et des traitements.
 

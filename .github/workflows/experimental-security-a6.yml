@@ -1,0 +1,68 @@
+name: A6 isolated security verification
+on:
+  push:
+    branches: [integration/ecosystem-v030]
+    paths:
+      - '.github/workflows/experimental-security-a6.yml'
+      - 'requirements.txt'
+      - 'scripts/audit_a6_security.py'
+      - 'scripts/check_a6_session_integrity.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scans:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Obtain pinned audit tools
+        run: |
+          python -m pip install pip-audit==2.10.1
+          curl --fail --silent --show-error --location https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz --output /tmp/a6-gitleaks.tar.gz
+          echo '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  /tmp/a6-gitleaks.tar.gz' | sha256sum -c -
+          mkdir -p /tmp/a6-tools
+          tar -xzf /tmp/a6-gitleaks.tar.gz -C /tmp/a6-tools gitleaks
+      - name: Run redacted history and dependency audits
+        run: python scripts/audit_a6_security.py /tmp/a6-tools/gitleaks a6-scan-evidence
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: a6-redacted-scan-evidence
+          path: a6-scan-evidence/
+  isolated-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - name: Two independent AppTest sessions and feedback scope
+        run: python scripts/check_a6_session_integrity.py
+      - name: Existing focused regression tests
+        if: always()
+        run: |
+          mkdir -p a6-test-evidence
+          set -o pipefail
+          export PYTHONPATH="$PWD/src"
+          failed=0
+          for test in test_teacher_workbooks.py test_teaching_photos.py test_longitudinal.py test_journal_backup.py test_experimental_ecosystem.py; do
+            python -m unittest discover -s tests -p "$test" -v 2>&1 | tee "a6-test-evidence/$test.log" || failed=1
+            grep -Eq 'Ran [1-9][0-9]* tests?' "a6-test-evidence/$test.log" || failed=1
+          done
+          exit "$failed"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: a6-isolated-test-evidence
+          path: a6-test-evidence/

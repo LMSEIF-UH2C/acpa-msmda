@@ -1,6 +1,6 @@
 """Recette des modules par AppTest (exécution réelle des pages, sans navigateur)."""
 import argparse, json, sys, traceback
-from datetime import date, timedelta
+from datetime import date, timedelta, time
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT / "src"))
 from streamlit.testing.v1 import AppTest
@@ -52,6 +52,8 @@ def journal():
     [b for b in app.button if b.label == "Enregistrer le cycle"][0].click().run()
     log("Journal · cycle enregistré", not app.exception and len(app.dataframe) >= 1, f"tableaux={len(app.dataframe)} erreurs={[e.value for e in app.error]}")
     ti = [x for x in app.text_input if x.label == "Code du groupe (non nominatif)"][0]; ti.set_value("TC1")
+    # An explicit valid school hour makes this fixture independent of runner clock.
+    next(x for x in app.time_input if x.label == "Heure").set_value(time(8, 0))
     [b for b in app.button if b.label == "Enregistrer le créneau"][0].click().run()
     log("Journal · créneau enregistré", not app.exception and len(app.dataframe) >= 2, f"tableaux={len(app.dataframe)} erreurs={[e.value for e in app.error]}")
     gen = btn(app, "Générer les séances annuelles"); gen.click().run()

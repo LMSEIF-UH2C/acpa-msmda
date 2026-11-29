@@ -31,3 +31,9 @@ Les exécutions répétées et scénarios différents ne s'additionnent pas en u
 Le porteur peut **accepter la recette A6 du candidat expérimental dans le périmètre documenté, avec les limites ci-dessus**, demander des compléments ou refuser. En cas d'acceptation, consigner la décision et sa portée dans ETAT et le journal ; A7 reste bloquée jusqu'à autorisation distincte de publication et vérifications de droits/licences, version, configuration de déploiement et dossier de diffusion. Ne pas traiter un simple « lance » antérieur comme acceptation.
 
 Références : [PR82](https://github.com/LMSEIF-UH2C/acpa-msmda/pull/82), [matrice de sécurité](MATRICE_SECURITE_A6_CONSOLIDEE_V01.md), [configuration](RECETTE_CONFIGURATION_A6_V01.md), [rapport maître](RAPPORT_SCIENTIFIQUE_EVOLUTIF.md), [registre des anomalies](REGISTRE_ECHECS_ANOMALIES_LIMITES_V01.md).
+
+## Décision du porteur — révision 102
+Décision explicite du porteur — 2026-11-29T09:21:29.707Z
+> J’accepte officiellement la recette A6 du candidat expérimental ACPA/MSMDA dans le périmètre documenté, avec les limites identifiées. Préparer A7 sans publier.
+
+A6 TECH_VERIFIED (recette technique interne acceptée pour le SHA 09420373213e10951d2fca6239b480022c0a021c et les limites du dossier V01). A7 publication BLOCKED ; sous-tâche A7_PREP réservée sans autorisation de publier. Pas de validation scientifique nouvelle.

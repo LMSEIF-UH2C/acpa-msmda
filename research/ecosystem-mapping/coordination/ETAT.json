@@ -1,10 +1,18 @@
 {
   "schema_version": 1,
-  "revision": 101,
+  "revision": 102,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": null,
+  "lock": {
+    "actor": "interactive_assistant",
+    "intervention_id": "INT-APP-A7-PREP-0001",
+    "task_id": "A7_PREP",
+    "acquired_utc": "2026-11-29T09:21:29.707Z",
+    "base_head": "35abb3a9dda748a0f8716788cba26d3c954ec682",
+    "run_refs": [],
+    "resume_note": "Acceptation explicite A6 enregistrée, préparation A7 seulement ; A7 publication BLOCKED."
+  },
   "last_handoff": {
     "actor": "interactive_assistant",
     "intervention_id": "INT-APP-A6-0025",
@@ -339,7 +347,7 @@
       },
       {
         "id": "A6",
-        "status": "WAIT_HUMAN",
+        "status": "TECH_VERIFIED",
         "deps": [
           "A5"
         ],
@@ -349,8 +357,15 @@
           "evidence": "../MATRICE_SECURITE_A6_CONSOLIDEE_V01.md",
           "scope": "SEC-04 dépendances/CI vérifiées ; OS/runtime et limites restantes documentés."
         },
-        "next": "Décision explicite du porteur sur recette A6 et limites du dossier d'acceptation ; aucune publication sans approbation distincte.",
-        "evidence": "../DOSSIER_ACCEPTATION_A6_V01.md"
+        "next": "A7 préparation documentaire autorisée ; publication interdite sans approbation distincte.",
+        "evidence": "../DOSSIER_ACCEPTATION_A6_V01.md",
+        "acceptance": {
+          "authority": "project_owner",
+          "recorded_utc": "2026-11-29T09:21:29.707Z",
+          "statement": "J’accepte officiellement la recette A6 du candidat expérimental ACPA/MSMDA dans le périmètre documenté, avec les limites identifiées. Préparer A7 sans publier.",
+          "candidate_sha": "09420373213e10951d2fca6239b480022c0a021c",
+          "scope": "Recette interne expérimentale bornée, limites du dossier V01 acceptées ; ni validation scientifique supplémentaire, ni autorisation de publication."
+        }
       },
       {
         "id": "A7",
@@ -358,13 +373,22 @@
         "deps": [
           "A6",
           "release approval"
-        ]
+        ],
+        "next": "Préparation seule autorisée. Autorisation distincte de publication non accordée."
+      },
+      {
+        "id": "A7_PREP",
+        "status": "IN_PROGRESS",
+        "deps": [
+          "A6"
+        ],
+        "scope": "Préparation documentaire en lecture seule du candidat, version, droits, licences, diffusion, vérifications de configuration et plan de retour arrière ; aucun merge, tag, release, déploiement, transfert externe ou changement des jalons scientifiques."
       }
     ],
     "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",
     "pr": 82,
     "regression_status": "FINAL_CONFIG_VERIFIED_BOUNDED",
-    "next_task": "A6",
+    "next_task": "A7_PREP",
     "dual_entry": {
       "stable": "v0.2.0 baseline, default",
       "experimental": "opt-in separate route; no automatic switch or promotion before documented owner acceptance and applicable evidence gates"

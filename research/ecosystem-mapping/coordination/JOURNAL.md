@@ -164,3 +164,5 @@
 | 2026-11-29 | interactive_assistant | INT-APP-A6-0025 | Recette configuration lancée | 3 documents harmonisés, 2 sondes et 12 parcours prévus, cinq CI actives | [Workflow](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46245857435) | Vérifier preuves |
 
 | 2026-11-29 | interactive_assistant | INT-APP-A6-0025 | Configuration terminale et libération | 5/5 CI, 12/12 parcours, 2 sondes, archive contrôlée, A6 WAIT_HUMAN | [Recette](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46245857435) | Décision porteur |
+
+| 2026-11-29 | porteur / interactive_assistant | INT-APP-A7-PREP-0001 | Acceptation explicite A6 et réservation préparation A7 | J’accepte officiellement la recette A6 du candidat expérimental ACPA/MSMDA dans le périmètre documenté, avec les limites identifiées. Préparer A7 sans publier. | A6 TECH_VERIFIED ; A7 BLOCKED | Préparer le dossier sans publier |

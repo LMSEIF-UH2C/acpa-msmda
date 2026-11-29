@@ -142,3 +142,5 @@
 | 2026-11-29 | interactive_assistant | INT-APP-A6-0022 | Vérification terminale et libération | 15/15 workflows, 22/22 jobs ; SEC-04 CI vérifié, matrice 12 domaines + SEC-08b ; A6 READY, lock null | [SHA candidat](https://github.com/LMSEIF-UH2C/acpa-msmda/commit/0cd54040010e12b87f45d808a9cf10828cdd3ae4) | Bloc SEC-03/07/09 |
 
 | 2026-11-29 | interactive_assistant | INT-APP-A6-0023 | Réservation A6 SEC-03/07/09 | HEAD 61b6c491, vérifié A5 TECH_VERIFIED | Exclusions secrets, revue et tests bornés |
+
+| 2026-11-29 | interactive_assistant | INT-APP-A6-0023 | SEC-03/07/09 revue et durcissement | 4 fichiers modifiés, 12 méthodes de test ajoutées, 4 CI non terminales | [SHA candidat](https://github.com/LMSEIF-UH2C/acpa-msmda/commit/5ef1a0aca585119cac48638e1d49808004222b8b) | Vérifier CI |

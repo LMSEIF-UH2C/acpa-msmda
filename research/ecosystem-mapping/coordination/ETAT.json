@@ -1,26 +1,18 @@
 {
   "schema_version": 1,
-  "revision": 104,
+  "revision": 105,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": {
-    "actor": "interactive_assistant",
-    "intervention_id": "INT-APP-A7-PREP-0002",
-    "task_id": "A7_DUAL_PLAN",
-    "acquired_utc": "2026-11-29T09:42:49.992Z",
-    "base_head": "ba2f8bf98c38cae5cded2a4312b7f2978a72bc80",
-    "run_refs": [],
-    "resume_note": "Plan final à deux versions selon orientation du porteur ; A7 publication reste BLOCKED."
-  },
+  "lock": null,
   "last_handoff": {
     "actor": "interactive_assistant",
-    "intervention_id": "INT-APP-A7-PREP-0001",
-    "completed": "2026-11-29T09:24:42.701Z",
-    "summary": "Révision 103 — INT-APP-A7-PREP-0001 : acceptation explicite A6 enregistrée en rev102 (candidat 09420373213e10951d2fca6239b480022c0a021c), préparation documentaire A7 seulement réalisée. PR82 ouverte draft non fusionnée, mergeable=true au contrôle, compare main b4727bf9f200ee58c7b0920f9f153ef4ae05127d...candidat : 39 commits ahead, 0 behind, 63 fichiers modifiés/ajoutés ; aucun changement assets, catalogue historique, LICENSE, NOTICE, CITATION.cff, README, CHANGELOG ou __version__. Deux nouveaux JSON documentaires 34 lignes chacun, non assimilables à 34 nouveaux produits admis. BORIS cloné au SHA upstream dans /tmp par CI isolée, pas incorporé dans le diff ni requirements. MIT code, licences distinctes images CC BY 4.0 dans la mesure des droits détenus, OpenMoji CC BY-SA 4.0, fonts SIL OFL/DejaVu, NOTICE et manifeste présents ; vérification documentaire différentielle, pas avis juridique ni audit intégral de licences transitives/données ; outil IA des images non identifié dans provenance, droits/conditions et fichier sources à confirmer. NOTICE distingue demande OMPIC et droits brevet. Métadonnées version encore 0.2.0 : __init__.py, CITATION.cff, README, CHANGELOG ; DOI v0.2.0 conservé, aucun DOI/date v0.3.0 inventé. Liste tags via endpoint refusée par connecteur (400), disponibilité du nom et intégration Zenodo à vérifier avant toute action autorisée. Le dossier A7 contient brouillons notes de release, plan métadonnées, contrôles pré/post, périmètre public OFF, droits, preuve et stratégie de retour arrière. Pas de changement branche applicative, aucun merge/tag/release/déploiement/Zenodo ; A7_PREP TECH_VERIFIED pour production du dossier uniquement, A7 BLOCKED, verrou libéré. Préparation n'est pas autorisation de publication, les vérifications restantes et décision explicite sont distinctes. Pas de modification des gates scientifiques ni promotion de fiches.",
+    "intervention_id": "INT-APP-A7-PREP-0002",
+    "completed": "2026-11-29T09:44:10.526Z",
+    "summary": "Révision 105 : plan final de coexistence à deux versions créé (F1–F8). Orientation exprimée par le porteur le 29/11 : v0.2.0 relativement à étude 5 et v0.3.0 relativement à étude 6 ; correspondance documentaire exacte au manuscrit à vérifier, aucune transposition de résultats empiriques. Proposition d'instances séparées, stable préservée et candidat local/privé autorisé ; configuration publique OFF inchangée, aucun nouveau droit d'accès. F4 exports avancés optionnel, à arbitrer et à recetter si implémenté. A7_DUAL_PLAN TECH_VERIFIED pour livrable documentaire uniquement, A6 acceptée au SHA existant, A7 publication BLOCKED. Aucune modification applicative, publication, accès public supplémentaire ni modification des jalons scientifiques. Prochaine étape F1/F2 : vérifier références et établir matrice manuscrit/versions.",
     "next_task": null,
     "next_application_task": "A7",
-    "evidence": "../DOSSIER_PREPARATION_A7_V01.md"
+    "evidence": "../PLAN_ACTION_FINAL_DEUX_VERSIONS_V01.md"
   },
   "priority_queue": [],
   "tasks": [
@@ -374,7 +366,7 @@
           "A6",
           "release approval"
         ],
-        "next": "BLOCKED : autorisation distincte non accordée ; droits, versions et conditions de diffusion à confirmer, pas de merge/tag/déploiement."
+        "next": "BLOCKED publication ; suivre plan F1–F7 préparatoire, F8 requiert autorisation explicite distincte."
       },
       {
         "id": "A7_PREP",
@@ -388,12 +380,14 @@
       },
       {
         "id": "A7_DUAL_PLAN",
-        "status": "IN_PROGRESS",
+        "status": "TECH_VERIFIED",
         "deps": [
           "A6",
           "A7_PREP"
         ],
-        "scope": "Formaliser le plan final de coexistence v0.2.0 et v0.3.0, à la demande du porteur ; documentation seulement, aucune publication ni modification applicative."
+        "scope": "Formaliser le plan final de coexistence v0.2.0 et v0.3.0, à la demande du porteur ; documentation seulement, aucune publication ni modification applicative.",
+        "evidence": "../PLAN_ACTION_FINAL_DEUX_VERSIONS_V01.md",
+        "next": "F1/F2 inventaire et matrice scientifique à partir du manuscrit, à lancer sur instruction du porteur."
       }
     ],
     "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",
@@ -412,6 +406,13 @@
       "A6": "documented internal acceptance by project owner communicating team orientations, with AI assistance; no claim of independent external validation",
       "scientific_confirmatory_gates": "unchanged; separate research scope",
       "publication": "explicit owner approval and applicable evidence/rights requirements"
+    },
+    "dual_version_orientation": {
+      "recorded_date": "2026-11-29",
+      "v020": "prolongement opérationnel étude 5, référence stable à préserver",
+      "v030": "prolongement opérationnel étude 6, candidat expérimental distinct",
+      "evidence": "../PLAN_ACTION_FINAL_DEUX_VERSIONS_V01.md",
+      "scientific_mapping": "à vérifier au manuscrit ; aucune attribution automatique de résultats empiriques"
     }
   },
   "documentation_policy": {

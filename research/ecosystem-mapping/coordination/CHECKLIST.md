@@ -224,3 +224,6 @@ Révision 103 — INT-APP-A7-PREP-0001 : acceptation explicite A6 enregistrée e
 
 ## Révision 104
 A7_DUAL_PLAN réservé : plan final coexistence, sans publication.
+
+## Révision 105
+Révision 105 : plan final de coexistence à deux versions créé (F1–F8). Orientation exprimée par le porteur le 29/11 : v0.2.0 relativement à étude 5 et v0.3.0 relativement à étude 6 ; correspondance documentaire exacte au manuscrit à vérifier, aucune transposition de résultats empiriques. Proposition d'instances séparées, stable préservée et candidat local/privé autorisé ; configuration publique OFF inchangée, aucun nouveau droit d'accès. F4 exports avancés optionnel, à arbitrer et à recetter si implémenté. A7_DUAL_PLAN TECH_VERIFIED pour livrable documentaire uniquement, A6 acceptée au SHA existant, A7 publication BLOCKED. Aucune modification applicative, publication, accès public supplémentaire ni modification des jalons scientifiques. Prochaine étape F1/F2 : vérifier références et établir matrice manuscrit/versions.

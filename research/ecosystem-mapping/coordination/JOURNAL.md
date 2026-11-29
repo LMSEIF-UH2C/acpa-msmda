@@ -170,3 +170,5 @@
 | 2026-11-29 | interactive_assistant | INT-APP-A7-PREP-0001 | Dossier de préparation A7 et libération | A6 TECH_VERIFIED, A7_PREP TECH_VERIFIED documentaire, A7 BLOCKED | [Dossier](../DOSSIER_PREPARATION_A7_V01.md) | Arbitrage du porteur, aucune publication |
 
 | 2026-11-29 | interactive_assistant | INT-APP-A7-PREP-0002 | Réservation documentaire | A6 acceptée ; A7_PREP vérifiée ; demande du porteur : conserver deux versions | Plan final | Aucun déploiement |
+
+| 2026-11-29 | interactive_assistant | INT-APP-A7-PREP-0002 | Plan final coexistence livré, verrou libéré | A7_DUAL_PLAN TECH_VERIFIED, A7 BLOCKED | [Plan](../PLAN_ACTION_FINAL_DEUX_VERSIONS_V01.md) | F1/F2 |

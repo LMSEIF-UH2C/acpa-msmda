@@ -1,10 +1,18 @@
 {
   "schema_version": 1,
-  "revision": 127,
+  "revision": 128,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": null,
+  "lock": {
+    "actor": "interactive_assistant",
+    "intervention_id": "INT-APP-V3-COMBINE-INPUT-0001",
+    "task_id": "ONLINE_V3_INPUT",
+    "acquired_utc": "2026-11-29",
+    "base_head": "9c9886ae6687f1e6ff1a288506be12c7dd08faa8",
+    "run_refs": [],
+    "resume_note": "Porteur autorise saisie libre, dictée FR/AR/EN et proposition de contexte dans Combiner ; confirmation explicite des fonctions et contraintes ; staging avant promotion ; aucune modification des moteurs ou v2."
+  },
   "last_handoff": {
     "actor": "interactive_assistant",
     "intervention_id": "INT-APP-ONLINE-0001",
@@ -475,6 +483,15 @@
         "scope": "Restitution enseignant trilingue, identité v3, cinq cartes et couleurs, suppression visuelle des indicateurs internes, aucun changement moteur.",
         "next": "Vérification effective Streamlit et accès contrôlé par porteur via ONLINE_V3_HOST.",
         "evidence": "https://github.com/LMSEIF-UH2C/acpa-msmda/tree/staging/v030-ui-harmony ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46267324170 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46267441786 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46268208951 ; https://github.com/LMSEIF-UH2C/acpa-msmda/commit/46d8ef3bf344051ba91a5dc5c47c179ee89b88d3"
+      },
+      {
+        "id": "ONLINE_V3_INPUT",
+        "status": "IN_PROGRESS",
+        "deps": [
+          "ONLINE_V3_UI"
+        ],
+        "scope": "Saisie et dictée, contexte partagé volontaire, proposition prudente de fonctions, correction/confirmation avant diagnostic expérimental.",
+        "next": "Implémenter et tester sur staging."
       }
     ],
     "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",

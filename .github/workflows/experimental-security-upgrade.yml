@@ -20,10 +20,10 @@ jobs:
       matrix:
         python: ['3.12', '3.14']
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: ${{ matrix.python }}
       - name: Verify adopted pinned requirements in clean environment
@@ -134,7 +134,7 @@ jobs:
           sha256sum /tmp/acpa-internal.sqlite /tmp/acpa-test-empty.json /tmp/acpa-test-config.json /tmp/acpa-test-positive.json /tmp/acpa-test-positive-config.json > /tmp/acpa-internal.sha
           /tmp/a6-browser/bin/python scripts/check_internal_review_panel.py
           sha256sum -c /tmp/acpa-internal.sha
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: a6-candidate-python-${{ matrix.python }}

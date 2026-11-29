@@ -1,22 +1,22 @@
 {
   "schema_version": 1,
-  "revision": 131,
+  "revision": 132,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
   "lock": {
     "actor": "interactive_assistant",
-    "intervention_id": "INT-APP-V3-COMBINE-INPUT-0001",
+    "intervention_id": "INT-APP-V3-CLOSURE-0001",
     "task_id": "ONLINE_V3_INPUT",
     "acquired_utc": "2026-11-29",
-    "base_head": "9c9886ae6687f1e6ff1a288506be12c7dd08faa8",
+    "base_head": "79e8b3aaa5a2b9c0fd1bafe423f27cfb726dc7cc",
     "run_refs": [
       "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46270004220",
       "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46270072247",
       "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46270957869",
       "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46271252145"
     ],
-    "resume_note": "Rev131 — Run 46270957869 terminal : régression ON et OFF success ; OFF navigateur success, ON navigateur failure sur vérification libellé 'Sans Internet' après préparation, avant soumission. Archive ON 15313234380 téléchargée, SHA256 4a6eb3076846d315dc3bad57a4bef4bda90329af854f878d3a76f0465b03749d vérifié et CRC OK ; texte DOM confirme reconnaissance des 3 fonctions, proposition affichée ; assertions budget 0 et appareils 1 ont réussi. Le libellé du selectbox peut être rendu en valeur input et non texte DOM : cause fonctionnelle non établie. Nouveau commit 34fa55704e3da3a232e2a38833c925da1ed4baa1 remplace choix booléens par clés explicites offline/online et convertit vers booléen au diagnostic ; recette vérifie valeur input du selectbox, maintient toutes les autres assertions. Nouvelle CI 46271252145 lancée, non terminale ; pas de transfert vers deploy avant succès. Main et candidat A6 inchangés. Verrou conservé."
+    "resume_note": "Passation explicitement autorisée le 29/11/2026; quatre runs terminés, dernier ON/OFF success. Clôture v3 et harmonisation éditoriale, historique intact; preuves et essais physiques à vérifier."
   },
   "last_handoff": {
     "actor": "interactive_assistant",

@@ -232,3 +232,7 @@ Rev130 — Porteur confirme principe acquisition/compréhension communes, traite
 
 ## Révision 131 — contrôle connexion Combiner
 Rev131 — Run 46270957869 terminal : régression ON et OFF success ; OFF navigateur success, ON navigateur failure sur vérification libellé 'Sans Internet' après préparation, avant soumission. Archive ON 15313234380 téléchargée, SHA256 4a6eb3076846d315dc3bad57a4bef4bda90329af854f878d3a76f0465b03749d vérifié et CRC OK ; texte DOM confirme reconnaissance des 3 fonctions, proposition affichée ; assertions budget 0 et appareils 1 ont réussi. Le libellé du selectbox peut être rendu en valeur input et non texte DOM : cause fonctionnelle non établie. Nouveau commit 34fa55704e3da3a232e2a38833c925da1ed4baa1 remplace choix booléens par clés explicites offline/online et convertit vers booléen au diagnostic ; recette vérifie valeur input du selectbox, maintient toutes les autres assertions. Nouvelle CI 46271252145 lancée, non terminale ; pas de transfert vers deploy avant succès. Main et candidat A6 inchangés. Verrou conservé.
+
+
+## Révision 132 — passation et clôture unifiée
+Reprise autorisée explicitement le 29/11/2026 après confirmation de fin des autres interventions. INT-APP-V3-CLOSURE-0001 reprend ONLINE_V3_INPUT. Quatre runs terminés; dernier ON/OFF réussi. Clôture v3 et harmonisation rédactionnelle (je/nous selon attribution, résultats neutres, historique préservé). Aucun déploiement ni validation physique à ce checkpoint.

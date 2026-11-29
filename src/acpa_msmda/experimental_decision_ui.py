@@ -109,7 +109,11 @@ def render_internal_review(path, lang, leads):
     import streamlit as st
     from sqlite3 import Error as SQLiteError
     from .experimental_real_admission import load_operator_review_config, evaluate_operator_review
+    def reset_confirmation():
+        st.session_state.pop("a5_internal_confirmation_pin", None)
+        st.session_state.pop("a5_internal_context", None)
     if os.environ.get("ACPA_EXPERIMENTAL_INTERNAL_REVIEW")!="1":
+        reset_confirmation()
         return
     def msg(fr,ar,en):
         return {"fr":fr,"ar":ar,"en":en}.get(lang,fr)
@@ -122,10 +126,17 @@ def render_internal_review(path, lang, leads):
         try:
             config=load_operator_review_config()
         except (OSError,ValueError,TypeError,KeyError):
+            reset_confirmation()
             st.warning(msg("Configuration interne absente ou non vérifiable.","التهيئة الداخلية غائبة أو غير قابلة للتحقق.","Internal configuration missing or unverifiable."))
             return
         if config is None:
+            reset_confirmation()
             return
+        # Bind consent to the exact externally pinned dossier, including context and manifest.
+        pin=os.environ["ACPA_EXPERIMENTAL_REVIEW_CONFIG_SHA256"]
+        if st.session_state.get("a5_internal_confirmation_pin")!=pin:
+            reset_confirmation()
+            st.session_state["a5_internal_confirmation_pin"]=pin
         scenario=config["scenario"]; context=config["context"]
         test_only=scenario["id"].startswith("TEST_ONLY")
         if test_only:

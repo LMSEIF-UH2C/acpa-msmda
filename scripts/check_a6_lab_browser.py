@@ -73,27 +73,68 @@ def upload(page, lang, tag):
     expect(page.get_by_text(LABELS[lang][3], exact=True)).to_be_visible(timeout=30000)
     expect(key(page, "lab_study_export")).to_be_visible()
 
-def select(page, name, option):
+def geometry(page, name):
+    return key(page,name).evaluate("""el => {
+        const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}};
+        const hit=e=>{const r=e.getBoundingClientRect();const h=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+            return {rect:rect(e),hit:h?.outerHTML?.slice(0,300),contains:!!h&&e.contains(h)}};
+        const combo=el.querySelector('[role=combobox]');
+        const list=document.querySelector('[role=listbox]');
+        return {viewport:{width:innerWidth,height:innerHeight,visualHeight:visualViewport?.height,offsetTop:visualViewport?.offsetTop},
+            field:hit(combo),expanded:combo.getAttribute('aria-expanded'),
+            list:list?hit(list):null, options:list?[...list.querySelectorAll('[role=option]')].map(hit):[]};
+    }""")
+
+def select(page, name, option, prefix, issues):
     wrap = key(page, name)
     combo = wrap.get_by_role("combobox")
     expect(wrap).to_have_attribute("data-stale", "false", timeout=15000)
-    # Observed React Aria DOM exposes an explicit listbox toggle.
-    # Do not scroll the document to center a transient popup option.
     toggle = wrap.locator('button[aria-haspopup="listbox"]')
     expect(toggle).to_have_count(1)
-    if combo.get_attribute("aria-expanded") != "true":
-        interact(page, toggle)
-    expect(combo).to_have_attribute("aria-expanded", "true", timeout=15000)
-    item = page.get_by_role("option", name=option, exact=True)
-    expect(item).to_be_visible(timeout=15000)
-    interact(page, item, scroll=False)
-    if name == "lab_study_occasions":
-        expect(wrap.get_by_test_id("stMultiSelectTagsContainer").get_by_text(option, exact=True)).to_be_visible(timeout=15000)
-        if combo.get_attribute("aria-expanded") == "true":
-            page.keyboard.press("Escape")
-        expect(combo).to_have_attribute("aria-expanded", "false", timeout=15000)
-    else:
-        expect(combo).to_have_value(option, timeout=15000)
+    # Center the field before opening a popup, not after it is open.
+    wrap.evaluate("(el)=>el.scrollIntoView({block:'center',inline:'nearest'})")
+    page.wait_for_timeout(350)
+    records = [{"phase":"before","geometry":geometry(page,name)}]
+    multiselect = name == "lab_study_occasions"
+    def selected():
+        if multiselect:
+            return wrap.get_by_test_id("stMultiSelectTagsContainer").get_by_text(option,exact=True).is_visible()
+        return combo.input_value() == option
+    try:
+        if combo.get_attribute("aria-expanded") != "true":
+            interact(page, toggle, scroll=False)
+        records.append({"phase":"after_toggle","geometry":geometry(page,name)})
+        expect(combo).to_have_attribute("aria-expanded", "true", timeout=8000)
+        item = page.get_by_role("option", name=option, exact=True)
+        expect(item).to_be_visible(timeout=8000)
+        records.append({"phase":"before_option","geometry":geometry(page,name)})
+        interact(page, item, scroll=False)
+        if multiselect:
+            expect(wrap.get_by_test_id("stMultiSelectTagsContainer").get_by_text(option, exact=True)).to_be_visible(timeout=8000)
+        else:
+            expect(combo).to_have_value(option, timeout=8000)
+    except Exception as exc:
+        # Preserve failed pointer test; a keyboard continuation is a DIFFERENT result.
+        issues.append({"widget":name,"option":option,"error":str(exc)})
+        records.append({"phase":"pointer_failure","error":str(exc),"geometry":geometry(page,name)})
+        page.screenshot(path=str(OUT/f"{prefix}-{name}-{len(issues)}-pointer-fail.png"))
+        if not selected():
+            combo.press("Escape")
+            combo.fill(option)
+            item = page.get_by_role("option", name=option, exact=True)
+            expect(item).to_be_visible(timeout=15000)
+            # Select through the public keyboard interface, never mutate session state.
+            combo.press("ArrowDown")
+            combo.press("Enter")
+            if multiselect:
+                expect(wrap.get_by_test_id("stMultiSelectTagsContainer").get_by_text(option, exact=True)).to_be_visible(timeout=15000)
+            else:
+                expect(combo).to_have_value(option, timeout=15000)
+        records.append({"phase":"keyboard_continuation","geometry":geometry(page,name)})
+    finally:
+        (OUT/f"{prefix}-{name}-{option.replace(' ','_')}-geometry.json").write_text(json.dumps(records,ensure_ascii=False,indent=2))
+    if multiselect and combo.get_attribute("aria-expanded") == "true":
+        combo.press("Escape")
     expect(wrap).to_have_attribute("data-stale", "false", timeout=15000)
 
 def download(page, name):
@@ -111,11 +152,11 @@ def assert_csv(page, tag):
         tuple(r[k] for k in r if k != "value") + (float(r["value"]),) for r in expected}
     return len(actual)
 
-def analyze(page, lang, tag, prefix):
-    select(page, "lab_study_group", tag)
-    select(page, "lab_study_occasions", "T1")
-    select(page, "lab_study_occasions", "T2")
-    select(page, "lab_study_method", LABELS[lang][1])
+def analyze(page, lang, tag, prefix, issues):
+    select(page, "lab_study_group", tag, prefix, issues)
+    select(page, "lab_study_occasions", "T1", prefix, issues)
+    select(page, "lab_study_occasions", "T2", prefix, issues)
+    select(page, "lab_study_method", LABELS[lang][1], prefix, issues)
     check_checkbox(page, "lab_study_assumptions")
     click(key(page, "lab_study_panel").get_by_role("button"))
     understand = key(page, "lab_study_analysis_export_understand")
@@ -141,6 +182,14 @@ def analyze(page, lang, tag, prefix):
     assert w >= 100 and h >= 80 and blue >= 15, (w,h,blue)
     # Preserve DOM and accessibility evidence; canvas may not expose axis text.
     dom = chart.first.evaluate("(el) => ({tag:el.tagName, label:el.getAttribute('aria-label'), text:el.textContent, labels:[...el.querySelectorAll('[aria-label]')].map(x=>x.getAttribute('aria-label'))})")
+    # Strengthen oracle: verify rendered SVG accessibility axes and mean labels.
+    labels = dom["labels"]
+    assert any("X-axis" in label and "T1, T2" in label for label in labels), labels
+    assert any("Y-axis titled 'm'" in label for label in labels), labels
+    mean_label = {"fr":"Moyenne","en":"Mean","ar":"المتوسط"}[lang]
+    for j in (0,1):
+        expected_mean=statistics.mean(row[j] for row in DATA[tag])
+        assert any(f"T{j+1}; m: {expected_mean}; {mean_label}: {expected_mean:.2f}" in label for label in labels), labels
     page.screenshot(path=str(OUT / f"{prefix}-page.png"), animations="disabled")
     delta = [y-x for x,y in DATA[tag]]
     avg = statistics.mean(delta)
@@ -166,7 +215,7 @@ def analyze(page, lang, tag, prefix):
     assert result["n_complete"]==len(delta) and result["n_excluded"]==0
     (OUT/f"{prefix}-result.json").write_bytes(raw)
     evidence = {"expected":expected,"displayed_metrics":shown,"chart":{"width":w,"height":h,"blue_pixels":blue,"dom":dom},
-                "scope":"Pixel proof of a blue series, not point-by-point browser coordinate or axis validation.",
+                "scope":"Pixel proof plus rendered SVG axis and mean labels; not exhaustive coordinate validation.",
                 "csv_rows":assert_csv(page,tag)}
     (OUT/f"{prefix}-evidence.json").write_text(json.dumps(evidence,ensure_ascii=False,indent=2))
     return evidence
@@ -177,19 +226,23 @@ def run(engine, lang):
     b = browser.new_context(viewport={"width":1280,"height":900},accept_downloads=True)
     pa,pb = a.new_page(), b.new_page()
     prefix = engine.name+"-"+lang
+    issues = []
     try:
         prepare(pa,lang)
         upload(pa,lang,"A")
         prepare(pb,lang)
         # B starts empty even after A imports; actual distinct browser contexts on same server.
         upload(pb,lang,"B")
-        analyze(pa,lang,"A",prefix+"-A")
-        analyze(pb,lang,"B",prefix+"-B")
+        analyze(pa,lang,"A",prefix+"-A",issues)
+        analyze(pb,lang,"B",prefix+"-B",issues)
         assert_csv(pa,"A")
         assert_csv(pb,"B")
         click(key(pb,"lab_study_clear").get_by_role("button"))
         expect(key(pb,"lab_study_export")).to_have_count(0,timeout=30000)
         assert_csv(pa,"A")
+        if issues:
+            print("A6_LAB_KEYBOARD_CONTINUATION "+json.dumps({"engine":engine.name,"language":lang,"pointer_issues":issues},ensure_ascii=False),flush=True)
+            return {"engine":engine.name,"language":lang,"status":"POINTER_FAIL_KEYBOARD_COMPLETE","contexts":2,"issues":issues}
         print("A6_LAB_BROWSER_PASS "+json.dumps({"engine":engine.name,"language":lang,"contexts":2,"A_rows":8,"B_rows":10,"clear_isolation":True}),flush=True)
         return {"engine":engine.name,"language":lang,"status":"PASS","contexts":2}
     except Exception as exc:
@@ -200,7 +253,7 @@ def run(engine, lang):
             except Exception:
                 pass
         traceback.print_exc()
-        return {"engine":engine.name,"language":lang,"status":"FAIL","error":str(exc)}
+        return {"engine":engine.name,"language":lang,"status":"FAIL","error":str(exc),"pointer_issues":issues}
     finally:
         a.close()
         b.close()

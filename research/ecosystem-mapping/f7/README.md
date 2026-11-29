@@ -1,0 +1,36 @@
+# Kit F7 — deux versions sur un poste local
+
+Préparer **sur le poste de soutenance**, avec Python 3.12 et Git déjà installés. Le kit n'est pas un exécutable autonome ni une archive contenant toutes les dépendances. Les roues téléchargées sont propres au système et à son architecture ; ne pas déplacer le venv. Les deux sources sont figées par SHA, distinctes du tag historique. Candidat expérimental, revue interne OFF, registre documentaire local, données fictives uniquement.
+
+## 1. Avec Internet
+Télécharger `launch_f7.py` dans un dossier de travail. Dans un terminal :
+
+Windows (PowerShell) :
+```powershell
+py -3.12 launch_f7.py prepare ACPA-Soutenance
+```
+macOS / Linux :
+```bash
+python3.12 launch_f7.py prepare ACPA-Soutenance
+```
+Le dossier ACPA-Soutenance doit être vide ou inexistant. Le script clone les deux SHA, récupère les roues binaires compatibles, installe séparément avec --no-index, contrôle les dépendances et enregistre empreintes et versions. En cas d'échec, conserver les journaux/erreurs et recommencer dans un nouveau dossier vide ; ne pas changer les versions épinglées.
+
+## 2. Couper Internet et démarrer
+Fermer Wi-Fi et Ethernet (et autres connexions). Ne pas couper localhost. Sur Windows :
+```powershell
+py -3.12 launch_f7.py start ACPA-Soutenance
+```
+Sur macOS/Linux :
+```bash
+python3.12 launch_f7.py start ACPA-Soutenance
+```
+Ouvrir http://127.0.0.1:8510 (stable) et http://127.0.0.1:8511 (candidat) dans deux onglets. Ctrl+C arrête les deux. Aucun téléchargement ni installation à cette étape ; pip check/freeze sont locaux. Vérifier physiquement les ressources, exports et parcours, car un serveur sain ne démontre pas à lui seul l'absence de dépendance externe. Ne pas ouvrir de sites tiers pendant la démonstration. Ne pas saisir de données réelles. Ne pas exposer les ports au réseau.
+
+## 3. Réception à consigner
+- OS, architecture, Python, date, état de la connexion ; empreinte manifeste, ports et deux SHA.
+- Démarrage des deux instances ; langue FR, choix pédagogique, catalogue et classement historique, scénario et export fictif ; laboratoire et analyse fictive.
+- Candidat : bibliothèque expérimentale, diagnostic, complémentarité fictive et abstention ; revue interne absente.
+- Ressources locales, captures, export PDF/JSON, arrêt puis redémarrage.
+- Pour chaque essai : PASS / FAIL / NON TESTÉ, captures et logs dans evidence, anomalie et action. Vérifier au moins le navigateur physique utilisé le jour J.
+
+Secours : conserver hors ligne les [preuves F3](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46251538375) et [F6](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46253226446), les captures propres du poste et les exports fictifs ; ne pas confondre ceux-ci avec les données de thèse. Le kit est un support local, pas une publication. Validation physique à réaliser par le porteur.

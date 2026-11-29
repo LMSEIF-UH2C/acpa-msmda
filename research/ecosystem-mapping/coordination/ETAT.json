@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 82,
+  "revision": 83,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
@@ -10,8 +10,14 @@
     "task_id": "A6",
     "acquired_utc": "2026-11-29T00:14:55.318Z",
     "base_head": "39b913d06cf9ded7ad73f2e73464567481ac72fa",
-    "run_refs": [],
-    "resume_note": "Recette locale réelle du rendu graphique Lab, données synthétiques et isolation navigateur; aucun test production."
+    "run_refs": [
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46205650506",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46205654590",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46205654562",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46205654682",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46205654557"
+    ],
+    "resume_note": "A6 — recette navigateur Lab, 29/11/2026, commit applicatif 7ea62eef3bc9a0fc98cd8d967392c659b95cd157 : ajout exclusif de scripts/check_a6_lab_browser.py et .github/workflows/experimental-lab-browser.yml, aucun changement métier, requirements, main ni catalogue. Workflow 46205650506 déclenché et in_progress au contrôle, quatre régressions générales également actives (46205654590, 46205654562, 46205654682, 46205654557). Protocole prospectif : Chromium/WebKit × FR/EN/AR (six paires de contextes indépendants, 12 sessions prévues; A mobile 390×844, B bureau 1280×900; même serveur local, panneau expérimental désactivé; Python 3.12, exigences adoptées, Playwright 1.52.0 dans environnement séparé). CSV synthétiques importés via interface : A 4 participants/8 mesures Cooper m, T1 moyenne 1650, T2 1700, delta +50; B 5/10, T1 2300, T2 2240, delta −60. t apparié, calcul de référence indépendant par statistics/math (n, dl, moyenne différence, dz, t); contrôle métrique affichée et JSON téléchargé (valeurs, méthode, groupe, unité, occasions, effectifs), CSV intégral comparé aux entrées et recontrôlé après effacement de B. Capture réelle du graphique, dimensions et pixels proches du bleu de la courbe moyenne; preuve partielle du rendu peint, DOM/accessibilité archivés si disponibles. Ne démontre pas à lui seul chaque coordonnée, axe ou valeur graphique; pas de validation visuelle humaine, de test matériel, journal/photos, export PDF, authentification ou sécurité globale. Aucun résultat navigateur encore obtenu, critères prospectifs inchangés en cas de retest; sauvegarder échecs et captures. A6 IN_PROGRESS, verrou conservé, A7 BLOCKED, aucune admission réelle ni publication."
   },
   "last_handoff": {
     "actor": "interactive_assistant",
@@ -357,7 +363,7 @@
           "evidence": "../AUDIT_APPLICATION_A6_V01.md",
           "scope": "SEC-04 remédiation dépendances vérifiée sur deux environnements; permissions/actions CI et OS/runtime restent hors périmètre. A6 ouverte."
         },
-        "next": "Recette locale sur navigateur réel : rendu Lab et comparaison valeurs/axes/unités avec résultats de référence, deux contextes indépendants sur un même serveur (mesures, journal, exports), intégrité décisionnelle et confirmation liée au contexte; poursuivre permissions/actions CI et autres domaines A6. Pas de production.",
+        "next": "Lire les cinq runs terminaux et les captures/exports synthétiques, distinguer erreurs de harnais, défauts de rendu et isolement; poursuivre ensuite axe/valeurs graphiques, journal et SEC-08/08b.",
         "evidence": "../AUDIT_APPLICATION_A6_V01.md"
       },
       {
@@ -369,9 +375,9 @@
         ]
       }
     ],
-    "integration_commit": "4baba2ad3bc8d8ef273fc7938fa36a009f028d69",
+    "integration_commit": "7ea62eef3bc9a0fc98cd8d967392c659b95cd157",
     "pr": 82,
-    "regression_status": "SUCCESS_6_OF_6_POST_INTEGRATION",
+    "regression_status": "PENDING_A6_REAL_LAB_BROWSER",
     "next_task": "A6",
     "dual_entry": {
       "stable": "v0.2.0 baseline, default",

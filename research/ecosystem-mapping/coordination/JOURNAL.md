@@ -126,3 +126,5 @@
 | 2026-11-28 23:59 UTC | interactive_assistant | INT-APP-A6-0021 | Post-intégration et libération | 6/6 CI, 642/642 tests, 72/72 navigateur, R 29/29, 50/50 audit par environnement sans avis, 12/12 empreintes; ZIP non réinspectés; remédiation SEC-04 bornée, A6 READY | [Run](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46203804751) | Rendu réel Lab, isolation navigateur et intégrité décisionnelle |
 
 | 2026-11-29T00:14:55.318Z | interactive_assistant | INT-APP-A6-0022 | Réservation A6 | Rendu Lab réel et isolation navigateur; aucun résultat présumé | ETAT.json | Préparer harnais local |
+
+| 2026-11-29 | interactive_assistant | INT-APP-A6-0022 | Recette réelle Lab lancée | Six paires de contextes, valeurs de référence et exports, résultats en cours | [Run](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46205650506) | Vérifier résultats terminaux et artefacts |

@@ -1,5 +1,5 @@
 # Checklist de coordination — 28/11/2026
-Référence V0.1.82; [état machine](ETAT.json) faisant foi. [Règles](README.md) · [Journal](JOURNAL.md).
+Référence V0.1.83; [état machine](ETAT.json) faisant foi. [Règles](README.md) · [Journal](JOURNAL.md).
 **Verrou : A6 — INT-APP-A6-0022 (assistant interactif).** [Dossier de passage](../GATE_VALIDATION_EQUIPE_V01.md).
 14 acquis techniques, 5 interventions humaines, 5 bloqués. Récupération historique terminée au périmètre disponible; proposition de limitation à approuver, aucun passage confirmatoire autorisé.
 | ID | Phase | Jalon | État | Responsable | Dépendances | Preuve / suite |
@@ -154,3 +154,6 @@ Prochaine action : Recette locale sur navigateur réel : rendu Lab et comparaiso
 
 ## Révision 82 — Réservation A6
 Recette réelle Lab, données synthétiques; résultats non présumés.
+
+## Checkpoint A6 — révision 83
+A6 — recette navigateur Lab, 29/11/2026, commit applicatif 7ea62eef3bc9a0fc98cd8d967392c659b95cd157 : ajout exclusif de scripts/check_a6_lab_browser.py et .github/workflows/experimental-lab-browser.yml, aucun changement métier, requirements, main ni catalogue. Workflow 46205650506 déclenché et in_progress au contrôle, quatre régressions générales également actives (46205654590, 46205654562, 46205654682, 46205654557). Protocole prospectif : Chromium/WebKit × FR/EN/AR (six paires de contextes indépendants, 12 sessions prévues; A mobile 390×844, B bureau 1280×900; même serveur local, panneau expérimental désactivé; Python 3.12, exigences adoptées, Playwright 1.52.0 dans environnement séparé). CSV synthétiques importés via interface : A 4 participants/8 mesures Cooper m, T1 moyenne 1650, T2 1700, delta +50; B 5/10, T1 2300, T2 2240, delta −60. t apparié, calcul de référence indépendant par statistics/math (n, dl, moyenne différence, dz, t); contrôle métrique affichée et JSON téléchargé (valeurs, méthode, groupe, unité, occasions, effectifs), CSV intégral comparé aux entrées et recontrôlé après effacement de B. Capture réelle du graphique, dimensions et pixels proches du bleu de la courbe moyenne; preuve partielle du rendu peint, DOM/accessibilité archivés si disponibles. Ne démontre pas à lui seul chaque coordonnée, axe ou valeur graphique; pas de validation visuelle humaine, de test matériel, journal/photos, export PDF, authentification ou sécurité globale. Aucun résultat navigateur encore obtenu, critères prospectifs inchangés en cas de retest; sauvegarder échecs et captures. A6 IN_PROGRESS, verrou conservé, A7 BLOCKED, aucune admission réelle ni publication.

@@ -180,3 +180,5 @@
 | 2026-11-29 | interactive_assistant | INT-APP-A7-F12-0002 | Réservation | F1/F2 READY | Compléter preuves et préparation F3 | Aucun déploiement |
 
 | 2026-11-29 | interactive_assistant | INT-APP-A7-F12-0002 | Réconciliation V191 et préparation F3 | F1 partielle ; F2 vérifiée documentaire ; F3 CI à contrôler | Matrice et scripts | Aucun déploiement |
+
+| 2026-11-29 | interactive_assistant | INT-APP-A7-F12-0002 | Déclenchement F3 | Rev110 : workflow F3 dual-version local preparation déclenché sur SHA recherche 5d45fd02a83f286c5665d9a54941bc0f8fc5d910, run 46251538375. Quatre workflows généraux de PR recherche également déclenchés (ne pas les assimiler à des tests du candidat applicatif). Statuts observés : Tests ACPA MSMDA 46251542151 in_progress; Mobile navigation REC-Y002 46251542197 in_progress; Public web demo 46251542324 in_progress; Independent R validation 46251542176 in_progress; F3 dual-version local preparation 46251538375 in_progress. F3 non validée avant contrôle des preuves ; verrou conservé et références enregistrées. F1 partielle, F2 ancrage V191 documenté. Aucune publication ni modification de main ou de la branche candidate. |

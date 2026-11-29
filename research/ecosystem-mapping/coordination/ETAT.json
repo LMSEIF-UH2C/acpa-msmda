@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 109,
+  "revision": 110,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
@@ -10,8 +10,14 @@
     "task_id": "F1_F2",
     "acquired_utc": "2026-11-29T10:11:04.041Z",
     "base_head": "838d2be1684e4d968a71ffe4eb7bb442d1326760",
-    "run_refs": [],
-    "resume_note": "Rev109 : V191 finale retrouvée et passages E5/E6 lus, pagination imprimée 160–166,171–176,194,197 ; matrice F2 réconciliée (limite E6 non-ajustement intraclasse). F1 DOI/Zenodo inaccessible à nouveau ; référence hébergée et concordance archive non attestées, conserver trois SHA, F1 partielle. F3 scripts et workflow sur branche recherche seulement, deux clones détachés et venv distincts, ports loopback, stable OFF, candidat ON local uniquement, revue interne OFF, registre/avis isolés, 12 parcours prévus. Aucun résultat anticipé ni publication. Verrou conservé."
+    "run_refs": [
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46251542151",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46251542197",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46251542324",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46251542176",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46251538375"
+    ],
+    "resume_note": "Rev110 : workflow F3 dual-version local preparation déclenché sur SHA recherche 5d45fd02a83f286c5665d9a54941bc0f8fc5d910, run 46251538375. Quatre workflows généraux de PR recherche également déclenchés (ne pas les assimiler à des tests du candidat applicatif). Statuts observés : Tests ACPA MSMDA 46251542151 in_progress; Mobile navigation REC-Y002 46251542197 in_progress; Public web demo 46251542324 in_progress; Independent R validation 46251542176 in_progress; F3 dual-version local preparation 46251538375 in_progress. F3 non validée avant contrôle des preuves ; verrou conservé et références enregistrées. F1 partielle, F2 ancrage V191 documenté. Aucune publication ni modification de main ou de la branche candidate."
   },
   "last_handoff": {
     "actor": "interactive_assistant",
@@ -405,7 +411,7 @@
         ],
         "scope": "Inventaire des références stables et candidates et matrice d'ancrage scientifique, lecture seule, sans publication.",
         "evidence": "../MATRICE_ANCRAGE_ETUDES_5_6_V01.md",
-        "next": "F1 partielle ; F2 réconciliée ; vérifier workflow F3 avant clôture du bloc."
+        "next": "Contrôler les runs terminaux F3 et les preuves ; F1 reste partielle, F2 ancrage V191 documenté."
       }
     ],
     "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",

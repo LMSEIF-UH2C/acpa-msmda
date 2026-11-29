@@ -141,12 +141,14 @@ def votes(engine):
             expect(field).to_be_visible(timeout=60000)
             field.fill(target["name"])
             field.press("Tab")
-            yes=p.locator(".st-key-yes_"+target["id"]).get_by_role("button")
-            expect(yes).to_have_count(1,timeout=30000)
-            panel=p.get_by_test_id("stExpander").filter(has=yes)
+            # The button exists in the closed expander DOM, but is not yet accessible by role.
+            wrapper=p.locator(".st-key-yes_"+target["id"])
+            expect(wrapper).to_have_count(1,timeout=30000)
+            panel=p.get_by_test_id("stExpander").filter(has=wrapper)
             expect(panel).to_have_count(1)
             click(panel.locator("summary"))
-            expect(yes).to_be_visible()
+            yes=wrapper.get_by_role("button")
+            expect(yes).to_be_visible(timeout=15000)
         a,b=pages
         def button(p,prefix):
             return p.locator(".st-key-"+prefix+"_"+target["id"]).get_by_role("button")

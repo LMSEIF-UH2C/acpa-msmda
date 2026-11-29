@@ -1,32 +1,18 @@
 {
   "schema_version": 1,
-  "revision": 114,
+  "revision": 115,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": {
-    "actor": "interactive_assistant",
-    "intervention_id": "INT-APP-A7-F67-0001",
-    "task_id": "F6_F7_PREP",
-    "acquired_utc": "2026-11-29T10:34:11.481Z",
-    "base_head": "e8eeb63cf3d7c09c805cd56d17c46e0464fe216d",
-    "run_refs": [
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46253230609",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46253230647",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46253230614",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46253230678",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46253226446"
-    ],
-    "resume_note": "Rev114 : F6 déclenchée sur branche recherche SHA 07d6dc745730fad6a360042b2ff2571badf1d4d7, run 46253226446. Quatre workflows généraux de la PR recherche aussi déclenchés, à distinguer des deux SHA applicatifs exécutés en F6. Statuts observés : Public web demo 46253230609 in_progress; Mobile navigation REC-Y002 46253230647 in_progress; Independent R validation 46253230614 in_progress; Tests ACPA MSMDA 46253230678 in_progress; F6 pinned dual-version non-regression 46253226446 in_progress. F6 en validation, pas de succès présumé. F7 fiche préparée, essai physique/hors Internet reste à faire. F1 réserve archive/hébergement conservée. A6 et F3 acquis, A7/F8 bloqués, aucune modification des plateformes. Verrou conservé."
-  },
+  "lock": null,
   "last_handoff": {
     "actor": "interactive_assistant",
-    "intervention_id": "INT-APP-A7-F12-0002",
-    "completed": "2026-11-29T10:32:27.717Z",
-    "summary": "Rev111 : règle explicite du porteur de préservation intégrale des acquis et réconciliation dans le rapport évolutif uniquement, filiation cumulative E1–E6 documentée, distinction acquisitions/propositions et garde de non-régression. F3 run 46251538375 job 141310641301 success : 12/12 parcours (deux versions × Chromium/WebKit × FR/EN/AR), les deux SHA exacts checkout détaché, pip check OK chaque environnement, stable sans route expérimentale, candidat avec 34 pistes documentaires et sans panneau interne selon assertions, empreinte registre inchangée et diff Git propre. Archive 15306281952 réellement téléchargée : 957022 octets, SHA256 e34a51e565f3c8fbc70d897939219fd600eceb9a2ca8fc30574b0d1d46c76584 concordant, CRC OK, 24 fichiers, JSON 12 PASS distincts et 12 PNG 390×844 ouverts pour dimensions, deux SHA et empreintes requirements concordants dans artefact ; intégrité registre attestée par log, registre lui-même non inclus. Les quatre workflows généraux de recherche 46251542151,46251542197,46251542324,46251542176 terminaux success ; ne pas attribuer à candidat. F3 TECH_VERIFIED borné à démarrage/coexistence locale et parcours ciblés, non démonstration complète d'isolation des données, ni poste physique/hors Internet ni hébergement. F2 ancrage V191 vérifié documentaire ; F1 partielle, archive Zenodo et révision hébergée non vérifiées. Relecture V191 confirme p.160–161 et 174–175 et 194 ; table des matières présente des numéros différents des folios effectifs : référencer les folios constatés et intitulés de sections, pas la table seule. Main, tag et candidat re-vérifiés intacts. Aucun code applicatif, moteur, catalogue, fonctions, déploiement ni publication modifiés. F1_F2 READY (reliquat F1), A6 TECH_VERIFIED, A7 BLOCKED ; verrou libéré.",
+    "intervention_id": "INT-APP-A7-F67-0001",
+    "completed": "2026-11-29",
+    "summary": "Rev115 : F6 TECH_VERIFIED dans le périmètre testé, run 46253226446/job 141315950819 : Python 3.12.16, deux clones/venv indépendants, stable b4727bf9f200ee58c7b0920f9f153ef4ae05127d (265/265), candidat 09420373213e10951d2fca6239b480022c0a021c (335/335), pip check OK chacun, AppTest 17/17 chacun (34 exécutions), six contextes historiques avec JSON identiques octet à octet et diff vide, 2466 fiches dans chaque version, nombres de résultats 656/93/24/20/54/0 ; avis neutralisés, filtres hors connexion et absence de résultat contrôlés. Trois scénarios FICTIFS candidat : complémentarité F04+F06 (deux outils nécessaires), abstention hors connexion inconnue NO_COMPLETE_SET, borne INCOMPLETE_SEARCH sans sélection. Marqueur F6_NON_REGRESSION_PASS, diff Git des fichiers suivis propre lors du contrôle. Archive 15306793272 téléchargée effectivement, 103620 octets, 21 fichiers, CRC OK, SHA256 3b4574308f780fa3f7860e8795a053bf56a3da878d8e27e3b0490d44c1bc0a51 concordant au digest GitHub ; les deux JSON AppTest contiennent chacun 17 réussites et les trois résultats fictifs inspectés. Quatre workflows généraux de recherche 46253230609/647/614/678 terminaux success (IDs complets dans rev114), non attribuables aux SHA applicatifs ; aucune extrapolation à efficacité pédagogique, validation de solutions réelles, absence universelle de régression ou essai physique. Avertissements CI Node 20 déprécié et Streamlit bare mode non bloquants, à surveiller. F7 préparation documentaire acquise, essai poste physique/hors Internet WAIT_HUMAN ; F1 archive Zenodo et révision hébergée non vérifiées (nouvel accès DOI/API indisponible). A6/F3 maintenus, A7/F8 BLOCKED publication sans autorisation explicite distincte. Aucune modification applicative, admission réelle, collecte, publication ni changement scientifique. Verrou libéré.",
     "next_task": null,
-    "next_application_task": "F1_F2",
-    "evidence": "../RAPPORT_SCIENTIFIQUE_EVOLUTIF.md ; ../PREPARATION_F3_DEUX_INSTANCES_V01.md"
+    "next_application_task": "F7_PHYSICAL / F1_F2",
+    "evidence": "../RECETTE_F6_NON_REGRESSION_V01.md ; ../PREPARATION_F7_SOUTENANCE_V01.md ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46253226446/artifacts/15306793272"
   },
   "priority_queue": [],
   "tasks": [
@@ -426,13 +412,25 @@
       },
       {
         "id": "F6_F7_PREP",
-        "status": "IN_PROGRESS",
+        "status": "TECH_VERIFIED",
         "deps": [
           "F3",
           "A6"
         ],
         "scope": "Inventaire des acquis propres aux deux SHA, recette comparative non mutante et dossier de démonstration locale ; reliquat F1 traité si accessible, sans publication.",
-        "next": "Contrôler cinq workflows terminaux et archive F6 ; comparer les résultats historiques et les suites propres ; conserver écarts éventuels ; F7 essai poste physique séparé."
+        "next": "F7_PHYSICAL : essai sur poste du porteur sans Internet ; F1 reliquat archive/hébergement. A7/F8 restent bloqués.",
+        "evidence": "../RECETTE_F6_NON_REGRESSION_V01.md ; ../PREPARATION_F7_SOUTENANCE_V01.md ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46253226446/artifacts/15306793272"
+      },
+      {
+        "id": "F7_PHYSICAL",
+        "status": "WAIT_HUMAN",
+        "owner": "porteur",
+        "deps": [
+          "F6_F7_PREP"
+        ],
+        "scope": "Essai physique des deux SHA, lancement et parcours essentiels avec Internet déconnecté après installation, exports fictifs et secours; ne pas modifier applications.",
+        "evidence": "../PREPARATION_F7_SOUTENANCE_V01.md",
+        "next": "Consigner OS, Python, SHA, ports, résultats, captures et échecs; ne pas prétendre hors ligne avant essai."
       }
     ],
     "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",

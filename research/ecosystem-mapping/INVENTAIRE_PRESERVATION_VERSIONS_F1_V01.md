@@ -19,3 +19,7 @@ Nouvelle tentative DOI et Zenodo non accessible ; aucune concordance archive/ser
 
 ## Rev113
 Nouvelle tentative DOI et API Zenodo non accessible ; aucune concordance archive/hébergement confirmée.
+
+
+## Rev115
+Nouvel accès direct au DOI et à l'API Zenodo indisponible ; aucune vérification indépendante de l'archive ni de la révision hébergée. F1 reste partielle.

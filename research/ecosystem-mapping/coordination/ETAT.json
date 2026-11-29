@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 113,
+  "revision": 114,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
@@ -10,8 +10,14 @@
     "task_id": "F6_F7_PREP",
     "acquired_utc": "2026-11-29T10:34:11.481Z",
     "base_head": "e8eeb63cf3d7c09c805cd56d17c46e0464fe216d",
-    "run_refs": [],
-    "resume_note": "Rev113 : contrôle structurel sur arbres Git non tronqués, 9/9 pages,41→48 sources,47→53 fichiers tests,10→12 data,43→43 assets,7→20 scripts, zéro suppression dans ces six familles ; assets/data communs SHA blob identiques. F6 nouveau harnais six contextes historiques et trois scénarios fictifs, suites unitaires des deux SHA et mêmes 17 parcours AppTest, workflow sur branche recherche uniquement. F7 fiche de démonstration et secours créée, essai physique/hors Internet non réalisé. Nouvelle tentative DOI et API Zenodo échouée, concordance archive/hébergeur toujours non attestée. A6 et F3 acquis, aucune modification applicative ni publication. Aucun succès F6 présumé ; verrou conservé."
+    "run_refs": [
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46253230609",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46253230647",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46253230614",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46253230678",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46253226446"
+    ],
+    "resume_note": "Rev114 : F6 déclenchée sur branche recherche SHA 07d6dc745730fad6a360042b2ff2571badf1d4d7, run 46253226446. Quatre workflows généraux de la PR recherche aussi déclenchés, à distinguer des deux SHA applicatifs exécutés en F6. Statuts observés : Public web demo 46253230609 in_progress; Mobile navigation REC-Y002 46253230647 in_progress; Independent R validation 46253230614 in_progress; Tests ACPA MSMDA 46253230678 in_progress; F6 pinned dual-version non-regression 46253226446 in_progress. F6 en validation, pas de succès présumé. F7 fiche préparée, essai physique/hors Internet reste à faire. F1 réserve archive/hébergement conservée. A6 et F3 acquis, A7/F8 bloqués, aucune modification des plateformes. Verrou conservé."
   },
   "last_handoff": {
     "actor": "interactive_assistant",
@@ -426,7 +432,7 @@
           "A6"
         ],
         "scope": "Inventaire des acquis propres aux deux SHA, recette comparative non mutante et dossier de démonstration locale ; reliquat F1 traité si accessible, sans publication.",
-        "next": "Vérifier résultat terminal et preuves F6 ; F7 essai physique/hors Internet distinct."
+        "next": "Contrôler cinq workflows terminaux et archive F6 ; comparer les résultats historiques et les suites propres ; conserver écarts éventuels ; F7 essai poste physique séparé."
       }
     ],
     "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",

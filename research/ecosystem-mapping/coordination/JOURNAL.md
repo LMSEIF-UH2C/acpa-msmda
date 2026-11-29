@@ -188,3 +188,5 @@
 | 2026-11-29 | interactive_assistant | INT-APP-A7-F67-0001 | Réservation F6/F7 | F3 TECH_VERIFIED | Inventaire, protocole comparatif et soutenance | Préserver acquis |
 
 | 2026-11-29 | interactive_assistant | INT-APP-A7-F67-0001 | Inventaire acquis et lancement F6 | Aucun fichier supprimé dans six familles ; tests à vérifier | F6/F7 dossiers | Aucun déploiement |
+
+| 2026-11-29 | interactive_assistant | INT-APP-A7-F67-0001 | Déclenchement F6 | Rev114 : F6 déclenchée sur branche recherche SHA 07d6dc745730fad6a360042b2ff2571badf1d4d7, run 46253226446. Quatre workflows généraux de la PR recherche aussi déclenchés, à distinguer des deux SHA applicatifs exécutés en F6. Statuts observés : Public web demo 46253230609 in_progress; Mobile navigation REC-Y002 46253230647 in_progress; Independent R validation 46253230614 in_progress; Tests ACPA MSMDA 46253230678 in_progress; F6 pinned dual-version non-regression 46253226446 in_progress. F6 en validation, pas de succès présumé. F7 fiche préparée, essai physique/hors Internet reste à faire. F1 réserve archive/hébergement conservée. A6 et F3 acquis, A7/F8 bloqués, aucune modification des plateformes. Verrou conservé. |

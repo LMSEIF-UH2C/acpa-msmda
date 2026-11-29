@@ -1,7 +1,7 @@
 name: Hosted preview local acceptance
 on:
   push:
-    branches: [deploy/v030-preview, staging/v030-ui-harmony, staging/v030-combine-input]
+    branches: [deploy/v030-preview, staging/v030-ui-harmony, staging/v030-combine-input, staging/v030-exploratory-composition]
 permissions:
   contents: read
 jobs:

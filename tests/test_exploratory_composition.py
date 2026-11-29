@@ -1,3 +1,5 @@
+import unittest
+
 from acpa_msmda.exploratory_composition import explore
 
 def test_exploratory_constraints():
@@ -21,3 +23,11 @@ def test_compose_prefers_shared_tool_and_required_needs():
     assert [x["id"] for x in result["tools"]] == ["b"]
     assert result["missing"] == []
     assert compose(rows, ["F13"], [])["missing"] == ["F13"]
+
+
+class CompositionRegression(unittest.TestCase):
+    def test_constraints(self):
+        test_exploratory_constraints()
+
+    def test_combination(self):
+        test_compose_prefers_shared_tool_and_required_needs()

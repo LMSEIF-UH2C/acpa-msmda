@@ -31,3 +31,12 @@ class CompositionRegression(unittest.TestCase):
 
     def test_combination(self):
         test_compose_prefers_shared_tool_and_required_needs()
+
+    def test_real_catalogue_online(self):
+        from acpa_msmda.exploratory_composition import compose
+        rows = explore(["F03", "F05", "F10"], [], False, 0, 30)
+        self.assertTrue(all(row["tools"] for row in rows), rows)
+        result = compose(rows, ["F03", "F05", "F10"], [])
+        self.assertTrue(result["tools"])
+        self.assertEqual(result["missing"], [])
+        self.assertTrue(all(tool["source_url"].startswith("https://") for tool in result["tools"]))

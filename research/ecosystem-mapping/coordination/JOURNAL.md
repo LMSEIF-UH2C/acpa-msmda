@@ -152,3 +152,5 @@
 | 2026-11-29 | interactive_assistant | INT-APP-A6-0024 | Recette photo/PDF/graphiques lancée | 14 PDF et 8 parcours prévus, cinq CI non terminales, scripts seulement | [Recette](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46242372736) | Vérifier terminal et preuves |
 
 | 2026-11-29 | interactive_assistant | INT-APP-A6-0024 | Recette partielle et relecture indépendante | 4/4 régressions, 8/8 graphiques selon assertions initiales, 0 PDF ; RET-027 harnais corrigé, RET-028 effet intergroupes écrasé confirmé | [Run initial](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46242372736) · [Retest](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46243801511) | Vérifier retest et corriger RET-028 |
+
+| 2026-11-29 | interactive_assistant | INT-APP-A6-0024 | Retest partiel et correction RET-028 | WebKit 7/7 PDF, Chromium 1/2 ; 8/8 graphiques anciens critères ; archive vérifiée ; corrections synchronisation et collision, oracle indépendant | [Run](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46243801511) · [Correctif](https://github.com/LMSEIF-UH2C/acpa-msmda/commit/4e7e2760bf87909653fcdf149ff7b351c0cc09c7) | Vérifier 6 workflows |

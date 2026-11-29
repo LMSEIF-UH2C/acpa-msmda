@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 121,
+  "revision": 122,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
@@ -10,8 +10,10 @@
     "task_id": "ONLINE_V3_PREP",
     "acquired_utc": "2026-11-29",
     "base_head": "2e02a28eab62fa5cd7e02ee476a56b17362e397b",
-    "run_refs": [],
-    "resume_note": "Priorité explicite du porteur : deux plateformes en ligne aujourd'hui ; soutenance hors périmètre, hors-ligne et Zenodo secondaires. Préparer branche d'hébergement séparée et activation privée de v0.3.0, sans modifier main ni candidat accepté, ni publier release/tag/DOI."
+    "run_refs": [
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46262196727"
+    ],
+    "resume_note": "Rev122 : recentrage explicite du porteur : deux plateformes fonctionnelles en ligne prioritaires aujourd'hui ; soutenance hors périmètre, hors ligne optionnel, Zenodo/reporting secondaires. Mise en ligne contrôlée de la v0.3.0 pour recette par le porteur distincte de publication scientifique (A7/F8 restent bloqués pour release/tag/DOI/publication générale). Branche deploy/v030-preview créée à partir du candidat A6 09420373213e10951d2fca6239b480022c0a021c ; SHA c22b68d546d6b27fdc97d06d21d6f2bbe21dc943 ; app_preview.py lance app.py inchangé, registre temporaire construit depuis snapshots versionnés, assertion 34 pistes et 0 nouvelle recommandation, activation par secret ACPA_HOSTED_PREVIEW=1 uniquement après contrôle d'accès indépendant ; panneau interne forcé OFF, flag opérateur non authentifiant. Aucun changement main ni branche candidate, aucune mise en ligne effectuée. Recette locale de l'entrée dédiée en cours, run 46262196727, deux modes et trois langues, aucune réussite présumée. Streamlit : nouveau service séparé, Python 3.12, entrypoint app_preview.py, sous-domaine proposé acpa-msmda-v3 non réservé ; accès administratif absent dans outils, nécessité action opérateur sur share.streamlit.io. Déployer OFF après recette, configurer visibilité privée, puis activer le flag ; aucun accès public expérimental sans décision dédiée. URL stable documentée mais inaccessible à l'outil web, pas de confirmation disponibilité en ligne ; URL v3 non attribuée. F1/F7 physique ne conditionnent plus préparation du test en ligne ; limites restent documentées. Après preuve CI, demander uniquement action hébergeur nécessaire, puis vérifier les deux services. Verrou conservé jusqu'à lecture des résultats."
   },
   "last_handoff": {
     "actor": "interactive_assistant",
@@ -460,7 +462,8 @@
           "F6_F7_PREP"
         ],
         "scope": "Entrée hébergement indépendante pour recette en ligne ; revue interne OFF, activation explicite sur instance à accès contrôlé ; aucune release scientifique.",
-        "next": "Préparer et tester branche de déploiement ; mise en ligne requiert accès hébergeur."
+        "next": "Vérifier résultat CI et effectuer activation privée hébergeur avec accès du porteur ; tester les deux URL effectives.",
+        "evidence": "https://github.com/LMSEIF-UH2C/acpa-msmda/tree/deploy/v030-preview ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46262196727"
       }
     ],
     "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",

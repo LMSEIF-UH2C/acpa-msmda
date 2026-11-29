@@ -1,10 +1,18 @@
 {
   "schema_version": 1,
-  "revision": 81,
+  "revision": 82,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": null,
+  "lock": {
+    "actor": "interactive_assistant",
+    "intervention_id": "INT-APP-A6-0022",
+    "task_id": "A6",
+    "acquired_utc": "2026-11-29T00:14:55.318Z",
+    "base_head": "39b913d06cf9ded7ad73f2e73464567481ac72fa",
+    "run_refs": [],
+    "resume_note": "Recette locale réelle du rendu graphique Lab, données synthétiques et isolation navigateur; aucun test production."
+  },
   "last_handoff": {
     "actor": "interactive_assistant",
     "intervention_id": "INT-APP-A6-0021",
@@ -339,7 +347,7 @@
       },
       {
         "id": "A6",
-        "status": "READY",
+        "status": "IN_PROGRESS",
         "deps": [
           "A5"
         ],

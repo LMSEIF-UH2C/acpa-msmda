@@ -1,28 +1,15 @@
 {
   "schema_version": 1,
-  "revision": 91,
+  "revision": 92,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": {
-    "actor": "interactive_assistant",
-    "intervention_id": "INT-APP-A6-0023",
-    "task_id": "A6",
-    "acquired_utc": "2026-11-29T08:07:52.192Z",
-    "base_head": "61b6c4911213eb85514bedbb562021e593d691ab",
-    "run_refs": [
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46241248619",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46241248558",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46241248562",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46241248557"
-    ],
-    "resume_note": "A6 — bloc borné SEC-03/07/09, intervention INT-APP-A6-0023, réservation rev90 b89356dad7a28dca01bf9194f5d1fb72ecabeadb. Revue source au SHA 0cd5404 : .gitignore ne couvrait pas explicitement les secrets de déploiement; longitudinal.py:20–25 csv.DictReader sans normalisation de csv.Error (risque d'exception non contrôlée pour champ trop long/syntaxe, pas d'incident public observé), parse_long_xlsx:125–129 chemin de feuille à motif fixe, mais TargetMode non contrôlé explicitement (pas de lecture réseau démontrée). ui.py:437,440 balises statiques avec textes traduits non échappés explicitement, aucun XSS démontré. experimental_registry.py:46–55 colonnes et tables issues d'un dictionnaire fixe, valeurs paramétrées; 70–72 URL HTTPS sans identifiants; 92–94 refuse chemin catalogue en sortie et 127–128 preview SQLite mode=ro. experimental_real_admission.py:140–165 chemins absolus et pins fournis par opérateur serveur, pas authentification; pas de restriction à un répertoire opérateur ni de borne lecture spécifique démontrée, à considérer dans recette déploiement interne, non exposer publiquement. Solveur : max_combinations par défaut 10000, abstention en recherche incomplète; pas garantie concurrence. Commit expérimental 5ef1a0aca585119cac48638e1d49808004222b8b, quatre fichiers uniquement : .gitignore (env, secrets.toml, clés/certificats, exemples env autorisés; ne retire pas de fichiers suivis, aucune rotation); longitudinal.py (CSV strict=True, csv.Error header et lignes convertie en ValueError, rejet TargetMode externe ou cible manquante, pas modification des calculs); ui.py (html.escape sur eyebrow/tagline traduits); tests/test_security_boundaries.py (12 méthodes de tests, fixtures locales synthétiques). Tests proposés : 14 chemins git check-ignore (9 ignorés, 5 autorisés), CSV taille >4 MB, frontière 30000/30001 lignes, trois cas csv.Error et CSV valide, six codes incompatibles, quatre relations XLSX interdites, deux limites nombre entrées ZIP, valeurs SQL littérales/allowlist, HTTPS et cinq schémas/URLs non admis, photo >5 MiB et seuil pixels simulé réduit sur 16x16 avec témoin JPEG valide, solveur 25 combinaisons/12 candidats et abstention, échappement HTML AppTest. Pas de charge publique ni données personnelles ni accès externe, aucune exécution malveillante, pas de modification cadre scientifique, catalogue, main, requirements. Nouveaux tests non encore validés; aucune revendication de certification, de résistance exhaustive ou de fermeture SEC-03/07/09. Quatre CI lancées au SHA candidat : 46241248619,46241248558,46241248562,46241248557, non terminales au dernier contrôle. A6 IN_PROGRESS et verrou conservé, A7 BLOCKED."
-  },
+  "lock": null,
   "last_handoff": {
     "actor": "interactive_assistant",
-    "intervention_id": "INT-APP-A6-0022",
-    "completed": "2026-11-29T08:01:11Z",
-    "summary": "A6 — 29/11/2026, SHA 0cd54040010e12b87f45d808a9cf10828cdd3ae4 : 15/15 workflows, 22/22 jobs terminaux success. Journaux des 22 jobs lus : chaque action téléchargée à l'empreinte officielle attendue et permissions effectives Contents: read, Metadata: read, aucune écriture affichée. 15/15 YAML permissions explicites, 16/16 checkouts sans persistance configurée (contrôle source, pas forensic disque), 41 références d'actions figées. Régression Python 322/322 par 3.12 et 3.14, 644/644 exécutions (322 tests uniques, ne pas additionner répétitions), R 29/29. Run 46240205626 : 322/322 et audit exact 50/50 sans avis connu par environnement, 18/18 double accès et 18/18 panneau dans chacun, 72/72 parcours ; runs dédiés redondants. Lab 46240205498 : 6/6 paires, 12 sessions, pas de secours clavier. Journal et avis 46240205570 : 2/2 paires journal, 16 XLSX, vote 1+1, oracle rang 20→4 reproduit. Scan 46240205512 : Gitleaks 8.30.1, 88 refs/781 commits atteignables, non shallow, zéro correspondance ; pip-audit 2.10.1 50/50, zéro avis connu, aucun manquant. BORIS 46240205542 : export natif 10.0.2, source épinglée 01143a7bd3ba9375cda03539d76d3e56391e8084, 8/8 événements, totaux 16875/7675 ms, source intacte, preuve native limitée et pas admission. Nouveaux artefacts non retéléchargés/recalculés localement, conclusions présentes fondées sur logs et preuves antérieures vérifiées ; aucune addition artificielle des répétitions. SEC-04 CI remédiation vérifiée au périmètre 15 YAML/22 jobs ; OS/runtime, dépendances transitives des actions et politiques globales non couverts. Matrice consolidée de SEC-01 à SEC-12 et SEC-08b créée, distinguant preuves, risques conditionnels, limites et suite ; pas de certification ASVS ni clôture de A6. A6 READY, A7 BLOCKED, verrou libéré après 15 runs terminaux ; prochain bloc borné : exclusions secrets gitignore, examen ciblé SEC-07 des chemins/HTML/SQL, SEC-09 bornes locales, puis photos/isolation et déploiement. Aucun test public, aucune donnée personnelle, aucune modification main, moteur, catalogue, admission ou publication. Acceptation explicite du porteur et choix du périmètre public toujours requis.",
+    "intervention_id": "INT-APP-A6-0023",
+    "completed": "2026-11-29T08:19:48.034Z",
+    "summary": "A6 — vérification terminale du bloc SEC-03/07/09, SHA applicatif 5ef1a0aca585119cac48638e1d49808004222b8b : 4/4 workflows et 5/5 jobs success (46241248557,46241248558,46241248562,46241248619). Journaux relus : 334/334 tests dans chacun des deux environnements Python 3.12/3.14 (668/668 exécutions, 334 méthodes distinctes) ; les 12 nouvelles méthodes test_security_boundaries ont toutes réussi dans chacun (24/24 exécutions), y compris test_header_html_escaped dont ok est sur la ligne suivante après avertissement AppTest bare mode ; smoke-test redondant 334/334, non additionné. R 29/29, navigation mobile job success. Frontière réelle 30000/30001 lignes CSV, taille 4 MB, syntaxe/champs, rejet des relations XLSX externes/non admises et nombre d'entrées ZIP, valeurs SQL paramétrées, chemins git check-ignore, liens documentaires, codes non valides, taille photo et seuil pixels simulé à 255 (non seuil réel de 20 Mpx), solveur 25 combinaisons et abstention, échappement HTML : assertions toutes satisfaites. SEC-03 PASS_BOUNDED : scan historique antérieur 88 refs/781 commits au SHA 0cd5404, zéro correspondance, nouveaux motifs vérifiés dans dépôt temporaire; pas de nouveau scan historique au SHA 5ef1a0a ni examen hors Git. SEC-07 PARTIAL : correctifs HTML et relations feuille, tests SQL/URL/chemins ciblés positifs, revue non exhaustive des flux et configuration opérateur. SEC-09 PARTIAL : limites d'import et budget solveur vérifiés, aucune garantie de disponibilité sous concurrence ni stress public. SEC-05/06/10 bénéficient de preuves additionnelles bornées, photos réelles navigateur/PDF et rétention restent ouverts. Avertissement CI observé dans les cinq jobs : actions épinglées ciblent Node.js 20, forcées à tourner sous Node.js 24 par les runners ; aucune défaillance observée, surveiller compatibilité et prévoir migration des actions officielles dans un bloc séparé sans changement automatique. Source https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/ . Aucun défaut de régression constaté sur les 4 workflows relancés, pas une certification de sécurité, aucun artefact nouveau vérifié localement. A6 READY, A7 BLOCKED ; verrou libéré après vérification. Prochain bloc : isolation photos synthétiques, PDF et graphiques du laboratoire, puis configuration finale et acceptation explicite. Aucun changement main, moteur scientifique, catalogue, règles d'admission ou publication.",
     "next_task": null,
     "next_application_task": "A6",
     "evidence": "../MATRICE_SECURITE_A6_CONSOLIDEE_V01.md"
@@ -352,7 +339,7 @@
       },
       {
         "id": "A6",
-        "status": "IN_PROGRESS",
+        "status": "READY",
         "deps": [
           "A5"
         ],
@@ -362,7 +349,7 @@
           "evidence": "../MATRICE_SECURITE_A6_CONSOLIDEE_V01.md",
           "scope": "SEC-04 dépendances/CI vérifiées ; OS/runtime et limites restantes documentés."
         },
-        "next": "Vérifier 4 workflows terminaux et résultats détaillés des 12 méthodes de test, traiter échecs; actualiser matrice SEC-03/07/09 puis photos/exports.",
+        "next": "Bloc SEC-02/05/06/10 : photos synthétiques entre sessions, exports PDF et autres graphiques du laboratoire ; puis configuration et acceptation porteur.",
         "evidence": "../AUDIT_APPLICATION_A6_V01.md"
       },
       {
@@ -376,7 +363,7 @@
     ],
     "integration_commit": "5ef1a0aca585119cac48638e1d49808004222b8b",
     "pr": 82,
-    "regression_status": "PENDING_A6_SEC03_07_09",
+    "regression_status": "SEC03_07_09_TESTS_VERIFIED_BOUNDED",
     "next_task": "A6",
     "dual_entry": {
       "stable": "v0.2.0 baseline, default",

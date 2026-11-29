@@ -29,3 +29,6 @@ class TestCombineInput(unittest.TestCase):
         self.assertIsNone(p["offline"])
     def test_decimal_not_truncated(self):
         self.assertIsNone(propose("Budget 10.5 DH")["budget"])
+
+    def test_range_devices(self):
+        self.assertIsNone(propose("1-3 smartphones")["devices"])

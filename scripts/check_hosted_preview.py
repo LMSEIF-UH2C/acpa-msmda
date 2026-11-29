@@ -51,6 +51,7 @@ with sync_playwright() as p:
                     page.get_by_role("button",name="Analyser ma situation",exact=True).click()
                     expect(page.get_by_text("Précisez le budget, les appareils et la connexion.",exact=True)).to_be_visible(timeout=60000)
                     page.get_by_role("textbox",name="Activité, objectif et contraintes").fill("Relais, 35 élèves, démontrer, chronométrer et donner un feedback, un seul smartphone, sans Internet et sans budget.")
+                    page.get_by_role("textbox",name="Activité, objectif et contraintes").press("Tab")
                     page.get_by_role("button",name="Préparer mes besoins",exact=True).click()
                     expect(page.get_by_text("Fonctions repérées — à confirmer",exact=False)).to_be_visible(timeout=60000)
                     page.get_by_role("button",name="Analyser ma situation",exact=True).click()

@@ -49,6 +49,8 @@ def propose(text: str) -> dict:
     if any(has(x) for x in ("aucun appareil", "no devices", "بدون أجهزة")):
         device_values.add(0)
     devices = next(iter(device_values)) if len(device_values) == 1 else None
+    if re.search(r"\d+\s*[-–]\s*\d+|\b(?:entre|between|environ|about)\b", text.casefold()):
+        devices = None
     if devices is not None and not 0 <= devices <= 100:
         devices = None
     offline = True if shared.get("connectivity") == "Aucune" else None

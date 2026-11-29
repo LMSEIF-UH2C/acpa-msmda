@@ -162,3 +162,5 @@
 | 2026-11-29 | interactive_assistant | INT-APP-A6-0025 | Réservation A6 configuration | HEAD 1e4b749f, A5 TECH_VERIFIED | Configuration effective locale et documentation |
 
 | 2026-11-29 | interactive_assistant | INT-APP-A6-0025 | Recette configuration lancée | 3 documents harmonisés, 2 sondes et 12 parcours prévus, cinq CI actives | [Workflow](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46245857435) | Vérifier preuves |
+
+| 2026-11-29 | interactive_assistant | INT-APP-A6-0025 | Configuration terminale et libération | 5/5 CI, 12/12 parcours, 2 sondes, archive contrôlée, A6 WAIT_HUMAN | [Recette](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46245857435) | Décision porteur |

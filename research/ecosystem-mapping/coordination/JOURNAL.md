@@ -176,3 +176,5 @@
 | 2026-11-29 | interactive_assistant | INT-APP-A7-F12-0001 | Réservation F1/F2 | Instruction explicite du porteur | Inventaire et matrice scientifique, sans publication |
 
 | 2026-11-29 | interactive_assistant | INT-APP-A7-F12-0001 | F1/F2 partiels et libération | Références Git vérifiées, matrice V156 provisoire | Inventaire F1 et matrice F2 | Compléter archive, hébergement, V191 |
+
+| 2026-11-29 | interactive_assistant | INT-APP-A7-F12-0002 | Réservation | F1/F2 READY | Compléter preuves et préparation F3 | Aucun déploiement |

@@ -233,3 +233,6 @@ F1_F2 réservé ; A7 publication BLOCKED.
 
 ## Révision 107
 Rev107 F1/F2 partiels : trois SHA résolus par GitHub, tag v0.2.0 f489c91c distinct de main b4727bf9 (7 commits, cinq fichiers), candidat A6 09420373 inchangé. DOI v0.2.0 indiqué CFF main, accès direct DOI et release non abouti ; archive et service effectif non vérifiés. V191 finale introuvable dans recherches ; V156 du 23/10 retrouvée et passages E5/E6 lus, matrice provisoire de 10 correspondances, limites explicites (ALT-PE automatisé non attesté, pas de reproduction des essais par grappes, aucune configuration réelle admise). Les deux essais sont distincts, aucune comparaison directe E5/E6 ni effet propre des composantes. F1_F2 READY pour compléter preuves manquantes ; dossier préservé, A6 TECH_VERIFIED et A7 BLOCKED inchangés. Pas de modification application, publication ou transfert manuscrit. Verrou libéré.
+
+## Révision 108
+F1_F2 réservé ; complément de preuves et préparation F3, sans publication.

@@ -1,10 +1,18 @@
 {
   "schema_version": 1,
-  "revision": 107,
+  "revision": 108,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": null,
+  "lock": {
+    "actor": "interactive_assistant",
+    "intervention_id": "INT-APP-A7-F12-0002",
+    "task_id": "F1_F2",
+    "acquired_utc": "2026-11-29T10:11:04.041Z",
+    "base_head": "838d2be1684e4d968a71ffe4eb7bb442d1326760",
+    "run_refs": [],
+    "resume_note": "Reprise F1/F2 sur preuves manquantes et préparation non mutante de F3, autorisée par porteur. Publication interdite."
+  },
   "last_handoff": {
     "actor": "interactive_assistant",
     "intervention_id": "INT-APP-A7-F12-0001",
@@ -391,7 +399,7 @@
       },
       {
         "id": "F1_F2",
-        "status": "READY",
+        "status": "IN_PROGRESS",
         "deps": [
           "A7_DUAL_PLAN"
         ],

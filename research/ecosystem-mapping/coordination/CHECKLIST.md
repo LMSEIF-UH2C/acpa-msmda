@@ -1,6 +1,6 @@
-# Checklist de coordination — 28/11/2026
-Référence V0.1.89; [état machine](ETAT.json) faisant foi. [Règles](README.md) · [Journal](JOURNAL.md).
-**Verrou : A6 — INT-APP-A6-0022 (assistant interactif).** [Dossier de passage](../GATE_VALIDATION_EQUIPE_V01.md).
+# Checklist de coordination — 29/11/2026
+Révision courante 139; [état machine](ETAT.json) faisant foi. [Règles](README.md) · [Journal](JOURNAL.md).
+**Verrou : libre — rev139 ; ONLINE_V3_COMPOSITION TECH_VERIFIED (périmètre expérimental).** [Dossier de passage](../GATE_VALIDATION_EQUIPE_V01.md).
 14 acquis techniques, 5 interventions humaines, 5 bloqués. Récupération historique terminée au périmètre disponible; proposition de limitation à approuver, aucun passage confirmatoire autorisé.
 | ID | Phase | Jalon | État | Responsable | Dépendances | Preuve / suite |
 |---|---:|---|---|---|---|---|
@@ -328,3 +328,6 @@ Recette spécifique de composition et audit rédactionnel. Web 46307356301 et R 
 
 
 **État courant rev138 :** Premier correctif 47d5999 : 348 tests/mode et Web/R success; résultat réel mixte Android/iOS/plateforme inconnue, correction 58fa46f9b5c0d481bf836560c8df729b67c24b6d. Recette nouveau SHA en cours; R déjà success. Pas de promotion avant terminal.
+
+
+**État courant rev139 :** SHA testé promu sur deploy/v030-preview; ONLINE_V3_HOST et F7_PHYSICAL WAIT_HUMAN, preuve F1, A7/F8 BLOCKED. Vérifier contrôle redondant post-promotion si non terminal. https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46319493072 ; https://github.com/LMSEIF-UH2C/acpa-msmda/pull/83

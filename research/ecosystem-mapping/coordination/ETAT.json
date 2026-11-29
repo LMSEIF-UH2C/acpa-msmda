@@ -1,15 +1,16 @@
 {
   "schema_version": 1,
-  "revision": 138,
+  "revision": 139,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": {
+  "lock": null,
+  "last_handoff": {
     "actor": "interactive_assistant",
     "intervention_id": "INT-APP-V3-CLOSURE-0003",
-    "task_id": "ONLINE_V3_COMPOSITION",
-    "acquired_utc": "2026-11-29",
-    "base_head": "dae519b0f0bb151b96d8252246e5c4c61414e175",
+    "completed": "2026-11-29",
+    "summary": "Clôture technique bornée et promotion fast-forward de la PR83 au SHA testé 58fa46f9b5c0d481bf836560c8df729b67c24b6d; 350 tests par mode, navigateur ON/OFF, Web et R réussis. Recette hébergeur physique non attestée; contrôle redondant post-promotion in_progress. A7/F8 restent bloqués.",
+    "next_application_task": "ONLINE_V3_HOST",
     "run_refs": [
       46307351965,
       46307356301,
@@ -17,16 +18,9 @@
       46319128935,
       46319493072,
       46319499323,
-      46319499327
-    ],
-    "resume_note": "Premier correctif 47d5999 : 348 tests/mode et Web/R success; résultat réel mixte Android/iOS/plateforme inconnue, correction 58fa46f9b5c0d481bf836560c8df729b67c24b6d. Recette nouveau SHA en cours; R déjà success. Pas de promotion avant terminal."
-  },
-  "last_handoff": {
-    "actor": "interactive_assistant",
-    "intervention_id": "INT-APP-V3-CLOSURE-0002",
-    "completed": "2026-11-29",
-    "summary": "Checkpoint : PR83, SHA 08594a356d0cbace381a8b9572f54c137aeb0f84 ; R success, web en cours. Aucun déploiement.",
-    "next_application_task": "ONLINE_V3_COMPOSITION"
+      46319499327,
+      46319759456
+    ]
   },
   "priority_queue": [],
   "tasks": [
@@ -477,8 +471,8 @@
           "ONLINE_V3_PREP"
         ],
         "scope": "Créer instance séparée Streamlit, OFF initialement, visibilité privée confirmée avant ON ; fournir URL attribuée, aucune release scientifique.",
-        "next": "Actualiser v3 après synchronisation Streamlit, vérifier entête bleu v0.3.0, 5 onglets, Explorer Sélectionner/Combiner, absence de compteurs expérimentaux, accès privé et v2 ; recette physique non encore attestée.",
-        "evidence": "https://github.com/LMSEIF-UH2C/acpa-msmda/blob/deploy/v030-preview/docs/hosted-preview-v030.md ; URL et écran activé confirmés par captures du porteur le 29/11/2026, pas de vérification privée ni recette complète. ; code transféré SHA 46d8ef3bf344051ba91a5dc5c47c179ee89b88d3."
+        "next": "Vérifier synchronisation Streamlit, SHA servi, accès contrôlé, essai iPhone/micro et coexistence v2. Accès direct aux deux instances non disponible depuis l'environnement d'intervention.",
+        "evidence": "https://github.com/LMSEIF-UH2C/acpa-msmda/blob/deploy/v030-preview/docs/hosted-preview-v030.md ; URL et écran activé confirmés par captures du porteur le 29/11/2026, pas de vérification privée ni recette complète. ; code transféré SHA 46d8ef3bf344051ba91a5dc5c47c179ee89b88d3. ; PR83 fusionnée, branche deploy/v030-preview vérifiée au SHA 58fa46f9b5c0d481bf836560c8df729b67c24b6d ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46319493072"
       },
       {
         "id": "ONLINE_V3_UI",
@@ -502,16 +496,16 @@
       },
       {
         "id": "ONLINE_V3_COMPOSITION",
-        "status": "IN_PROGRESS",
-        "scope": "Composition exploratoire bornée, sans admission scientifique",
-        "evidence": "https://github.com/LMSEIF-UH2C/acpa-msmda/pull/83 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46319128935 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46319493072",
-        "next": "Contrôler la recette et les sorties par famille d'appareils, puis promotion éventuelle du SHA 58fa46f9."
+        "status": "TECH_VERIFIED",
+        "scope": "Composition exploratoire documentaire, pistes lexicales par rôle, familles de distribution distinctes, limites explicites, aucune admission scientifique ou garantie de coût/compatibilité",
+        "evidence": "https://github.com/LMSEIF-UH2C/acpa-msmda/pull/83 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46319493072 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46319499323 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46319499327 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46319759456",
+        "next": "SHA testé promu sur deploy/v030-preview; ONLINE_V3_HOST et F7_PHYSICAL WAIT_HUMAN, preuve F1, A7/F8 BLOCKED. Vérifier contrôle redondant post-promotion si non terminal."
       }
     ],
     "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",
     "pr": 82,
     "regression_status": "FINAL_CONFIG_VERIFIED_BOUNDED",
-    "next_task": "A7",
+    "next_task": "ONLINE_V3_HOST",
     "dual_entry": {
       "stable": "v0.2.0 baseline, default",
       "experimental": "opt-in separate route; no automatic switch or promotion before documented owner acceptance and applicable evidence gates"
@@ -533,6 +527,21 @@
       "scientific_mapping": "V191 vérifiée pour ancrage documentaire ; filiation cumulative E1–E6 dans RAPPORT_SCIENTIFIQUE_EVOLUTIF.md ; pas de transfert empirique",
       "preservation_policy": "Aucun abandon des acquis fonctionnels de chaque plateforme. Réconciliation scientifique documentaire, non restriction ou refonte applicative. Extensions seulement après autorisation et tests de non-régression.",
       "policy_revision": 111
+    },
+    "hosted_preview_delivery": {
+      "branch": "deploy/v030-preview",
+      "candidate_sha": "58fa46f9b5c0d481bf836560c8df729b67c24b6d",
+      "previous_sha": "34fa55704e3da3a232e2a38833c925da1ed4baa1",
+      "stable_main_sha": "b4727bf9f200ee58c7b0920f9f153ef4ae05127d",
+      "accepted_a6_sha": "09420373213e10951d2fca6239b480022c0a021c",
+      "pr": 83,
+      "promotion": "fast-forward CAS, PR merged, branch identical to tested candidate",
+      "post_promotion_run": 46319759456,
+      "post_promotion_status": "in_progress",
+      "streamlit_sync": "NOT_VERIFIED",
+      "visibility": "NOT_VERIFIED",
+      "rollback": "Conserver SHA précédent; si régression, créer un commit de réversion non destructif ou restauration par opérateur autorisé, test et CAS; ne pas déplacer main ni effacer historique.",
+      "release": "NOT_AUTHORIZED"
     }
   },
   "documentation_policy": {

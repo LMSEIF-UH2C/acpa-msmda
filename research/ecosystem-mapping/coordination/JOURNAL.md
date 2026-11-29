@@ -150,3 +150,5 @@
 | 2026-11-29 | interactive_assistant | INT-APP-A6-0024 | Réservation A6 | HEAD a1ef9255, A5 TECH_VERIFIED | Photos synthétiques, PDF, graphiques |
 
 | 2026-11-29 | interactive_assistant | INT-APP-A6-0024 | Recette photo/PDF/graphiques lancée | 14 PDF et 8 parcours prévus, cinq CI non terminales, scripts seulement | [Recette](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46242372736) | Vérifier terminal et preuves |
+
+| 2026-11-29 | interactive_assistant | INT-APP-A6-0024 | Recette partielle et relecture indépendante | 4/4 régressions, 8/8 graphiques selon assertions initiales, 0 PDF ; RET-027 harnais corrigé, RET-028 effet intergroupes écrasé confirmé | [Run initial](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46242372736) · [Retest](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46243801511) | Vérifier retest et corriger RET-028 |

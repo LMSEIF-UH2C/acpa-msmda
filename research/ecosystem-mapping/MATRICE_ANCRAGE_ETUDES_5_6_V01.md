@@ -20,3 +20,21 @@ Sources logicielles : [guide v0.2.0 tag](https://github.com/LMSEIF-UH2C/acpa-msm
 Point essentiel : deux interventions différentes, durées, établissements, mesures et conditions de contrôle distincts. E6 n'isole pas la contribution des quatre composantes et ne compare pas directement un écosystème à la version ciblée E5. Les résultats empiriques appartiennent aux interventions étudiées, non aux applications publiées ultérieurement. La matrice est une correspondance de conception, pas une validation scientifique des versions ni une affirmation d'efficacité supérieure.
 
 F2 partielle : vérifier la V191, les pages exactes, les références d'articles (accès DOI non abouti), et préciser les fonctions candidates réellement couvertes. Aucun changement de moteur, aucun nouveau jalon scientifique validé.
+
+## Réconciliation V191 — 29 novembre 2026 (révision 109)
+
+Manuscrit final V191 retrouvé dans l'espace privé du porteur et lu localement (326 pages PDF ; pagination imprimée décalée de 24 pages par rapport à l'index PDF 1-based dans ces sections). Aucun manuscrit, identifiant privé ni passage intégral transféré au dépôt.
+
+| Correspondance | V191, pages imprimées | Précision |
+|---|---|---|
+| E5 tracking et comparaison | 160–161 | 397 élèves, six établissements, six semaines, 12 séances de 55 min ; Strava, Google Fit ou Samsung Health ; contrôle actif sans technologie |
+| E5 équité et progression | 165 | Entraînement périodisé, objectifs et retour sur données, pairage et formation enseignants ; fonctions de conception, pas de suivi natif attesté |
+| E5 évaluation | 161, 166 | EMEP et cinq indicateurs physiques ; 392 cas avec deux mesures, 98,7 % de rétention ; ANOVA corrigée pour effet de grappe, non équivalente aux analyses simples du Lab |
+| E6 composantes et population | 171, 174–175 | 295 élèves, deux établissements, neuf classes ; entraînement personnalisé Excel, tracking, soutien social WhatsApp, sessions communautaires autonomes |
+| E6 équité et organisation | 174–175 | Pairage, équipements familiaux, accompagnement ; 24 séances obligatoires et 12 sessions communautaires optionnelles |
+| E6 mesure | 172–176 | ALT-PE et tests physiques ; 100 % de rétention mais 2,7 % de valeurs manquantes, ITT ; automatisation ALT-PE non démontrée |
+| Limites communes et E6 | 194 | Dispositifs distincts, contributions propres non isolées ; E6 n'ajuste pas les interactions pour dépendance intraclasse, risque de sous-estimation des erreurs-types |
+| Contributions pratiques | 197 | Protocoles et accompagnement contextualisés, choix parmi trois applications ; aucune attribution d'efficacité au logiciel ultérieur |
+
+F2 : ancrage conceptuel vérifié sur V191 ; aucune attribution de résultats empiriques aux versions, aucune comparaison directe E5/E6, aucune validation réelle d'une configuration. Vérification des articles et annexes à poursuivre si nécessaire pour diffusion scientifique. Aucun jalon confirmatoire modifié.
+

@@ -13,3 +13,6 @@ Contrôle du 29 novembre 2026, en lecture seule. Aucun changement de main, tag, 
 Le DOI indiqué dans CFF est [10.5281/zenodo.24544420](https://doi.org/10.5281/zenodo.24544420). Accès web direct DOI et release GitHub échoué (outil inaccessible/cache miss). Ne pas déduire la concordance exacte du ZIP Zenodo avec le tag, ni l'identité du service Streamlit avec main, du seul CFF. Vérifier archive et empreinte, métadonnées Zenodo, et référence effective de l'hébergeur par accès autorisé en lecture seule ; ne pas tester production ni déployer. Préparer ensuite une archive locale reproductible des références exactes, environnements et notices. Aucun ZIP source téléchargé ni reconstitué dans cette intervention.
 
 Conclusion : inventaire Git vérifié, préservation des références documentée ; F1 partielle, archive et hébergement restent à vérifier.
+
+## Révision 109
+Nouvelle tentative DOI et Zenodo non accessible ; aucune concordance archive/service confirmée.

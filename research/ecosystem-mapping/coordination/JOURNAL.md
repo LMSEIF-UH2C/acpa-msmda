@@ -178,3 +178,5 @@
 | 2026-11-29 | interactive_assistant | INT-APP-A7-F12-0001 | F1/F2 partiels et libération | Références Git vérifiées, matrice V156 provisoire | Inventaire F1 et matrice F2 | Compléter archive, hébergement, V191 |
 
 | 2026-11-29 | interactive_assistant | INT-APP-A7-F12-0002 | Réservation | F1/F2 READY | Compléter preuves et préparation F3 | Aucun déploiement |
+
+| 2026-11-29 | interactive_assistant | INT-APP-A7-F12-0002 | Réconciliation V191 et préparation F3 | F1 partielle ; F2 vérifiée documentaire ; F3 CI à contrôler | Matrice et scripts | Aucun déploiement |

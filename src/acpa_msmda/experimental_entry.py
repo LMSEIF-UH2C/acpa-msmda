@@ -7,6 +7,10 @@ def enabled():
 def label(lang):
     return {"fr":"Écosystème pédagogique","ar":"المنظومة التربوية","en":"Pedagogical ecosystem"}.get(lang,"Écosystème pédagogique")
 
+def mode_label(mode, lang):
+    labels = {"select": {"fr":"Sélectionner","ar":"اختيار","en":"Select"}, "combine":{"fr":"Combiner","ar":"دمج","en":"Combine"}}
+    return labels[mode].get(lang, labels[mode]["fr"])
+
 def tagline(lang):
     return {"fr":"De l’écosystème à l’apprentissage.","ar":"من المنظومة إلى التعلم.","en":"From ecosystem to learning."}.get(lang,"De l’écosystème à l’apprentissage.")
 
@@ -16,13 +20,15 @@ def description(lang):
 def render():
     import streamlit as st
     from . import i18n
-    from .ui import ECOSYSTEM, configure_page, page_header
+    from .ui import ECOSYSTEM, configure_page, page_header, explore_modes
     from .experimental_registry import read_preview
     configure_page(ECOSYSTEM)
     lang=i18n.current()
     def msg(fr,ar,en):
         return {"fr":fr,"ar":ar,"en":en}.get(lang,fr)
-    page_header(ECOSYSTEM, title=label(lang), tagline=description(lang))
+    page_header(ECOSYSTEM, title="Explorer", tagline=description(lang))
+    explore_modes("combine")
+    st.subheader(label(lang))
     st.warning(msg("Parcours expérimental : pistes non qualifiées, aucune nouvelle recommandation validée.",
                    "مسار تجريبي: موارد غير مقيمة، لا توصيات جديدة معتمدة.",
                    "Experimental path: unassessed leads, no new validated recommendations."))

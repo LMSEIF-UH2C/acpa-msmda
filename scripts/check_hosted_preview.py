@@ -23,7 +23,10 @@ with sync_playwright() as p:
             expect(page.locator(".v3-hero-home")).to_be_visible()
             assert page.locator(".st-key-core_find").evaluate("(el)=>getComputedStyle(el).getPropertyValue('--task-accent').trim()") != "#173B80"
             assert page.locator(".st-key-core_prepare").evaluate("(el)=>getComputedStyle(el).getPropertyValue('--task-accent').trim()") == "#8545A0"
-            button = page.get_by_role("button", name=label, exact=True)
+            combine = {"fr":"Combiner","en":"Combine","ar":"دمج"}[lang]
+            select = {"fr":"Sélectionner","en":"Select","ar":"اختيار"}[lang]
+            button = page.locator(".st-key-core_ecosystem").get_by_role("button", name=combine, exact=True)
+            expect(page.locator(".st-key-tabbar a[data-testid=stPageLink-NavLink]")).to_have_count(5)
             if mode == "on":
                 expect(button).to_be_visible()
                 expect(page.locator(".st-key-core_ecosystem")).to_be_visible()
@@ -34,7 +37,9 @@ with sync_playwright() as p:
                 expect(page.get_by_text(metric, exact=True)).to_have_count(0)
                 expect(page.get_by_test_id("stMetricValue")).to_have_count(0)
                 expect(page.locator(".v3-hero-ecosystem")).to_be_visible()
-                expect(page.locator(".st-key-tab_active_ecosystem")).to_be_visible()
+                expect(page.locator(".st-key-tab_active_search")).to_be_visible()
+                expect(page.locator(".st-key-tabbar a[data-testid=stPageLink-NavLink]")).to_have_count(5)
+                expect(page.locator(".st-key-explore_combine_active")).to_be_visible()
                 assert page.locator(".st-key-tabbar").bounding_box()["width"] <= 390
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 assert page.locator(".st-key-hero").evaluate("(el)=>getComputedStyle(el).getPropertyValue('--hero-accent').trim()") == "#173B80"
@@ -49,12 +54,27 @@ with sync_playwright() as p:
                     page.get_by_role("button",name="Lancer la simulation",exact=True).click()
                     expect(page.get_by_text("Configuration fictive complète",exact=True)).to_be_visible(timeout=60000)
                     expect(page.get_by_test_id("stException")).to_have_count(0)
+                page.locator(".st-key-explore_select").get_by_role("link").click()
+                expect(page.locator(".st-key-explore_select_active")).to_be_visible(timeout=60000)
+                expect(page.locator(".st-key-tab_active_search")).to_be_visible()
+                expect(page.locator(".st-key-explore_select_active").get_by_role("link",name=select,exact=True)).to_be_visible()
+                page.locator(".st-key-explore_combine").get_by_role("link").click()
+                expect(page.locator(".st-key-explore_combine_active")).to_be_visible(timeout=60000)
+                expect(page.get_by_role("heading", name=label, exact=True)).to_be_visible()
+                page.goto(f"{base}/experimental-ecosystem?lang={lang}",wait_until="domcontentloaded")
+                expect(page.locator(".st-key-explore_combine_active")).to_be_visible(timeout=60000)
+                expect(page.locator(".st-key-tab_active_search")).to_be_visible()
+                expect(page.locator(".st-key-tabbar a[data-testid=stPageLink-NavLink]")).to_have_count(5)
                 page.set_viewport_size({"width":320,"height":740})
                 assert page.locator(".st-key-tabbar").bounding_box()["width"] <= 320
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.set_viewport_size({"width":390,"height":844})
             else:
                 expect(button).to_have_count(0)
+                page.locator(".st-key-core_find").get_by_role("button").click()
+                expect(page.locator(".v3-hero-search")).to_be_visible(timeout=60000)
+                expect(page.locator(".st-key-explore_modes")).to_have_count(0)
+                expect(page.locator(".st-key-tabbar a[data-testid=stPageLink-NavLink]")).to_have_count(5)
                 page.goto(f"{base}/experimental-ecosystem?lang={lang}", wait_until="domcontentloaded")
                 expect(page.locator(".st-key-core_find")).to_be_visible(timeout=60000)
                 expect(page.get_by_role("heading", name=label, exact=True)).to_have_count(0)

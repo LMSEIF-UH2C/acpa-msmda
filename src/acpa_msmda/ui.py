@@ -50,7 +50,7 @@ JOURNAL = Module("journal", "Cahier journalier", ":material/calendar_month:",
                  "pages/8_Cahier_Journalier.py", "Programmation cyclique et suivi des séances.", "Journal")
 TECH_EVAL = Module("tech_eval", "Évaluer votre contexte", ":material/fact_check:", "pages/9_Evaluation_Technologie.py", "Analysez votre contexte et identifiez vos besoins numériques.", "Évaluer")
 EPS_SPACE = Module("eps_space", "Espace EPS", ":material/apps:", "pages/10_Espace_EPS.py", "Organisez, accompagnez et suivez les apprentissages de vos élèves.", "Espace EPS")
-ECOSYSTEM = Module("ecosystem", "Écosystème pédagogique", ":material/hub:", None, "", "Écosystème")
+ECOSYSTEM = Module("ecosystem", "Écosystème pédagogique", ":material/hub:", "pages/11_Ecosystem.py", "", "Écosystème")
 MODULES = (HOME, TECH_EVAL, SEARCH, STUDIO, EPS_SPACE)
 ALL_MODULES = (*MODULES, PLANNER, LAB, FIELD, FORMATIVE, JOURNAL)
 TASKS = (SEARCH, STUDIO, PLANNER, LAB)
@@ -413,7 +413,18 @@ _V3_CSS = """
 .st-key-tabbar .st-key-tab_active_eps_space{--nav-accent:#795600;--nav-tint:#FBF3DE}
 .st-key-tabbar [class*="st-key-tab_active"] a[data-testid="stPageLink-NavLink"]{background:var(--nav-tint)!important}
 .st-key-tabbar [class*="st-key-tab_active"] p,.st-key-tabbar [class*="st-key-tab_active"] [data-testid="stIconMaterial"]{color:var(--nav-accent)!important}
-@media(max-width:420px){.st-key-tabbar a[data-testid="stPageLink-NavLink"] p{font-size:.64rem!important;overflow-wrap:anywhere}}
+
+.st-key-explore_modes [data-testid="stHorizontalBlock"]{gap:.5rem!important;flex-wrap:nowrap!important}
+.st-key-explore_modes [data-testid="stColumn"]{width:auto!important;min-width:0!important;flex:1 1 0!important}
+.st-key-explore_modes a[data-testid="stPageLink-NavLink"]{min-height:44px;display:flex!important;justify-content:center!important;border:1px solid #D6E2D7;border-radius:12px!important;background:#fff!important}
+.st-key-explore_modes .st-key-explore_select a p,.st-key-explore_modes .st-key-explore_select [data-testid="stIconMaterial"]{color:#006338!important}
+.st-key-explore_modes .st-key-explore_combine a p,.st-key-explore_modes .st-key-explore_combine [data-testid="stIconMaterial"]{color:#173B80!important}
+.st-key-explore_modes .st-key-explore_select_active a{background:#EAF4ED!important;border:2px solid #006338!important}
+.st-key-explore_modes .st-key-explore_combine_active a{background:#EAF0FC!important;border:2px solid #173B80!important}
+.st-key-explore_modes .st-key-explore_select_active a p,.st-key-explore_modes .st-key-explore_select_active [data-testid="stIconMaterial"]{color:#006338!important;font-weight:700!important}
+.st-key-explore_modes .st-key-explore_combine_active a p,.st-key-explore_modes .st-key-explore_combine_active [data-testid="stIconMaterial"]{color:#173B80!important;font-weight:700!important}
+.st-key-explore_modes a p{white-space:normal;overflow-wrap:anywhere;text-align:center!important;font-size:.92rem!important}
+
 </style>"""
 
 
@@ -483,17 +494,29 @@ def page_header(module: Module, note: str | None = None, title: str | None = Non
             st.caption(t(module.summary) + (" " + t(note) if note else ""))
 
 
-def tab_bar(current: str, home_page=None, ecosystem_page=None) -> None:
+def tab_bar(current: str, home_page=None) -> None:
     """Barre d'onglets fixée en bas de l'écran ; l'onglet de la page affichée est mis en valeur."""
     import streamlit as st
 
-    modules = (HOME, TECH_EVAL, SEARCH, ECOSYSTEM, STUDIO, EPS_SPACE) if ecosystem_page is not None else MODULES
+    modules = MODULES
     with st.container(key="tabbar"):
         for column, module in zip(st.columns(len(modules)), modules):
-            target = ecosystem_page if module.key == ECOSYSTEM.key else (home_page if module.path is None else module.path)
+            target = home_page if module.path is None else module.path
             if target is None:
                 continue
             state = "active" if module.key == current or (module.key == EPS_SPACE.key and current in {PLANNER.key, LAB.key, FIELD.key, FORMATIVE.key, JOURNAL.key}) else "idle"
             with column, st.container(key=f"tab_{state}_{module.key}"):
-                short = {"fr":"Écosystème","ar":"المنظومة","en":"Ecosystem"}.get(i18n.current(),"Écosystème") if module.key == ECOSYSTEM.key else t(module.short)
-                st.page_link(target, label=short, icon=module.icon, use_container_width=True)
+                st.page_link(target, label=t(module.short), icon=module.icon, use_container_width=True)
+
+def explore_modes(current: str) -> None:
+    """Two sibling routes, one top-level Explore tab; no experimental link when disabled."""
+    import streamlit as st
+    from . import experimental_entry
+
+    if not experimental_entry.enabled():
+        return
+    with st.container(key="explore_modes"):
+        for column, mode, module in zip(st.columns(2), ("select", "combine"), (SEARCH, ECOSYSTEM)):
+            with column, st.container(key="explore_" + mode + ("_active" if mode == current else "")):
+                st.page_link(module.path, label=experimental_entry.mode_label(mode, i18n.current()),
+                             icon=module.icon, use_container_width=True)

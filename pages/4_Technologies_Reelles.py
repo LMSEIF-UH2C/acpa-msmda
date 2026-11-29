@@ -20,7 +20,8 @@ from acpa_msmda import decision, i18n, voice  # noqa: E402
 from acpa_msmda.i18n import t, tj  # noqa: E402
 from acpa_msmda.keywords import label as keyword_label  # noqa: E402
 from acpa_msmda.understanding import understand  # noqa: E402
-from acpa_msmda.ui import PRIVACY_NOTE, SEARCH, configure_page, page_header  # noqa: E402
+from acpa_msmda.ui import PRIVACY_NOTE, SEARCH, configure_page, page_header, explore_modes
+from acpa_msmda import experimental_entry  # noqa: E402
 
 DOCUMENTED = ("OFFICIAL_SOURCE_FEATURES_ONLY", "FEATURES_VERIFIED_ON_OFFICIAL_SITE")
 PAGE_SIZE = 12
@@ -131,7 +132,8 @@ configure_page(SEARCH)
 flash = ctx.store(S).pop("vote_flash", None)
 if flash:
     st.toast(flash, icon=":material/thumb_up:")
-page_header(SEARCH)
+page_header(SEARCH, title="Explorer" if experimental_entry.enabled() else None)
+explore_modes("select")
 
 st.subheader(t("Suggestions pour votre séance"))
 if st.button(t("Partir de ma séance : ") + ctx.summary(S), icon=":material/assignment:"):

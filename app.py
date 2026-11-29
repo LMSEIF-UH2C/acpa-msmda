@@ -38,13 +38,13 @@ def home():
     )
     for key, module, label, description in paths:
         with st.container(key="core_"+key):
-            if st.button(t(label), key="guided_"+key, icon=module.icon, use_container_width=True):
+            if st.button(experimental_entry.mode_label("select", i18n.current()) if key == "find" and experimental_page is not None else t(label), key="guided_"+key, icon=module.icon, use_container_width=True):
                 ctx.put(st.session_state, "guided_path", key)
                 st.switch_page(module.path)
             st.caption(t(description))
         if key == "find" and experimental_page is not None:
             with st.container(key="core_ecosystem"):
-                if st.button(experimental_entry.label(i18n.current()), key="experimental_entry", icon=ECOSYSTEM.icon, use_container_width=True):
+                if st.button(experimental_entry.mode_label("combine", i18n.current()), key="experimental_entry", icon=ECOSYSTEM.icon, use_container_width=True):
                     st.switch_page(experimental_page)
                 st.caption(experimental_entry.description(i18n.current()))
     with st.container(key="home_eps"):
@@ -58,13 +58,13 @@ def home():
 
 i18n.use(i18n.from_session(st.session_state, st.query_params) or i18n.DEFAULT)
 home_page = st.Page(home, title=t(HOME.title), icon=HOME.icon, default=True)
-experimental_page = (st.Page(experimental_entry.render, title=experimental_entry.label(i18n.current()),
+experimental_page = (st.Page(ECOSYSTEM.path, title=experimental_entry.label(i18n.current()),
                              url_path="experimental-ecosystem", icon=ECOSYSTEM.icon) if experimental_entry.enabled() else None)
 pages = st.navigation([home_page] + [st.Page(m.path, title=t(m.title), icon=m.icon) for m in ALL_MODULES if m.path]
                       + ([experimental_page] if experimental_page is not None else []), position="hidden")
 current = next((m.key for m in ALL_MODULES if t(m.title) == pages.title), HOME.key)
 if i18n.from_session(st.session_state, st.query_params) is not None or current != HOME.key:
     if experimental_page is not None and pages.title == experimental_page.title:
-        current = ECOSYSTEM.key
-    tab_bar(current, home_page, experimental_page)
+        current = SEARCH.key
+    tab_bar(current, home_page)
 pages.run()

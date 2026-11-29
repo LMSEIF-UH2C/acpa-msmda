@@ -1,10 +1,18 @@
 {
   "schema_version": 1,
-  "revision": 115,
+  "revision": 116,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": null,
+  "lock": {
+    "actor": "interactive_assistant",
+    "intervention_id": "INT-APP-F7-KIT-0001",
+    "task_id": "F7_KIT",
+    "acquired_utc": "2026-11-29",
+    "base_head": "a36a6498ad1ef864f7d6ee10b8900f0fffd05cfe",
+    "run_refs": [],
+    "resume_note": "Kit local reproductible, deux SHA figés, téléchargement préalable, installations hors réseau à partir des roues, contrôle et lancement ; pas de modification applicative ni publication."
+  },
   "last_handoff": {
     "actor": "interactive_assistant",
     "intervention_id": "INT-APP-A7-F67-0001",
@@ -431,6 +439,16 @@
         "scope": "Essai physique des deux SHA, lancement et parcours essentiels avec Internet déconnecté après installation, exports fictifs et secours; ne pas modifier applications.",
         "evidence": "../PREPARATION_F7_SOUTENANCE_V01.md",
         "next": "Consigner OS, Python, SHA, ports, résultats, captures et échecs; ne pas prétendre hors ligne avant essai."
+      },
+      {
+        "id": "F7_KIT",
+        "status": "IN_PROGRESS",
+        "deps": [
+          "F3",
+          "F6_F7_PREP"
+        ],
+        "scope": "Kit local reproductible sans mutation des plateformes ; essai physique séparé.",
+        "next": "Inspecter F3 et dépendances, construire kit et vérifier tests."
       }
     ],
     "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",

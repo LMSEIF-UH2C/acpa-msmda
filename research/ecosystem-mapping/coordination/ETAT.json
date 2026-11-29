@@ -1,26 +1,18 @@
 {
   "schema_version": 1,
-  "revision": 106,
+  "revision": 107,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": {
-    "actor": "interactive_assistant",
-    "intervention_id": "INT-APP-A7-F12-0001",
-    "task_id": "F1_F2",
-    "acquired_utc": "2026-11-29T09:48:48.160Z",
-    "base_head": "f0410891ea9cfa6fe70a17bd473021ea0e113acd",
-    "run_refs": [],
-    "resume_note": "F1/F2 autorisés explicitement. Vérification non mutante des références et du manuscrit ; pas de déploiement."
-  },
+  "lock": null,
   "last_handoff": {
     "actor": "interactive_assistant",
-    "intervention_id": "INT-APP-A7-PREP-0002",
-    "completed": "2026-11-29T09:44:10.526Z",
-    "summary": "Révision 105 : plan final de coexistence à deux versions créé (F1–F8). Orientation exprimée par le porteur le 29/11 : v0.2.0 relativement à étude 5 et v0.3.0 relativement à étude 6 ; correspondance documentaire exacte au manuscrit à vérifier, aucune transposition de résultats empiriques. Proposition d'instances séparées, stable préservée et candidat local/privé autorisé ; configuration publique OFF inchangée, aucun nouveau droit d'accès. F4 exports avancés optionnel, à arbitrer et à recetter si implémenté. A7_DUAL_PLAN TECH_VERIFIED pour livrable documentaire uniquement, A6 acceptée au SHA existant, A7 publication BLOCKED. Aucune modification applicative, publication, accès public supplémentaire ni modification des jalons scientifiques. Prochaine étape F1/F2 : vérifier références et établir matrice manuscrit/versions.",
+    "intervention_id": "INT-APP-A7-F12-0001",
+    "completed": "2026-11-29T09:52:13.357Z",
+    "summary": "Rev107 F1/F2 partiels : trois SHA résolus par GitHub, tag v0.2.0 f489c91c distinct de main b4727bf9 (7 commits, cinq fichiers), candidat A6 09420373 inchangé. DOI v0.2.0 indiqué CFF main, accès direct DOI et release non abouti ; archive et service effectif non vérifiés. V191 finale introuvable dans recherches ; V156 du 23/10 retrouvée et passages E5/E6 lus, matrice provisoire de 10 correspondances, limites explicites (ALT-PE automatisé non attesté, pas de reproduction des essais par grappes, aucune configuration réelle admise). Les deux essais sont distincts, aucune comparaison directe E5/E6 ni effet propre des composantes. F1_F2 READY pour compléter preuves manquantes ; dossier préservé, A6 TECH_VERIFIED et A7 BLOCKED inchangés. Pas de modification application, publication ou transfert manuscrit. Verrou libéré.",
     "next_task": null,
-    "next_application_task": "A7",
-    "evidence": "../PLAN_ACTION_FINAL_DEUX_VERSIONS_V01.md"
+    "next_application_task": "F1_F2",
+    "evidence": "../INVENTAIRE_PRESERVATION_VERSIONS_F1_V01.md ; ../MATRICE_ANCRAGE_ETUDES_5_6_V01.md"
   },
   "priority_queue": [],
   "tasks": [
@@ -399,11 +391,13 @@
       },
       {
         "id": "F1_F2",
-        "status": "IN_PROGRESS",
+        "status": "READY",
         "deps": [
           "A7_DUAL_PLAN"
         ],
-        "scope": "Inventaire des références stables et candidates et matrice d'ancrage scientifique, lecture seule, sans publication."
+        "scope": "Inventaire des références stables et candidates et matrice d'ancrage scientifique, lecture seule, sans publication.",
+        "evidence": "../MATRICE_ANCRAGE_ETUDES_5_6_V01.md",
+        "next": "Confirmer archive Zenodo et référence hébergée en lecture seule ; réconcilier matrice V156 avec V191 et pages exactes ; poursuivre préparation F3 sans publier si autorisée."
       }
     ],
     "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",

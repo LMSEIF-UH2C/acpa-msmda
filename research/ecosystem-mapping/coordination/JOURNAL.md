@@ -174,3 +174,5 @@
 | 2026-11-29 | interactive_assistant | INT-APP-A7-PREP-0002 | Plan final coexistence livré, verrou libéré | A7_DUAL_PLAN TECH_VERIFIED, A7 BLOCKED | [Plan](../PLAN_ACTION_FINAL_DEUX_VERSIONS_V01.md) | F1/F2 |
 
 | 2026-11-29 | interactive_assistant | INT-APP-A7-F12-0001 | Réservation F1/F2 | Instruction explicite du porteur | Inventaire et matrice scientifique, sans publication |
+
+| 2026-11-29 | interactive_assistant | INT-APP-A7-F12-0001 | F1/F2 partiels et libération | Références Git vérifiées, matrice V156 provisoire | Inventaire F1 et matrice F2 | Compléter archive, hébergement, V191 |

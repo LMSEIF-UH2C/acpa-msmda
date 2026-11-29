@@ -1,10 +1,18 @@
 {
   "schema_version": 1,
-  "revision": 92,
+  "revision": 93,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": null,
+  "lock": {
+    "actor": "interactive_assistant",
+    "intervention_id": "INT-APP-A6-0024",
+    "task_id": "A6",
+    "acquired_utc": "2026-11-29T08:21:09.291Z",
+    "base_head": "a1ef9255dd43609eb30613709017b10f3103ec34",
+    "run_refs": [],
+    "resume_note": "Bloc SEC-02/05/06/10 : isolation des photos synthétiques, PDF et graphiques complémentaires Lab, uniquement environnement local isolé."
+  },
   "last_handoff": {
     "actor": "interactive_assistant",
     "intervention_id": "INT-APP-A6-0023",
@@ -339,7 +347,7 @@
       },
       {
         "id": "A6",
-        "status": "READY",
+        "status": "IN_PROGRESS",
         "deps": [
           "A5"
         ],

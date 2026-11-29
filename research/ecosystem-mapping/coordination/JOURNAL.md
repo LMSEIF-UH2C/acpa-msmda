@@ -146,3 +146,5 @@
 | 2026-11-29 | interactive_assistant | INT-APP-A6-0023 | SEC-03/07/09 revue et durcissement | 4 fichiers modifiés, 12 méthodes de test ajoutées, 4 CI non terminales | [SHA candidat](https://github.com/LMSEIF-UH2C/acpa-msmda/commit/5ef1a0aca585119cac48638e1d49808004222b8b) | Vérifier CI |
 
 | 2026-11-29 | interactive_assistant | INT-APP-A6-0023 | Vérification et libération | 4/4 workflows, 5/5 jobs, 334/334 par Python, 12/12 nouveaux tests par Python, R 29/29 ; A6 READY | [Tests](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46241248557) | Photos, PDF, graphiques |
+
+| 2026-11-29 | interactive_assistant | INT-APP-A6-0024 | Réservation A6 | HEAD a1ef9255, A5 TECH_VERIFIED | Photos synthétiques, PDF, graphiques |

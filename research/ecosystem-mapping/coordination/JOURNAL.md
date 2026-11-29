@@ -156,3 +156,5 @@
 | 2026-11-29 | interactive_assistant | INT-APP-A6-0024 | Retest partiel et correction RET-028 | WebKit 7/7 PDF, Chromium 1/2 ; 8/8 graphiques anciens critères ; archive vérifiée ; corrections synchronisation et collision, oracle indépendant | [Run](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46243801511) · [Correctif](https://github.com/LMSEIF-UH2C/acpa-msmda/commit/4e7e2760bf87909653fcdf149ff7b351c0cc09c7) | Vérifier 6 workflows |
 
 | 2026-11-29 | interactive_assistant | INT-APP-A6-0024 | Retest PDF complet, contrôle SVG | 14/14 PDF, 5/6 workflows, RET-027 clos borné, RET-028 assertions numériques passées mais harnais SVG à retester | [Run](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46244345191) · [Correctif](https://github.com/LMSEIF-UH2C/acpa-msmda/commit/c16f0f48b5ae777085e0406144c6971615b15fcc) | Vérifier 5 workflows |
+
+| 2026-11-29 | interactive_assistant | INT-APP-A6-0024 | Retest terminal, revue configuration et libération | 5/5 CI, 14/14 PDF, 8/8 JSON et graphiques, RET-027/028 clos bornés, A6 READY | [Run](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46245011153) | Configuration locale et acceptation |

@@ -1,32 +1,18 @@
 {
   "schema_version": 1,
-  "revision": 97,
+  "revision": 98,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": {
-    "actor": "interactive_assistant",
-    "intervention_id": "INT-APP-A6-0024",
-    "task_id": "A6",
-    "acquired_utc": "2026-11-29T08:21:09.291Z",
-    "base_head": "a1ef9255dd43609eb30613709017b10f3103ec34",
-    "run_refs": [
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46245016331",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46245016339",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46245016351",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46245016326",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46245011153"
-    ],
-    "resume_note": "A6 — révision 97, intervention INT-APP-A6-0024. SHA applicatif 4e7e2760bf87909653fcdf149ff7b351c0cc09c7 : 5/6 workflows terminaux success, recette spécialisée 46244345191 failure, aucun run actif avant intervention. Tests 46244350259 : 335/335 sous Python 3.12 et 3.14, nouveau test de restitution mixte réussi dans chaque environnement ; R 29/29 (46244350233), demo et mobile success. Vérification dépendances 46244345162 : 335/335, audit 50/50 sans avis connu, 18/18 double accès et 18/18 panneau par Python (72/72 parcours au total, sans addition aux validations antérieures). Archive 15303621801 téléchargée, 1979558 octets, SHA256 bdc5e2c061f08825614801a3f2b69127d211eeb434a47ba891d73a8b866ead67 recalculé conforme, CRC OK, 59 fichiers. 14/14 PDF réussis (7 Chromium, 7 WebKit), relecture indépendante locale PyMuPDF : 8 PDF de 2 pages avec une image 240×120, 6 PDF de 1 page sans image, marqueur objectif A/B correct dans chaque PDF, pas de marqueur autre session ; les deux JSON de synthèse attestent couleur et absence métadonnée/EXIF selon assertions pypdf. RET-027 CLOS au périmètre synthétique testé (2 paires, 4 contextes), ni preuve de rétention serveur ni test de photo personnelle réelle. 6/8 parcours graphiques intégralement réussis ; deux ANOVA mixtes ont passé les nouvelles assertions F/ddl/p/eta des trois effets et métadonnées mais échouent ensuite sur Locator.inner_text: Node is not an HTMLElement, car SVG. Les HTML d'échec des deux navigateurs relus avec BeautifulSoup confirment texte Mean (m) dans le SVG ciblé. Oracle recalculé localement via statistics et scipy.stats.f.sf : groupe F34.747175963666, p.0010582462245915564, eta.8527505315865286 ; temps F.8971962616822429, p.3801043611196269, eta.13008130081300812 ; interaction F16.205607476635514, p.006914577539409441, eta.7297979797979798. RET-028 correctif métier vérifié au niveau test unitaire/table et assertions numériques navigateur, mais parcours complet et archive JSON mixte attendus : rester ouvert jusqu'au retest terminal. Commit c16f0f48b5ae777085e0406144c6971615b15fcc modifie uniquement script de recette : lecture SVG par textContent, sauvegarde brute de chaque JSON téléchargé avant assertions ; aucune assertion statistique affaiblie, aucun changement application. 5 nouveaux workflows actifs au dernier contrôle : 46245016331, 46245016339, 46245016351, 46245016326, 46245011153. A6 IN_PROGRESS, A7 BLOCKED, verrou conservé. Demande utilisateur du 29/11 sur récupération des résultats : CSV longitudinal, bilans PDF/HTML et Excel mesures, JSON avancé déjà disponibles ; distinction explicite, proposition future export XLSX tableaux statistiques et rapport PDF avancé, non implémentée et non condition ajoutée à A6 sans décision. Main, moteur, catalogue, admission inchangés."
-  },
+  "lock": null,
   "last_handoff": {
     "actor": "interactive_assistant",
-    "intervention_id": "INT-APP-A6-0023",
-    "completed": "2026-11-29T08:19:48.034Z",
-    "summary": "A6 — vérification terminale du bloc SEC-03/07/09, SHA applicatif 5ef1a0aca585119cac48638e1d49808004222b8b : 4/4 workflows et 5/5 jobs success (46241248557,46241248558,46241248562,46241248619). Journaux relus : 334/334 tests dans chacun des deux environnements Python 3.12/3.14 (668/668 exécutions, 334 méthodes distinctes) ; les 12 nouvelles méthodes test_security_boundaries ont toutes réussi dans chacun (24/24 exécutions), y compris test_header_html_escaped dont ok est sur la ligne suivante après avertissement AppTest bare mode ; smoke-test redondant 334/334, non additionné. R 29/29, navigation mobile job success. Frontière réelle 30000/30001 lignes CSV, taille 4 MB, syntaxe/champs, rejet des relations XLSX externes/non admises et nombre d'entrées ZIP, valeurs SQL paramétrées, chemins git check-ignore, liens documentaires, codes non valides, taille photo et seuil pixels simulé à 255 (non seuil réel de 20 Mpx), solveur 25 combinaisons et abstention, échappement HTML : assertions toutes satisfaites. SEC-03 PASS_BOUNDED : scan historique antérieur 88 refs/781 commits au SHA 0cd5404, zéro correspondance, nouveaux motifs vérifiés dans dépôt temporaire; pas de nouveau scan historique au SHA 5ef1a0a ni examen hors Git. SEC-07 PARTIAL : correctifs HTML et relations feuille, tests SQL/URL/chemins ciblés positifs, revue non exhaustive des flux et configuration opérateur. SEC-09 PARTIAL : limites d'import et budget solveur vérifiés, aucune garantie de disponibilité sous concurrence ni stress public. SEC-05/06/10 bénéficient de preuves additionnelles bornées, photos réelles navigateur/PDF et rétention restent ouverts. Avertissement CI observé dans les cinq jobs : actions épinglées ciblent Node.js 20, forcées à tourner sous Node.js 24 par les runners ; aucune défaillance observée, surveiller compatibilité et prévoir migration des actions officielles dans un bloc séparé sans changement automatique. Source https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/ . Aucun défaut de régression constaté sur les 4 workflows relancés, pas une certification de sécurité, aucun artefact nouveau vérifié localement. A6 READY, A7 BLOCKED ; verrou libéré après vérification. Prochain bloc : isolation photos synthétiques, PDF et graphiques du laboratoire, puis configuration finale et acceptation explicite. Aucun changement main, moteur scientifique, catalogue, règles d'admission ou publication.",
+    "intervention_id": "INT-APP-A6-0024",
+    "completed": "2026-11-29T09:04:24.925Z",
+    "summary": "A6 — révision 98, intervention INT-APP-A6-0024. SHA c16f0f48b5ae777085e0406144c6971615b15fcc : 5/5 workflows terminaux success (46245016331,46245016339,46245016351,46245016326,46245011153). Run spécialisé : 14/14 PDF, 8/8 graphiques (descriptif, Pearson, Welch, ANOVA mixte × Chromium/WebKit), aucun fallback clavier. Archive 15303234756 réellement téléchargée et relue localement : 692147 octets, SHA256 eab18f3c4f810ef3097e448acce440367b8795ecbc0fd1b4426f0567677b7d9a concordant, CRC OK, 65 fichiers, aucun FAIL. 14 PDF réexaminés via PyMuPDF : 8 PDF 2 pages avec une image 240×120, 6 PDF 1 page sans image, objectifs A/B isolés, pixels rouge A (210,34,44) et vert B (25,159,60) conformes, absence EXIF et marqueur synthétique dans les octets ; 8 JSON bruts relus, identiques aux objets result de leurs preuves, deux JSON ANOVA mixte préservent group/time/group_time et ddl 1,6, F respectivement 34.74717596366601/.897196261682243/16.205607476635514, p .0010582462245915553/.3801043611196269/.006914577539409441, eta .8527505315865286/.13008130081300814/.7297979797979798 ; occasions=2, occasion_labels T1/T2, selected_group null. RET-027 confirmé CLOS ; RET-028 CLOS au périmètre restitution et export des effets mixtes sur fixture, unité SVG validée ; formule moteur inchangée. 335 tests distincts et R29/29 prouvés au SHA précédent, 5 workflows du dernier retest success (pas de nouvelle relecture individuelle des logs généraux). Revue statique de configuration au SHA courant : .streamlit/config.toml server.enableCORS=true, enableXsrfProtection=true, maxUploadSize=10, browser.gatherUsageStats=false ; app.py:59–62 route expérimentale seulement si flag ACPA_EXPERIMENTAL_ECOSYSTEM=1 ; experimental_entry.py:6,23–41 registre serveur opt-in, absent/indisponible sans accès ; experimental_decision_ui.py:115–116 revue interne désactivée sauf ACPA_EXPERIMENTAL_INTERNAL_REVIEW=1 et pin/context confirmation ; ce n'est pas authentification. DEPLOYMENT.md, SECURITY.md et docs/privacy-deployment.md consultés, documentation v0.2.0 à actualiser avant publication, notamment distinction stockage session et fichier d'avis, nombre workflows, portée expérimentale. PR82 ouverte draft non fusionnée, HEAD candidat concordant et main b4727bf9f200ee58c7b0920f9f153ef4ae05127d intact. Aucune vérification du service hébergé, aucun déploiement ni modification paramètres dépôt. Fiche de configuration pré-acceptation ajoutée ; A6 READY pour contrôle final et arbitrage du périmètre, A7 BLOCKED. Verrou libéré après runs terminaux. Les futurs exports avancés Excel/PDF restent proposition au plan, hors correctif. Aucune admission réelle ni certification globale.",
     "next_task": null,
     "next_application_task": "A6",
-    "evidence": "../MATRICE_SECURITE_A6_CONSOLIDEE_V01.md"
+    "evidence": "../RECETTE_CONFIGURATION_A6_V01.md"
   },
   "priority_queue": [],
   "tasks": [
@@ -353,7 +339,7 @@
       },
       {
         "id": "A6",
-        "status": "IN_PROGRESS",
+        "status": "READY",
         "deps": [
           "A5"
         ],
@@ -363,7 +349,7 @@
           "evidence": "../MATRICE_SECURITE_A6_CONSOLIDEE_V01.md",
           "scope": "SEC-04 dépendances/CI vérifiées ; OS/runtime et limites restantes documentés."
         },
-        "next": "Vérifier 5 workflows terminaux et archive brute des 8 JSON, 14 PDF, trois effets mixtes ; clore RET-028 si preuves puis recette configuration et acceptation explicite.",
+        "next": "Recette de configuration locale finale, harmonisation documentation sécurité/confidentialité, dossier d'acceptation explicite porteur ; A7 reste bloquée.",
         "evidence": "../AUDIT_APPLICATION_A6_V01.md"
       },
       {
@@ -377,7 +363,7 @@
     ],
     "integration_commit": "c16f0f48b5ae777085e0406144c6971615b15fcc",
     "pr": 82,
-    "regression_status": "PENDING_RET028_SVG_FINAL",
+    "regression_status": "RET027_RET028_VERIFIED_BOUNDED",
     "next_task": "A6",
     "dual_entry": {
       "stable": "v0.2.0 baseline, default",

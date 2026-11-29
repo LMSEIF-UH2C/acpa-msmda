@@ -1,10 +1,18 @@
 {
   "schema_version": 1,
-  "revision": 89,
+  "revision": 90,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": null,
+  "lock": {
+    "actor": "interactive_assistant",
+    "intervention_id": "INT-APP-A6-0023",
+    "task_id": "A6",
+    "acquired_utc": "2026-11-29T08:07:52.192Z",
+    "base_head": "61b6c4911213eb85514bedbb562021e593d691ab",
+    "run_refs": [],
+    "resume_note": "Bloc SEC-03/07/09 : exclusions secrets, lecture ciblée des chemins/HTML/SQL et bornes, essais locaux synthétiques sans données réelles ni charge publique."
+  },
   "last_handoff": {
     "actor": "interactive_assistant",
     "intervention_id": "INT-APP-A6-0022",
@@ -339,7 +347,7 @@
       },
       {
         "id": "A6",
-        "status": "READY",
+        "status": "IN_PROGRESS",
         "deps": [
           "A5"
         ],

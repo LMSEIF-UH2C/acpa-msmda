@@ -140,3 +140,5 @@
 | 2026-11-29 | interactive_assistant | INT-APP-A6-0022 | RET-026 et durcissement CI | 5/5 CI, 16 XLSX, votes 1+1, archive SHA/CRC vérifiée ; 15 YAML durcis, 41 pins exacts, 15/15 read, 16/16 checkout sans persistance ; 15 CI lancées | [Retest](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46239777620) · [Commit CI](https://github.com/LMSEIF-UH2C/acpa-msmda/commit/0cd54040010e12b87f45d808a9cf10828cdd3ae4) | Vérifier terminal et preuves |
 
 | 2026-11-29 | interactive_assistant | INT-APP-A6-0022 | Vérification terminale et libération | 15/15 workflows, 22/22 jobs ; SEC-04 CI vérifié, matrice 12 domaines + SEC-08b ; A6 READY, lock null | [SHA candidat](https://github.com/LMSEIF-UH2C/acpa-msmda/commit/0cd54040010e12b87f45d808a9cf10828cdd3ae4) | Bloc SEC-03/07/09 |
+
+| 2026-11-29 | interactive_assistant | INT-APP-A6-0023 | Réservation A6 SEC-03/07/09 | HEAD 61b6c491, vérifié A5 TECH_VERIFIED | Exclusions secrets, revue et tests bornés |

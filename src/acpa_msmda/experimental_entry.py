@@ -5,18 +5,24 @@ def enabled():
     return os.environ.get("ACPA_EXPERIMENTAL_ECOSYSTEM") == "1"
 
 def label(lang):
-    return {"fr":"Technothèque expérimentale","ar":"المكتبة التقنية التجريبية","en":"Experimental technology library"}.get(lang,"Technothèque expérimentale")
+    return {"fr":"Écosystème pédagogique","ar":"المنظومة التربوية","en":"Pedagogical ecosystem"}.get(lang,"Écosystème pédagogique")
+
+def tagline(lang):
+    return {"fr":"De l’écosystème à l’apprentissage.","ar":"من المنظومة إلى التعلم.","en":"From ecosystem to learning."}.get(lang,"De l’écosystème à l’apprentissage.")
+
+def description(lang):
+    return {"fr":"Explorez les complémentarités entre technologies selon vos besoins et vos contraintes.","ar":"استكشف تكامل التقنيات حسب حاجاتك وقيودك.","en":"Explore how technologies complement one another according to your needs and constraints."}.get(lang,"Explorez les complémentarités entre technologies selon vos besoins et vos contraintes.")
 
 def render():
     import streamlit as st
     from . import i18n
-    from .ui import HOME, configure_page
+    from .ui import ECOSYSTEM, configure_page, page_header
     from .experimental_registry import read_preview
-    configure_page(HOME)
+    configure_page(ECOSYSTEM)
     lang=i18n.current()
     def msg(fr,ar,en):
         return {"fr":fr,"ar":ar,"en":en}.get(lang,fr)
-    st.title(label(lang))
+    page_header(ECOSYSTEM, title=label(lang), tagline=description(lang))
     st.warning(msg("Parcours expérimental : pistes non qualifiées, aucune nouvelle recommandation validée.",
                    "مسار تجريبي: موارد غير مقيمة، لا توصيات جديدة معتمدة.",
                    "Experimental path: unassessed leads, no new validated recommendations."))
@@ -33,9 +39,6 @@ def render():
                     "السجل التجريبي غير متاح. المسار المستقر متاح.",
                     "Experimental register unavailable. The stable path remains accessible."))
         return
-    st.caption(msg("Enregistrements de source, pas de produits uniques.","سجلات المصادر وليست منتجات فريدة.","Source records, not unique products."))
-    st.metric(msg("Pistes documentaires","موارد موثقة أولياً","Documentary leads"),result["documentary_leads"])
-    st.metric(msg("Observations","الملاحظات","Observations"),result["observations"])
     from .experimental_decision_ui import render_decision, render_internal_review
     render_decision(path, lang)
     render_internal_review(path, lang, result["leads"])

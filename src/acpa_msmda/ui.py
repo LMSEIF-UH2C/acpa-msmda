@@ -50,6 +50,7 @@ JOURNAL = Module("journal", "Cahier journalier", ":material/calendar_month:",
                  "pages/8_Cahier_Journalier.py", "Programmation cyclique et suivi des séances.", "Journal")
 TECH_EVAL = Module("tech_eval", "Évaluer votre contexte", ":material/fact_check:", "pages/9_Evaluation_Technologie.py", "Analysez votre contexte et identifiez vos besoins numériques.", "Évaluer")
 EPS_SPACE = Module("eps_space", "Espace EPS", ":material/apps:", "pages/10_Espace_EPS.py", "Organisez, accompagnez et suivez les apprentissages de vos élèves.", "Espace EPS")
+ECOSYSTEM = Module("ecosystem", "Écosystème pédagogique", ":material/hub:", None, "", "Écosystème")
 MODULES = (HOME, TECH_EVAL, SEARCH, STUDIO, EPS_SPACE)
 ALL_MODULES = (*MODULES, PLANNER, LAB, FIELD, FORMATIVE, JOURNAL)
 TASKS = (SEARCH, STUDIO, PLANNER, LAB)
@@ -390,6 +391,32 @@ div[class*="st-key-core_"] [data-testid="stCaptionContainer"] p,
 </style>"""
 
 
+
+# Harmonisation v0.3.0 : identité des modules et navigation, sans modifier le moteur.
+_V3_CSS = """
+<style>
+.st-key-core_ecosystem{--task-accent:#173B80!important;--task-tint:#EAF0FC!important;--task-line:#CCD9F0!important}
+.st-key-core_prepare{--task-accent:#8545A0!important;--task-tint:#F3EAF7!important;--task-line:#E3D1EB!important}
+.st-key-home_eps a[data-testid="stPageLink-NavLink"] p{color:#795600!important}
+.st-key-hero{--hero-accent:#173B80;--hero-dark:#142348;--hero-wave:#173B80;
+  background:radial-gradient(500px 250px at 95% -20%,rgba(255,255,255,.14),transparent 65%),linear-gradient(135deg,var(--hero-accent),var(--hero-dark) 72%,var(--hero-accent));
+  box-shadow:0 8px 20px rgba(20,35,72,.15)}
+.st-key-hero:has(.v3-hero-tech_eval){--hero-accent:#A81324;--hero-dark:#820B19;--hero-wave:#A81324}
+.st-key-hero:has(.v3-hero-search){--hero-accent:#006338;--hero-dark:#03472B;--hero-wave:#006338}
+.st-key-hero:has(.v3-hero-studio){--hero-accent:#8545A0;--hero-dark:#57276F;--hero-wave:#8545A0}
+.st-key-hero:has(:is(.v3-hero-eps_space,.v3-hero-planner,.v3-hero-lab,.v3-hero-field,.v3-hero-formative,.v3-hero-journal)){--hero-accent:#795600;--hero-dark:#5A4100;--hero-wave:#795600}
+.st-key-hero::after{background:var(--hero-wave)}
+.st-key-tabbar [class*="st-key-tab_active"]{--nav-accent:#173B80;--nav-tint:#EAF0FC}
+.st-key-tabbar .st-key-tab_active_tech_eval{--nav-accent:#A81324;--nav-tint:#FCECEE}
+.st-key-tabbar .st-key-tab_active_search{--nav-accent:#006338;--nav-tint:#EDF5EF}
+.st-key-tabbar .st-key-tab_active_studio{--nav-accent:#8545A0;--nav-tint:#F3EAF7}
+.st-key-tabbar .st-key-tab_active_eps_space{--nav-accent:#795600;--nav-tint:#FBF3DE}
+.st-key-tabbar [class*="st-key-tab_active"] a[data-testid="stPageLink-NavLink"]{background:var(--nav-tint)!important}
+.st-key-tabbar [class*="st-key-tab_active"] p,.st-key-tabbar [class*="st-key-tab_active"] [data-testid="stIconMaterial"]{color:var(--nav-accent)!important}
+@media(max-width:420px){.st-key-tabbar a[data-testid="stPageLink-NavLink"] p{font-size:.64rem!important;overflow-wrap:anywhere}}
+</style>"""
+
+
 def configure_page(module: Module) -> None:
     """Langue, titre d'onglet, icône et feuille de style. À appeler en tête de chaque page."""
     import streamlit as st
@@ -397,7 +424,7 @@ def configure_page(module: Module) -> None:
     i18n.use(i18n.from_session(st.session_state, st.query_params) or i18n.DEFAULT)
     st.set_page_config(page_title=f"{t(module.title)} | {APP_NAME}", page_icon=module.icon,
                        layout="centered", initial_sidebar_state="collapsed")
-    st.markdown(_CSS, unsafe_allow_html=True)
+    st.markdown(_CSS + _V3_CSS, unsafe_allow_html=True)
     if i18n.is_rtl():
         st.markdown(_RTL_CSS, unsafe_allow_html=True)
         st.markdown(arabic_font_css(), unsafe_allow_html=True)
@@ -435,22 +462,25 @@ def page_header(module: Module, note: str | None = None, title: str | None = Non
     from html import escape
 
     with st.container(key="hero"):
-        st.markdown(f'<span class="eyebrow">{escape(t(eyebrow))}</span>', unsafe_allow_html=True)
+        st.markdown(f'<span class="eyebrow v3-hero-{escape(module.key)}">{escape(t(eyebrow))} · v0.3.0</span>', unsafe_allow_html=True)
         st.title(t(title or module.title))
         if tagline:
             st.markdown(f'<p class="tagline">{escape(t(tagline))}</p>', unsafe_allow_html=True)
-        st.caption(t(module.summary) + (" " + t(note) if note else ""))
+        if module.summary or note:
+            st.caption(t(module.summary) + (" " + t(note) if note else ""))
 
 
-def tab_bar(current: str, home_page=None) -> None:
+def tab_bar(current: str, home_page=None, ecosystem_page=None) -> None:
     """Barre d'onglets fixée en bas de l'écran ; l'onglet de la page affichée est mis en valeur."""
     import streamlit as st
 
+    modules = (HOME, TECH_EVAL, SEARCH, ECOSYSTEM, STUDIO, EPS_SPACE) if ecosystem_page is not None else MODULES
     with st.container(key="tabbar"):
-        for column, module in zip(st.columns(len(MODULES)), MODULES):
-            target = home_page if module.path is None else module.path
+        for column, module in zip(st.columns(len(modules)), modules):
+            target = ecosystem_page if module.key == ECOSYSTEM.key else (home_page if module.path is None else module.path)
             if target is None:
                 continue
             state = "active" if module.key == current or (module.key == EPS_SPACE.key and current in {PLANNER.key, LAB.key, FIELD.key, FORMATIVE.key, JOURNAL.key}) else "idle"
             with column, st.container(key=f"tab_{state}_{module.key}"):
-                st.page_link(target, label=t(module.short), icon=module.icon, use_container_width=True)
+                short = {"fr":"Écosystème","ar":"المنظومة","en":"Ecosystem"}.get(i18n.current(),"Écosystème") if module.key == ECOSYSTEM.key else t(module.short)
+                st.page_link(target, label=short, icon=module.icon, use_container_width=True)

@@ -45,7 +45,7 @@ def render_decision(path, lang):
     def fn(code):
         return msg(*FUNCTION_LABELS[code])
     st.subheader(msg("Composer un écosystème pédagogique","تركيب منظومة تربوية","Build a pedagogical ecosystem"))
-    with st.expander(msg("Diagnostic documentaire réel","التشخيص الوثائقي الحقيقي","Real documentary diagnosis")):
+    with st.expander(msg("Analyser mes besoins","تحليل حاجاتي","Analyse my needs")):
         st.caption(msg("Besoins et contraintes de la séance. Les fonctions proposées ne sont pas encore validées pour chaque technologie.",
                        "حاجات وقيود الحصة. لم يتم التحقق بعد من الوظائف المقترحة لكل تقنية.",
                        "Session needs and constraints. Proposed functions are not yet validated for each technology."))
@@ -56,7 +56,7 @@ def render_decision(path, lang):
             devices=st.number_input(msg("Appareils disponibles simultanément","الأجهزة المتاحة في الوقت نفسه","Simultaneously available devices"),min_value=0,max_value=100,value=1,step=1)
             offline=st.checkbox(msg("Sans Internet","دون إنترنت","No Internet"),value=True)
             unsupported=st.checkbox(msg("Autre contrainte non modélisée","قيد آخر غير ممثل","Other unmodelled constraint"))
-            submitted=st.form_submit_button(msg("Analyser les preuves","تحليل الأدلة","Analyze evidence"))
+            submitted=st.form_submit_button(msg("Analyser ma situation","تحليل وضعيتي","Analyse my situation"))
         if submitted:
             if not required or set(required)&set(optional):
                 st.error(msg("Choisissez au moins un besoin obligatoire, sans doublon facultatif.",
@@ -69,15 +69,13 @@ def render_decision(path, lang):
                     st.error(msg("Analyse indisponible : preuves non vérifiables.","التحليل غير متاح: الأدلة غير قابلة للتحقق.","Analysis unavailable: evidence cannot be verified."))
                 else:
                     st.warning(msg("Aucune recommandation opérationnelle","لا توجد توصية تشغيلية","No operational recommendation"))
-                    st.write(msg("Propositions reliées aux observations","الاقتراحات المرتبطة بالملاحظات","Proposals linked to observations")+f" : {result['linked_proposals']}/{result['records']}")
-                    st.write(msg("Technologies admissibles","التقنيات المقبولة","Admissible technologies")+f" : {result['admitted']}")
                     st.caption(msg("Couverture non évaluée : preuves contextuelles, identité et correspondances fonctionnelles à établir.",
                                    "لم يتم تقييم التغطية: يجب إثبات الأدلة السياقية والهوية وتطابق الوظائف.",
                                    "Coverage not assessed: contextual evidence, identity and function mapping remain to be established."))
                     st.write(msg("Besoins restant à documenter","الحاجات التي تتطلب توثيقا","Needs still to document")+": "+", ".join(fn(x) for x in result["required"]))
                     if unsupported:
                         st.info(msg("Contrainte non modélisée : aucune sélection possible.","قيد غير ممثل: لا يمكن الاختيار.","Unmodelled constraint: no selection possible."))
-    with st.expander(msg("Simulation fictive — relais","محاكاة افتراضية — التتابع","Fictional simulation — relay")):
+    with st.expander(msg("Explorer un exemple fictif — relais","استكشاف مثال افتراضي — التتابع","Explore a fictional example — relay")):
         st.warning(msg("Exemple fictif uniquement, aucun outil réel ni conseil d'achat.",
                        "مثال افتراضي فقط، لا أدوات حقيقية أو نصائح شراء.",
                        "Fictional example only, no real tools or purchase advice."))

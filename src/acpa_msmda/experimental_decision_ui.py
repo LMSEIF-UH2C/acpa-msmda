@@ -44,9 +44,8 @@ def render_decision(path, lang):
         return {"fr":fr,"ar":ar,"en":en}.get(lang,fr)
     def fn(code):
         return msg(*FUNCTION_LABELS[code])
-    from . import session_context as ctx, voice, decision
-    from .understanding import understand
-    from .keywords import label as keyword_label
+    from . import session_context as ctx
+    from .request_input import render_request
     from .i18n import t
     from .experimental_input import propose
 
@@ -58,21 +57,12 @@ def render_decision(path, lang):
     previous = ctx.get(S, "search_context")
     if previous and st.button(msg("Reprendre ma demande de sélection","استرجاع طلب الاختيار","Reuse my selection request"), key="combine_from_search"):
         ctx.put(S, "combine_request", previous[:1000])
-    st.caption(t("La dictée est facultative. Le navigateur peut transmettre l’audio à son service de reconnaissance vocale ; ACPA/MSMDA reçoit le texte reconnu."))
-    spoken = voice.dictation("combine_dictation")
-    if spoken and spoken.get("at") != ctx.get(S, "combine_dictation_at"):
-        ctx.put(S, "combine_dictation_at", spoken.get("at"))
-        before = (ctx.get(S, "combine_request") or "").strip()
-        ctx.put(S, "combine_request", (f"{before}, {spoken['text']}" if before else spoken["text"])[:1000])
-    request = st.text_area(t("Activité, objectif et contraintes"), max_chars=1000, height=110,
-                           placeholder=msg("Ex. relais, démontrer, chronométrer et donner un feedback, un smartphone, sans Internet, sans budget.",
-                                           "مثال: التتابع، شرح وقياس وتغذية راجعة، هاتف واحد، بدون إنترنت وبدون ميزانية.",
-                                           "E.g. relay, demonstrate, measure and give feedback, one smartphone, no Internet, no budget."),
-                           **ctx.bind(S, "combine_request", ""))
+    request, understood = render_request(st, S, store_key="combine_request", voice_key="combine_dictation",
+                                         event_key="combine_dictation_at", height=110,
+                                         placeholder=msg("Ex. relais, démontrer, chronométrer et donner un feedback, un smartphone, sans Internet, sans budget.",
+                                                         "مثال: التتابع، شرح وقياس وتغذية راجعة، هاتف واحد، بدون إنترنت وبدون ميزانية.",
+                                                         "E.g. relay, demonstrate, measure and give feedback, one smartphone, no Internet, no budget."))
     st.caption(t("N'indiquez ni nom ni identifiant d'élève."))
-    understood = understand(request)
-    if understood:
-        st.caption(t("Compris : ") + " · ".join(decision.understood_labels(understood, keyword_label)))
     proposal = propose(request)
     if proposal["functions"]:
         st.write(msg("Fonctions repérées — à confirmer","وظائف مقترحة للتأكيد","Detected functions — confirm") + ": " + ", ".join(fn(x) for x in proposal["functions"]))
@@ -81,23 +71,25 @@ def render_decision(path, lang):
         ctx.put(S, "combine_draft", {"required": proposal["functions"], "optional": [],
                                     "budget": proposal["budget"], "devices": proposal["devices"],
                                     "offline": proposal["offline"], "unsupported": False})
-        for key in ("required", "optional", "budget", "devices", "offline", "unsupported"):
-            S.pop("combine_form_" + key, None)
+        # A fresh form generation prevents stale frontend form state from overriding the new draft.
+        ctx.put(S, "combine_form_generation", (ctx.get(S, "combine_form_generation") or 0) + 1)
         st.info(msg("Proposition à vérifier : corrigez notamment les besoins facultatifs, les négations et les contraintes non reconnues.",
                     "اقتراح يحتاج إلى مراجعة: صحح الحاجات الاختيارية والنفي والقيود غير المعروفة.",
                     "Check this draft, especially optional needs, negations and unrecognized constraints."))
     draft = ctx.get(S, "combine_draft") or {}
+    generation = ctx.get(S, "combine_form_generation") or 0
+    prefix = f"combine_form_{generation}_"
     with st.expander(msg("Analyser mes besoins","تحليل حاجاتي","Analyse my needs"), expanded=True):
         st.caption(msg("Besoins et contraintes de la séance. Les fonctions proposées ne sont pas encore validées pour chaque technologie.",
                        "حاجات وقيود الحصة. لم يتم التحقق بعد من الوظائف المقترحة لكل تقنية.",
                        "Session needs and constraints. Proposed functions are not yet validated for each technology."))
-        with st.form("a5_real_context"):
-            required=st.multiselect(msg("Besoins obligatoires","الحاجات الإلزامية","Required needs"),list(FUNCTION_LABELS),default=draft.get("required", []),format_func=fn,key="combine_form_required")
-            optional=st.multiselect(msg("Besoins facultatifs","الحاجات الاختيارية","Optional needs"),list(FUNCTION_LABELS),default=draft.get("optional", []),format_func=fn,key="combine_form_optional")
-            budget=st.number_input(msg("Budget par séance (DH)","ميزانية الحصة (درهم)","Budget per session (MAD)"),min_value=0,max_value=100000,value=draft.get("budget"),step=1,key="combine_form_budget")
-            devices=st.number_input(msg("Appareils disponibles simultanément","الأجهزة المتاحة في الوقت نفسه","Simultaneously available devices"),min_value=0,max_value=100,value=draft.get("devices"),step=1,key="combine_form_devices")
-            offline=st.selectbox(msg("Connexion sur le lieu de pratique","الاتصال في مكان الممارسة","Connectivity at the practice site"),[True,False],index=0 if draft.get("offline") is True else (1 if draft.get("offline") is False else None),format_func=lambda x: msg("Sans Internet","دون إنترنت","No Internet") if x else msg("Internet autorisé","الإنترنت مسموح","Internet allowed"),key="combine_form_offline")
-            unsupported=st.checkbox(msg("Autre contrainte non modélisée","قيد آخر غير ممثل","Other unmodelled constraint"),key="combine_form_unsupported")
+        with st.form(f"a5_real_context_{generation}"):
+            required=st.multiselect(msg("Besoins obligatoires","الحاجات الإلزامية","Required needs"),list(FUNCTION_LABELS),default=draft.get("required", []),format_func=fn,key=prefix+"required")
+            optional=st.multiselect(msg("Besoins facultatifs","الحاجات الاختيارية","Optional needs"),list(FUNCTION_LABELS),default=draft.get("optional", []),format_func=fn,key=prefix+"optional")
+            budget=st.number_input(msg("Budget par séance (DH)","ميزانية الحصة (درهم)","Budget per session (MAD)"),min_value=0,max_value=100000,value=draft.get("budget"),step=1,key=prefix+"budget")
+            devices=st.number_input(msg("Appareils disponibles simultanément","الأجهزة المتاحة في الوقت نفسه","Simultaneously available devices"),min_value=0,max_value=100,value=draft.get("devices"),step=1,key=prefix+"devices")
+            offline=st.selectbox(msg("Connexion sur le lieu de pratique","الاتصال في مكان الممارسة","Connectivity at the practice site"),[True,False],index=0 if draft.get("offline") is True else (1 if draft.get("offline") is False else None),format_func=lambda x: msg("Sans Internet","دون إنترنت","No Internet") if x else msg("Internet autorisé","الإنترنت مسموح","Internet allowed"),key=prefix+"offline")
+            unsupported=st.checkbox(msg("Autre contrainte non modélisée","قيد آخر غير ممثل","Other unmodelled constraint"),key=prefix+"unsupported")
             st.caption(msg("Confirmez les besoins et les contraintes avant de lancer l’analyse.","أكد الحاجات والقيود قبل التحليل.","Confirm needs and constraints before analysis."))
             submitted=st.form_submit_button(msg("Analyser ma situation","تحليل وضعيتي","Analyse my situation"))
         if submitted:

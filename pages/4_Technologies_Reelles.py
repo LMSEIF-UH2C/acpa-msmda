@@ -16,7 +16,8 @@ from acpa_msmda import session_context as ctx  # noqa: E402
 from acpa_msmda.real_catalog import load_real_tools, recommend  # noqa: E402
 from acpa_msmda import scoring  # noqa: E402
 from acpa_msmda import store_info  # noqa: E402
-from acpa_msmda import decision, i18n, voice  # noqa: E402
+from acpa_msmda import decision, i18n  # noqa: E402
+from acpa_msmda.request_input import render_request  # noqa: E402
 from acpa_msmda.i18n import t, tj  # noqa: E402
 from acpa_msmda.keywords import label as keyword_label  # noqa: E402
 from acpa_msmda.understanding import understand  # noqa: E402
@@ -139,18 +140,9 @@ st.subheader(t("Suggestions pour votre séance"))
 if st.button(t("Partir de ma séance : ") + ctx.summary(S), icon=":material/assignment:"):
     ctx.put(S, "search_context", ctx.search_query(S))
     ctx.put(S, "search_query", ctx.search_query(S))
-st.caption(t("La dictée est facultative. Le navigateur peut transmettre l’audio à son service de reconnaissance vocale ; ACPA/MSMDA reçoit le texte reconnu."))
-spoken = voice.dictation("dictation")
-if spoken and spoken.get("at") != ctx.store(S).get("dictation_at"):
-    ctx.put(S, "dictation_at", spoken.get("at"))
-    before = (ctx.store(S).get("search_context") or "").strip()
-    ctx.put(S, "search_context", f"{before}, {spoken['text']}" if before else spoken["text"])
-context = st.text_area(t("Activité, objectif et contraintes"),
-                       placeholder=t("Ex. endurance, 35 élèves, sans connexion, budget limité"),
-                       max_chars=1000, height=95, **ctx.bind(S, "search_context", ""))
-live = understand(context)
-if live:
-    st.caption(t("Compris : ") + " · ".join(decision.understood_labels(live, keyword_label)))
+context, live = render_request(st, S, store_key="search_context", voice_key="dictation",
+                               event_key="dictation_at",
+                               placeholder=t("Ex. endurance, 35 élèves, sans connexion, budget limité"))
 _connection_chip()
 st.caption(t(PRIVACY_NOTE))
 if st.button(t("Voir les suggestions"), type="primary", use_container_width=True):

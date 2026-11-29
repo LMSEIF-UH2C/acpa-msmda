@@ -53,7 +53,11 @@ with sync_playwright() as p:
                     page.get_by_role("textbox",name="Activité, objectif et contraintes").fill("Relais, 35 élèves, démontrer, chronométrer et donner un feedback, un seul smartphone, sans Internet et sans budget.")
                     page.get_by_role("textbox",name="Activité, objectif et contraintes").press("Tab")
                     page.get_by_role("button",name="Préparer mes besoins",exact=True).click()
-                    expect(page.get_by_text("Fonctions repérées — à confirmer",exact=False)).to_be_visible(timeout=60000)
+                    expect(page.get_by_text("Proposition à vérifier :",exact=False)).to_be_visible(timeout=60000)
+                    expect(page.get_by_role("spinbutton",name="Budget par séance (DH)")).to_have_value("0")
+                    expect(page.get_by_role("spinbutton",name="Appareils disponibles simultanément")).to_have_value("1")
+                    expect(page.get_by_text("Sans Internet",exact=True).first).to_be_visible()
+                    expect(page.get_by_text("Expliquer et démontrer",exact=True).first).to_be_visible()
                     page.get_by_role("button",name="Analyser ma situation",exact=True).click()
                     expect(page.get_by_text("Aucune recommandation opérationnelle",exact=True)).to_be_visible(timeout=60000)
                     expect(page.get_by_text("Propositions reliées aux observations",exact=False)).to_have_count(0)
@@ -64,6 +68,8 @@ with sync_playwright() as p:
                     expect(page.get_by_test_id("stException")).to_have_count(0)
                 page.locator(".st-key-explore_select").get_by_role("link").click()
                 expect(page.locator(".st-key-explore_select_active")).to_be_visible(timeout=60000)
+                expect(page.locator("textarea").first).to_be_visible()
+                expect(page.locator("iframe[title*=acpa_voice]").first).to_be_visible()
                 expect(page.locator(".st-key-tab_active_search")).to_be_visible()
                 expect(page.locator(".st-key-explore_select_active").get_by_role("link",name=select,exact=True)).to_be_visible()
                 page.locator(".st-key-explore_combine").get_by_role("link").click()
@@ -91,6 +97,7 @@ with sync_playwright() as p:
             page.screenshot(path=str(out / f"{mode}-{lang}.png"))
             results.append({"mode":mode,"lang":lang,"status":"PASS"})
         except Exception:
+            (out / f"{mode}-{lang}-FAIL.txt").write_text(page.locator("body").inner_text(),encoding="utf-8")
             page.screenshot(path=str(out / f"{mode}-{lang}-FAIL.png"))
             raise
         finally:

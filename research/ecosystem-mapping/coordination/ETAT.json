@@ -1,10 +1,18 @@
 {
   "schema_version": 1,
-  "revision": 98,
+  "revision": 99,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": null,
+  "lock": {
+    "actor": "interactive_assistant",
+    "intervention_id": "INT-APP-A6-0025",
+    "task_id": "A6",
+    "acquired_utc": "2026-11-29T09:05:37.318Z",
+    "base_head": "1e4b749f4f13c1107880a8d6f5b11d0810f9e21a",
+    "run_refs": [],
+    "resume_note": "Configuration effective locale, démonstration par défaut sans route expérimentale ni revue interne, harmonisation documentation et dossier de recette. Aucun déploiement."
+  },
   "last_handoff": {
     "actor": "interactive_assistant",
     "intervention_id": "INT-APP-A6-0024",
@@ -339,7 +347,7 @@
       },
       {
         "id": "A6",
-        "status": "READY",
+        "status": "IN_PROGRESS",
         "deps": [
           "A5"
         ],

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 128,
+  "revision": 129,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
@@ -10,8 +10,11 @@
     "task_id": "ONLINE_V3_INPUT",
     "acquired_utc": "2026-11-29",
     "base_head": "9c9886ae6687f1e6ff1a288506be12c7dd08faa8",
-    "run_refs": [],
-    "resume_note": "Porteur autorise saisie libre, dictée FR/AR/EN et proposition de contexte dans Combiner ; confirmation explicite des fonctions et contraintes ; staging avant promotion ; aucune modification des moteurs ou v2."
+    "run_refs": [
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46270004220",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46270072247"
+    ],
+    "resume_note": "Rev129 — Demande porteur : parité ergonomique Sélectionner/Combiner, saisie libre, dictée FR/AR/EN, contexte partagé et ajustement. Staging/v030-combine-input depuis deploy 46d8ef3bf344051ba91a5dc5c47c179ee89b88d3 ; commits f5c7733a5cfb28847c83d645fe7391516f1ce7a1 et 5241d44e69668ec33285295c5cbd8ad2a10ab701. Réutilisation voice.dictation avec clé distincte, note confidentialité navigateur, contexte/session et requête Sélectionner reprises par clic volontaire, aperçu compréhension existante, lexique trilingue F01–F15 (propositions non validées, négation/optionalité à corriger), montant et nombre d'appareils uniquement lorsqu'explicites et non ambigus, Internet absent explicitement détecté, champs inconnus laissés vides, confirmation manuelle avant diagnostic, refus de soumettre les contraintes manquantes, persistance brouillon confirmé dans session, aucune mutation automatique du contexte partagé. Moteur admission et registre inchangés, abstention et simulation fictive conservées. Sept nouveaux tests unitaires et test navigateur de saisie FR, présence dictée/texte FR/AR/EN, refus contraintes manquantes, maintien navigation/abstention ; CI 46270004220 puis 46270072247 lancées, résultats non terminaux. Micro réel/iPhone non testé, aucune promesse de compréhension parfaite. Déploiement reste 46d8ef3b... ; main et A6 inchangés ; ne promouvoir que SHA testé et preuves terminales. Verrou conservé."
   },
   "last_handoff": {
     "actor": "interactive_assistant",
@@ -491,7 +494,8 @@
           "ONLINE_V3_UI"
         ],
         "scope": "Saisie et dictée, contexte partagé volontaire, proposition prudente de fonctions, correction/confirmation avant diagnostic expérimental.",
-        "next": "Implémenter et tester sur staging."
+        "next": "Contrôler 46270072247 et corriger si échec ; promotion avec expected_sha 46d8ef3bf344051ba91a5dc5c47c179ee89b88d3 uniquement après succès et contrôle des preuves. Vérifier dictée réelle sur iPhone.",
+        "evidence": "https://github.com/LMSEIF-UH2C/acpa-msmda/tree/staging/v030-combine-input ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46270004220 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46270072247"
       }
     ],
     "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",

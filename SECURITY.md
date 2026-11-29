@@ -1,6 +1,6 @@
 # Sécurité de la démonstration ACPA/MSMDA
 
-État au 25 novembre 2026, version 0.2.0.
+État documentaire : 29 novembre 2026, candidat expérimental v0.3.0 (non publié). Les résultats de recette s'appliquent uniquement aux scénarios et SHA vérifiés.
 
 ## Périmètre et modèle de menace
 
@@ -9,8 +9,8 @@ L'application publique est un démonstrateur de recherche **sans authentificatio
 ## Mesures en place
 
 **Données et stockage**
-- Aucun compte, secret, jeton d'API ni base de données n'est requis.
-- Les données saisies restent dans la session Streamlit du serveur, de façon temporaire ; il n'y a pas de sauvegarde applicative persistante. L'enseignant conserve ses données en téléchargeant des classeurs Excel.
+- Aucun compte, secret ni jeton d'API n'est requis pour la démonstration stable. Les parcours expérimentaux sont opt-in côté serveur ; le registre séparé est en lecture seule pour la consultation. La revue interne doit rester désactivée publiquement et nécessite un contrôle d'accès indépendant.
+- Les données saisies restent dans la session Streamlit du serveur, de façon temporaire ; pas de sauvegarde applicative persistante volontaire de ces données. Les avis communautaires constituent un stockage distinct sur fichier JSONL (fiche, choix/variation, date), dont la persistance dépend de l'hébergement. L'absence d'identifiant dans ce fichier ne garantit pas un anonymat absolu. L'enseignant conserve ses données en téléchargeant des classeurs Excel.
 - Le répertoire de 2 466 applications réelles (`data/real_tools_catalog.json`) est lu localement ; l'interface n'accepte aucun chemin de fichier fourni par l'utilisateur.
 - Les interfaces invitent à utiliser des codes de groupe non nominatifs et à ne saisir ni nom ni identifiant d'élève.
 
@@ -32,22 +32,22 @@ La taille maximale de chargement est fixée à 10 Mo dans `.streamlit/config.tom
 
 **Interface et configuration**
 - Le HTML injecté se limite à des feuilles de style statiques et à des libellés traduits ; aucun contenu saisi par l'utilisateur n'est rendu en HTML.
-- La dictée vocale s'exécute dans le navigateur (reconnaissance vocale du navigateur) ; l'application ne reçoit que le texte transféré dans le champ.
+- La dictée utilise le navigateur, qui peut recourir à un service distant de reconnaissance ; l'application reçoit le texte transféré dans le champ. Ne pas dicter de données personnelles.
 - Protection XSRF et CORS activées ; collecte de statistiques d'usage Streamlit désactivée.
-- Toutes les dépendances sont épinglées dans `requirements.txt` et la suite de tests est exécutée sur chaque modification (Python 3.12 et 3.14).
+- Les dépendances déclarées sont épinglées dans `requirements.txt`. Les CI de recette vérifient Python 3.12/3.14 ; les actions utilisées sont figées à des SHA, avec permissions explicites en lecture seule et checkout sans persistance d'identifiants. L'audit des dépendances est borné aux paquets et avis connus à la date du scan.
 
 ## Risques résiduels
 
 - Les textes saisis, la voix traitée par le service de reconnaissance du navigateur et les métadonnées réseau transitent par l'hébergeur ou le fournisseur du navigateur. Ne jamais promettre une confidentialité absolue.
 - Sans authentification ni quota en amont, une application publique peut subir des abus ou une saturation.
 - Les dépendances épinglées doivent être mises à jour et contrôlées régulièrement contre les vulnérabilités connues.
-- Aucun audit de pénétration, revue d'infrastructure, test de charge ni audit d'accessibilité n'a été réalisé.
+- Des contrôles locaux bornés ont été réalisés (imports, isolation, restauration, exports, intégrité statistique, secrets et dépendances) ; aucun audit de pénétration public, revue complète d'infrastructure, test de charge ou audit d'accessibilité exhaustif n'a été réalisé.
 - Les notes et indices du répertoire sont heuristiques et majoritairement estimés ; ils ne sont pas validés pour une décision pédagogique réelle (voir `docs/statut-scientifique-v0.2.0.md`).
 - Un classeur restauré n'est pas authentifié : il peut avoir été modifié hors de l'application dans les limites des contrôles ci-dessus.
 
 ## Contrôles avant mise en ligne
 
-1. Vérifier que seule la branche `main` approuvée est déployée et que la révision déployée correspond au commit publié.
+1. Vérifier que les deux accès expérimentaux et internes sont désactivés en public, qu'aucun dossier de revue réelle n'est configuré, que seule la branche `main` approuvée est déployée et que la révision déployée correspond au commit publié.
 2. Vérifier qu'aucun secret ni fichier de données réelles n'est ajouté au dépôt.
 3. Activer les protections de branche, la revue de PR et les alertes Dependabot selon les droits disponibles.
 4. Examiner les politiques et journaux de l'hébergeur ; limiter l'accès si des utilisateurs pilotes sont impliqués.

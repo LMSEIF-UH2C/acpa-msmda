@@ -236,3 +236,7 @@ Rev131 — Run 46270957869 terminal : régression ON et OFF success ; OFF naviga
 
 ## Révision 132 — passation et clôture unifiée
 Reprise autorisée explicitement le 29/11/2026 après confirmation de fin des autres interventions. INT-APP-V3-CLOSURE-0001 reprend ONLINE_V3_INPUT. Quatre runs terminés; dernier ON/OFF réussi. Clôture v3 et harmonisation rédactionnelle (je/nous selon attribution, résultats neutres, historique préservé). Aucun déploiement ni validation physique à ce checkpoint.
+
+
+## Révision 133 — recette et promotion v3, harmonisation éditoriale ciblée
+Les deux jobs ON/OFF du run 46271252145 ont réussi, y compris régression et navigateur local. Artefacts 15313514198 et 15313244701 rattachés au SHA 34fa55704e3da3a232e2a38833c925da1ed4baa1 (empreintes déclarées par GitHub, archives non téléchargées ici). Promotion fast-forward de deploy/v030-preview depuis 46d8ef3b, vérifiée. Main inchangé lors du contrôle préalable. Synchronisation distante, confidentialité, saisie EN/AR de bout en bout et micro physique non attestés. Je retiens une clôture sans nouvelles fonctionnalités et une rédaction à la première personne pour mes décisions, au pluriel pour les contributions collectives attestées, neutre pour les résultats. Les journaux historiques et audits indépendants restent intacts. Harmonisation ciblée du rapport et des deux documents de réception; audit exhaustif non réalisé. Libération du verrou; prochaines actions F1, ONLINE_V3_HOST et F7_PHYSICAL, publication distincte non effectuée.

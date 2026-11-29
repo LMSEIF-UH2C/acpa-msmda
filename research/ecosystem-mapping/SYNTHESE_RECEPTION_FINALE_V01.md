@@ -20,3 +20,7 @@ Périmètre : deux plateformes locales distinctes, préparation de soutenance, n
 3. Conserver distincts tag historique, main maintenue et candidat. Aucune mise en production, fusion, tag, publication ou promotion du candidat sans autorisation explicite distincte et conditions applicables. Les validations techniques n'établissent pas l'efficacité pédagogique ou une qualification confirmatoire des technologies.
 
 Les résultats négatifs, limites et décisions sont conservés dans le rapport maître et le journal. Pas de relance répétitive de F1 sans nouvel élément accessible.
+
+
+## Réception complémentaire du 29/11/2026
+La recette ON/OFF du run 46271252145 a réussi. Le SHA 34fa55704e3da3a232e2a38833c925da1ed4baa1 est promu vers deploy/v030-preview. Je conserve la v2 et retiens une clôture sans nouvelles fonctionnalités. Les essais physiques, la synchronisation distante et les preuves F1 restent ouverts.

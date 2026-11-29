@@ -1,23 +1,10 @@
 {
   "schema_version": 1,
-  "revision": 132,
+  "revision": 133,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": {
-    "actor": "interactive_assistant",
-    "intervention_id": "INT-APP-V3-CLOSURE-0001",
-    "task_id": "ONLINE_V3_INPUT",
-    "acquired_utc": "2026-11-29",
-    "base_head": "79e8b3aaa5a2b9c0fd1bafe423f27cfb726dc7cc",
-    "run_refs": [
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46270004220",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46270072247",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46270957869",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46271252145"
-    ],
-    "resume_note": "Passation explicitement autorisée le 29/11/2026; quatre runs terminés, dernier ON/OFF success. Clôture v3 et harmonisation éditoriale, historique intact; preuves et essais physiques à vérifier."
-  },
+  "lock": null,
   "last_handoff": {
     "actor": "interactive_assistant",
     "intervention_id": "INT-APP-ONLINE-0001",
@@ -491,13 +478,13 @@
       },
       {
         "id": "ONLINE_V3_INPUT",
-        "status": "IN_PROGRESS",
+        "status": "TECH_VERIFIED",
         "deps": [
           "ONLINE_V3_UI"
         ],
         "scope": "Saisie et dictée, contexte partagé volontaire, proposition prudente de fonctions, correction/confirmation avant diagnostic expérimental.",
-        "next": "Contrôler 46271252145 et preuves ; corriger éventuel échec ; promouvoir exclusivement SHA validé avec expected_sha 46d8ef3bf344051ba91a5dc5c47c179ee89b88d3, puis recette physique.",
-        "evidence": "https://github.com/LMSEIF-UH2C/acpa-msmda/tree/staging/v030-combine-input ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46270004220 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46270072247 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46270957869 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46271252145"
+        "next": "Recette distante et physique, EN/AR et micro réel; synchronisation et confidentialité Streamlit à vérifier.",
+        "evidence": "https://github.com/LMSEIF-UH2C/acpa-msmda/tree/staging/v030-combine-input ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46270004220 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46270072247 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46270957869 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46271252145 ; run 46271252145 ON/OFF success, artefacts 15313514198 et 15313244701, SHA testé et promu 34fa55704e3da3a232e2a38833c925da1ed4baa1."
       }
     ],
     "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",

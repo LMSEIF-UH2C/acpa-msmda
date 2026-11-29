@@ -1,10 +1,18 @@
 {
   "schema_version": 1,
-  "revision": 120,
+  "revision": 121,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": null,
+  "lock": {
+    "actor": "interactive_assistant",
+    "intervention_id": "INT-APP-ONLINE-0001",
+    "task_id": "ONLINE_V3_PREP",
+    "acquired_utc": "2026-11-29",
+    "base_head": "2e02a28eab62fa5cd7e02ee476a56b17362e397b",
+    "run_refs": [],
+    "resume_note": "Priorité explicite du porteur : deux plateformes en ligne aujourd'hui ; soutenance hors périmètre, hors-ligne et Zenodo secondaires. Préparer branche d'hébergement séparée et activation privée de v0.3.0, sans modifier main ni candidat accepté, ni publier release/tag/DOI."
+  },
   "last_handoff": {
     "actor": "interactive_assistant",
     "intervention_id": "INT-APP-F1-FINAL-0001",
@@ -443,6 +451,16 @@
         "scope": "Kit local reproductible sans mutation des plateformes ; essai physique séparé.",
         "next": "F7_PHYSICAL sur poste réel avec réseau effectivement coupé après préparation ; F1_F2 reliquat indépendant. Pas de publication.",
         "evidence": "../f7/README.md ; ../PREPARATION_F7_SOUTENANCE_V01.md ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46255576602"
+      },
+      {
+        "id": "ONLINE_V3_PREP",
+        "status": "IN_PROGRESS",
+        "deps": [
+          "A6",
+          "F6_F7_PREP"
+        ],
+        "scope": "Entrée hébergement indépendante pour recette en ligne ; revue interne OFF, activation explicite sur instance à accès contrôlé ; aucune release scientifique.",
+        "next": "Préparer et tester branche de déploiement ; mise en ligne requiert accès hébergeur."
       }
     ],
     "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",

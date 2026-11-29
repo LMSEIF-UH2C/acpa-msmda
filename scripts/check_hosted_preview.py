@@ -56,7 +56,10 @@ with sync_playwright() as p:
                     expect(page.get_by_text("Proposition à vérifier :",exact=False)).to_be_visible(timeout=60000)
                     expect(page.get_by_role("spinbutton",name="Budget par séance (DH)")).to_have_value("0")
                     expect(page.get_by_role("spinbutton",name="Appareils disponibles simultanément")).to_have_value("1")
-                    expect(page.get_by_text("Sans Internet",exact=True).first).to_be_visible()
+                    # Streamlit selectbox may render the chosen label as an input value.
+                    connectivity = page.locator("[data-testid=stSelectbox]").filter(has_text="Connexion sur le lieu de pratique")
+                    expect(connectivity).to_be_visible()
+                    expect(connectivity.locator("input")).to_have_value("Sans Internet")
                     expect(page.get_by_text("Expliquer et démontrer",exact=True).first).to_be_visible()
                     page.get_by_role("button",name="Analyser ma situation",exact=True).click()
                     expect(page.get_by_text("Aucune recommandation opérationnelle",exact=True)).to_be_visible(timeout=60000)

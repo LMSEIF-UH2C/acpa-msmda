@@ -113,10 +113,17 @@ def render_decision(path, lang):
                                    "Coverage not assessed: contextual evidence, identity and function mapping remain to be established."))
                     st.write(msg("Besoins restant à documenter","الحاجات التي تتطلب توثيقا","Needs still to document")+": "+", ".join(fn(x) for x in result["required"]))
                     if not unsupported:
-                        from .exploratory_composition import explore
+                        from .exploratory_composition import explore, compose
                         options = explore(required, optional, offline, int(budget), int(devices), request)
                         st.subheader(msg("Pistes de composition à vérifier","مسارات تركيب للتحقق","Composition leads to verify"))
                         st.caption(msg("Correspondances heuristiques, pas une couverture validée. Vérifiez coûts, compatibilité et confidentialité.","مطابقات استكشافية وليست تغطية مثبتة. تحقق من التكلفة والتوافق والخصوصية.","Heuristic matches, not validated coverage. Check costs, compatibility and privacy."))
+                        combination = compose(options, required, optional)
+                        if combination["tools"]:
+                            st.write(msg("Composition exploratoire proposée","تركيب استكشافي مقترح","Suggested exploratory combination"))
+                            for tool in combination["tools"]:
+                                st.write(tool["name"] + " — " + ", ".join(fn(x) for x in tool["roles"]))
+                            if combination["missing"]:
+                                st.caption(msg("Besoins sans piste","حاجات دون مسار","Needs without leads") + ": " + ", ".join(fn(x) for x in combination["missing"]))
                         for option in options:
                             st.write(fn(option["function"]))
                             for tool in option["tools"]:

@@ -34,3 +34,24 @@ def explore(required, optional, offline, budget, devices, request="", *, recomme
                     break
         result.append({"function": function, "tools": candidates})
     return result
+
+def compose(rows, required, optional, limit=3):
+    """Bounded deterministic search over shortlisted leads, not validated coverage."""
+    from itertools import combinations
+    pool = {}
+    for row in rows:
+        for tool in row["tools"]:
+            entry = pool.setdefault(tool["id"], {**tool, "roles": set()})
+            entry["roles"].add(row["function"])
+    required, optional = set(required), set(optional)
+    ranked = []
+    for size in range(1, min(limit, len(pool)) + 1):
+        for group in combinations(pool.values(), size):
+            roles = set().union(*(x["roles"] for x in group))
+            ranked.append(((-len(roles & required), -len(roles & optional), size,
+                            tuple(sorted(x["id"] for x in group))), group, roles))
+    if not ranked:
+        return {"tools": [], "missing": sorted(required)}
+    _, group, roles = min(ranked, key=lambda x: x[0])
+    return {"tools": [{**x, "roles": sorted(x["roles"])} for x in group],
+            "missing": sorted(required - roles)}

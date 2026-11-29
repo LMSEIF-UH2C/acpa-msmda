@@ -11,3 +11,13 @@ def test_exploratory_constraints():
     assert [x["id"] for x in rows[0]["tools"]] == ["a"]
     assert rows[1]["tools"] == []
     assert explore(["F03"], [], False, 0, 0, recommender=fake)[0]["tools"] == []
+
+def test_compose_prefers_shared_tool_and_required_needs():
+    from acpa_msmda.exploratory_composition import compose
+    a = {"id":"a","name":"A"}
+    b = {"id":"b","name":"B"}
+    rows = [{"function":"F03","tools":[a,b]}, {"function":"F05","tools":[b]}]
+    result = compose(rows, ["F03","F05"], [])
+    assert [x["id"] for x in result["tools"]] == ["b"]
+    assert result["missing"] == []
+    assert compose(rows, ["F13"], [])["missing"] == ["F13"]

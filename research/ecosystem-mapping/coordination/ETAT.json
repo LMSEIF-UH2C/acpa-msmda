@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 130,
+  "revision": 131,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
@@ -13,9 +13,10 @@
     "run_refs": [
       "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46270004220",
       "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46270072247",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46270957869"
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46270957869",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46271252145"
     ],
-    "resume_note": "Rev130 — Porteur confirme principe acquisition/compréhension communes, traitement final distinct. Run 46270072247 : 342 tests unitaires OK par mode ; OFF success, ON failure au navigateur (absence du message d'abstention attendu après soumission FR, cause exacte non établie). Nouveau commit staging 346b2a664e5142f2d45dcd64f8ab7b54103b0c05 : extraction du composant commun request_input.render_request (voice.dictation existant, saisie, ctx.bind et understand/understood_labels existants) appelé par Sélectionner et Combiner ; clés de brouillon séparées et reprise volontaire, pas de mutation automatique du contexte. Adaptation F01–F15 et diagnostic séparés, moteur inchangé. Hypothèse d'état frontend obsolète traitée par génération unique de formulaire et widgets à chaque proposition explicite. Test navigateur attend confirmation et vérifie budget, appareils, Internet et fonction avant soumission, présence saisie/dictée des deux parcours, ajoute texte DOM en cas d'échec. Nouvelle CI 46270957869 lancée, non terminale ; aucune validation présumée. Déploiement reste 46d8ef3b... ; main et candidat A6 non modifiés. Verrou conservé jusqu'à validation finale ; micro physique non testé."
+    "resume_note": "Rev131 — Run 46270957869 terminal : régression ON et OFF success ; OFF navigateur success, ON navigateur failure sur vérification libellé 'Sans Internet' après préparation, avant soumission. Archive ON 15313234380 téléchargée, SHA256 4a6eb3076846d315dc3bad57a4bef4bda90329af854f878d3a76f0465b03749d vérifié et CRC OK ; texte DOM confirme reconnaissance des 3 fonctions, proposition affichée ; assertions budget 0 et appareils 1 ont réussi. Le libellé du selectbox peut être rendu en valeur input et non texte DOM : cause fonctionnelle non établie. Nouveau commit 34fa55704e3da3a232e2a38833c925da1ed4baa1 remplace choix booléens par clés explicites offline/online et convertit vers booléen au diagnostic ; recette vérifie valeur input du selectbox, maintient toutes les autres assertions. Nouvelle CI 46271252145 lancée, non terminale ; pas de transfert vers deploy avant succès. Main et candidat A6 inchangés. Verrou conservé."
   },
   "last_handoff": {
     "actor": "interactive_assistant",
@@ -495,8 +496,8 @@
           "ONLINE_V3_UI"
         ],
         "scope": "Saisie et dictée, contexte partagé volontaire, proposition prudente de fonctions, correction/confirmation avant diagnostic expérimental.",
-        "next": "Contrôler résultat 46270957869 ; si échec lire texte DOM et logs, corriger ; si succès confirmer SHA et promotion fast-forward avec expected_sha 46d8ef3bf344051ba91a5dc5c47c179ee89b88d3 puis recette physique.",
-        "evidence": "https://github.com/LMSEIF-UH2C/acpa-msmda/tree/staging/v030-combine-input ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46270004220 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46270072247 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46270957869"
+        "next": "Contrôler 46271252145 et preuves ; corriger éventuel échec ; promouvoir exclusivement SHA validé avec expected_sha 46d8ef3bf344051ba91a5dc5c47c179ee89b88d3, puis recette physique.",
+        "evidence": "https://github.com/LMSEIF-UH2C/acpa-msmda/tree/staging/v030-combine-input ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46270004220 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46270072247 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46270957869 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46271252145"
       }
     ],
     "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",

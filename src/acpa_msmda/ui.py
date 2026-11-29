@@ -424,7 +424,20 @@ def configure_page(module: Module) -> None:
     i18n.use(i18n.from_session(st.session_state, st.query_params) or i18n.DEFAULT)
     st.set_page_config(page_title=f"{t(module.title)} | {APP_NAME}", page_icon=module.icon,
                        layout="centered", initial_sidebar_state="collapsed")
-    st.markdown(_CSS + _V3_CSS, unsafe_allow_html=True)
+    # Module palette for native action buttons, not the global home-card palette.
+    accent, dark = {
+        "home": ("#173B80", "#142348"),
+        "ecosystem": ("#173B80", "#142348"),
+        "tech_eval": ("#A81324", "#820B19"),
+        "search": ("#006338", "#03472B"),
+        "studio": ("#8545A0", "#57276F"),
+    }.get(module.key, ("#795600", "#5A4100"))
+    action_css = f"""<style>
+[data-testid="stBaseButton-primary"]{{background:linear-gradient(120deg,{dark},{accent})!important;box-shadow:0 8px 20px {accent}33!important}}
+[data-testid="stBaseButton-secondary"],[data-testid="stDownloadButton"] button,[data-testid="stLinkButton"] a{{color:{accent}!important}}
+[data-testid="stBaseButton-secondary"]:hover,[data-testid="stDownloadButton"] button:hover{{border-color:{accent}!important}}
+</style>"""
+    st.markdown(_CSS + _V3_CSS + action_css, unsafe_allow_html=True)
     if i18n.is_rtl():
         st.markdown(_RTL_CSS, unsafe_allow_html=True)
         st.markdown(arabic_font_css(), unsafe_allow_html=True)

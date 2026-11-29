@@ -39,6 +39,20 @@ with sync_playwright() as p:
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 assert page.locator(".st-key-hero").evaluate("(el)=>getComputedStyle(el).getPropertyValue('--hero-accent').trim()") == "#173B80"
                 expect(page.get_by_text({"fr":"Analyser mes besoins","en":"Analyse my needs","ar":"تحليل حاجاتي"}[lang],exact=True)).to_be_visible()
+                if lang == "fr":
+                    page.get_by_text("Analyser mes besoins",exact=True).click()
+                    page.get_by_role("button",name="Analyser ma situation",exact=True).click()
+                    expect(page.get_by_text("Aucune recommandation opérationnelle",exact=True)).to_be_visible(timeout=60000)
+                    expect(page.get_by_text("Propositions reliées aux observations",exact=False)).to_have_count(0)
+                    expect(page.get_by_text("Technologies admissibles",exact=False)).to_have_count(0)
+                    page.get_by_text("Explorer un exemple fictif — relais",exact=True).click()
+                    page.get_by_role("button",name="Lancer la simulation",exact=True).click()
+                    expect(page.get_by_text("Configuration fictive complète",exact=True)).to_be_visible(timeout=60000)
+                    expect(page.get_by_test_id("stException")).to_have_count(0)
+                page.set_viewport_size({"width":320,"height":740})
+                assert page.locator(".st-key-tabbar").bounding_box()["width"] <= 320
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                page.set_viewport_size({"width":390,"height":844})
             else:
                 expect(button).to_have_count(0)
                 page.goto(f"{base}/experimental-ecosystem?lang={lang}", wait_until="domcontentloaded")

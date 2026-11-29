@@ -1,26 +1,18 @@
 {
   "schema_version": 1,
-  "revision": 102,
+  "revision": 103,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": {
-    "actor": "interactive_assistant",
-    "intervention_id": "INT-APP-A7-PREP-0001",
-    "task_id": "A7_PREP",
-    "acquired_utc": "2026-11-29T09:21:29.707Z",
-    "base_head": "35abb3a9dda748a0f8716788cba26d3c954ec682",
-    "run_refs": [],
-    "resume_note": "Acceptation explicite A6 enregistrée, préparation A7 seulement ; A7 publication BLOCKED."
-  },
+  "lock": null,
   "last_handoff": {
     "actor": "interactive_assistant",
-    "intervention_id": "INT-APP-A6-0025",
-    "completed": "2026-11-29T09:16:36.698Z",
-    "summary": "A6 — révision 101, intervention INT-APP-A6-0025. SHA candidat 09420373213e10951d2fca6239b480022c0a021c : 5/5 workflows terminaux success (46245862912,46245862942,46245862929,46245862944,46245857435). Journaux tests 335/335 dans Python 3.12 et 3.14, 670/670 exécutions ; R 29/29. Recette configuration job 141292722071 : deux sondes conformes (CORS true, XSRF true, maxUploadSize 10, gatherUsageStats false ; flags absents puis 0, enabled false, operator_review_config null), 12/12 parcours (Chromium/WebKit × FR/EN/AR × défaut/off explicite). Archive 15302934769 réellement téléchargée et contrôlée : 2304211 octets, SHA256 f05bcba88588409252b7534c8d120cebf47c9f8707655e56c893f0297bef0be0 concordant, CRC OK, 29 fichiers : 3 JSON relus (2 sondes, 12 parcours uniques, direct_route_hidden et internal_panel_absent vrais), 24 PNG 390×844 identifiés et ouverts pour vérifier dimensions, 2 logs. Sondes dans processus distincts avec même environnement local ; aucune preuve de configuration effective de l'hébergeur ni de fonctionnement entièrement hors Internet. Main b4727bf9f200ee58c7b0920f9f153ef4ae05127d vérifié inchangé ; PR82 ouverte draft non fusionnée, HEAD concordant. Dossier d'acceptation V01 créé. Recette technique documentée au périmètre testé, limites restantes explicitement listées, A6 WAIT_HUMAN pour décision explicite du porteur ; A7 BLOCKED jusqu'à acceptation A6 et autorisation distincte de publication. Le verrou est libéré, aucune admission réelle, aucune modification des jalons scientifiques, aucune publication ou merge. Les exports avancés XLSX/PDF restent proposition au plan, non réalisés.",
+    "intervention_id": "INT-APP-A7-PREP-0001",
+    "completed": "2026-11-29T09:24:42.701Z",
+    "summary": "Révision 103 — INT-APP-A7-PREP-0001 : acceptation explicite A6 enregistrée en rev102 (candidat 09420373213e10951d2fca6239b480022c0a021c), préparation documentaire A7 seulement réalisée. PR82 ouverte draft non fusionnée, mergeable=true au contrôle, compare main b4727bf9f200ee58c7b0920f9f153ef4ae05127d...candidat : 39 commits ahead, 0 behind, 63 fichiers modifiés/ajoutés ; aucun changement assets, catalogue historique, LICENSE, NOTICE, CITATION.cff, README, CHANGELOG ou __version__. Deux nouveaux JSON documentaires 34 lignes chacun, non assimilables à 34 nouveaux produits admis. BORIS cloné au SHA upstream dans /tmp par CI isolée, pas incorporé dans le diff ni requirements. MIT code, licences distinctes images CC BY 4.0 dans la mesure des droits détenus, OpenMoji CC BY-SA 4.0, fonts SIL OFL/DejaVu, NOTICE et manifeste présents ; vérification documentaire différentielle, pas avis juridique ni audit intégral de licences transitives/données ; outil IA des images non identifié dans provenance, droits/conditions et fichier sources à confirmer. NOTICE distingue demande OMPIC et droits brevet. Métadonnées version encore 0.2.0 : __init__.py, CITATION.cff, README, CHANGELOG ; DOI v0.2.0 conservé, aucun DOI/date v0.3.0 inventé. Liste tags via endpoint refusée par connecteur (400), disponibilité du nom et intégration Zenodo à vérifier avant toute action autorisée. Le dossier A7 contient brouillons notes de release, plan métadonnées, contrôles pré/post, périmètre public OFF, droits, preuve et stratégie de retour arrière. Pas de changement branche applicative, aucun merge/tag/release/déploiement/Zenodo ; A7_PREP TECH_VERIFIED pour production du dossier uniquement, A7 BLOCKED, verrou libéré. Préparation n'est pas autorisation de publication, les vérifications restantes et décision explicite sont distinctes. Pas de modification des gates scientifiques ni promotion de fiches.",
     "next_task": null,
-    "next_application_task": "A6",
-    "evidence": "../DOSSIER_ACCEPTATION_A6_V01.md"
+    "next_application_task": "A7",
+    "evidence": "../DOSSIER_PREPARATION_A7_V01.md"
   },
   "priority_queue": [],
   "tasks": [
@@ -374,21 +366,23 @@
           "A6",
           "release approval"
         ],
-        "next": "Préparation seule autorisée. Autorisation distincte de publication non accordée."
+        "next": "BLOCKED : autorisation distincte non accordée ; droits, versions et conditions de diffusion à confirmer, pas de merge/tag/déploiement."
       },
       {
         "id": "A7_PREP",
-        "status": "IN_PROGRESS",
+        "status": "TECH_VERIFIED",
         "deps": [
           "A6"
         ],
-        "scope": "Préparation documentaire en lecture seule du candidat, version, droits, licences, diffusion, vérifications de configuration et plan de retour arrière ; aucun merge, tag, release, déploiement, transfert externe ou changement des jalons scientifiques."
+        "scope": "Préparation documentaire en lecture seule du candidat, version, droits, licences, diffusion, vérifications de configuration et plan de retour arrière ; aucun merge, tag, release, déploiement, transfert externe ou changement des jalons scientifiques.",
+        "evidence": "../DOSSIER_PREPARATION_A7_V01.md",
+        "next": "Préparation documentaire livrée ; attendre arbitrage et approbation distincte pour suite."
       }
     ],
     "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",
     "pr": 82,
     "regression_status": "FINAL_CONFIG_VERIFIED_BOUNDED",
-    "next_task": "A7_PREP",
+    "next_task": "A7",
     "dual_entry": {
       "stable": "v0.2.0 baseline, default",
       "experimental": "opt-in separate route; no automatic switch or promotion before documented owner acceptance and applicable evidence gates"

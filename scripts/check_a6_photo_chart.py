@@ -156,6 +156,7 @@ def graph_case(engine,method,label,group,occasions):
         panel=page.get_by_test_id("stExpander").filter(has=lab.key(page,"lab_study_analysis_export"))
         lab.click(panel.last.locator(":scope > details > summary"))
         raw=lab.download(page,"lab_study_analysis_export")
+        (OUT/f"{prefix}-downloaded-result.json").write_bytes(raw)
         result=json.loads(raw)
         assert result["method"]==method and result["unit"]=="m"
         if method=="mixed_anova":
@@ -177,7 +178,7 @@ def graph_case(engine,method,label,group,occasions):
                 assert math.isclose(observed["F"],f,rel_tol=1e-10),observed
                 assert math.isclose(observed["p"],p,rel_tol=1e-10),observed
                 assert math.isclose(observed["partial_eta2"],f/(f+6),rel_tol=1e-10),observed
-            assert "Mean (m)" in chart.inner_text() or any("Mean (m)" in v for v in labels)
+            assert "Mean (m)" in chart.evaluate("(el)=>el.textContent") or any("Mean (m)" in v for v in labels)
         else:
             assert result["group"]==group and result["occasions"]==occasions
         if method=="pearson":

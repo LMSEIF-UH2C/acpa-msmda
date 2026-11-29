@@ -53,8 +53,13 @@ def download_pdf(page,prefix,tag,photo):
 
 def studio(page,tag):
     page.goto(lab.BASE+"/Studio_Pedagogique?lang=fr",wait_until="domcontentloaded")
+    # The captured DOM shows the shared context expander closed by default.
+    summary=page.get_by_test_id("stExpander").locator("summary").filter(has_text="Votre séance :")
+    expect(summary).to_have_count(1,timeout=60000)
+    if summary.locator("..").get_attribute("open") is None:
+        lab.click(summary)
     field=page.get_by_role("textbox",name="Objectifs de la séance",exact=True)
-    expect(field).to_be_visible(timeout=60000)
+    expect(field).to_be_visible(timeout=30000)
     field.fill("TEST_OBJECTIF_"+tag)
     field.press("Tab")
     expect(field).to_have_value("TEST_OBJECTIF_"+tag)

@@ -1,10 +1,18 @@
 {
   "schema_version": 1,
-  "revision": 134,
+  "revision": 135,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": null,
+  "lock": {
+    "actor": "interactive_assistant",
+    "intervention_id": "INT-APP-V3-CLOSURE-0003",
+    "task_id": "ONLINE_V3_COMPOSITION",
+    "acquired_utc": "2026-11-29",
+    "base_head": "dae519b0f0bb151b96d8252246e5c4c61414e175",
+    "run_refs": [],
+    "resume_note": "Recette spécifique et audit rédactionnel; aucune publication."
+  },
   "last_handoff": {
     "actor": "interactive_assistant",
     "intervention_id": "INT-APP-V3-CLOSURE-0002",

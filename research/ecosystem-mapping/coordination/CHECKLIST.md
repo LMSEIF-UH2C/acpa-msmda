@@ -315,3 +315,7 @@ Les deux jobs ON/OFF du run 46271252145 ont réussi, y compris régression et na
 
 ## Révision 134 — composition exploratoire
 PR 83, SHA 08594a356d0cbace381a8b9572f54c137aeb0f84. Validation R 46306745685 réussie ; recette web 46306745679 en cours. Tests spécifiques et contraintes à vérifier avant promotion. Aucun changement des portes scientifiques ni publication. Harmonisation éditoriale exhaustive encore ouverte. La formulation à la première personne de la révision 133 rapporte une orientation du porteur, non une décision personnelle du rédacteur du journal.
+
+
+### Révision 135 — réservation INT-APP-V3-CLOSURE-0003
+Recette spécifique de composition et audit rédactionnel. Web 46307356301 et R 46307356266 réussis; recette ON/OFF non attestée. Aucun changement main ni publication.

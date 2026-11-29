@@ -1,10 +1,18 @@
 {
   "schema_version": 1,
-  "revision": 103,
+  "revision": 104,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": null,
+  "lock": {
+    "actor": "interactive_assistant",
+    "intervention_id": "INT-APP-A7-PREP-0002",
+    "task_id": "A7_DUAL_PLAN",
+    "acquired_utc": "2026-11-29T09:42:49.992Z",
+    "base_head": "ba2f8bf98c38cae5cded2a4312b7f2978a72bc80",
+    "run_refs": [],
+    "resume_note": "Plan final à deux versions selon orientation du porteur ; A7 publication reste BLOCKED."
+  },
   "last_handoff": {
     "actor": "interactive_assistant",
     "intervention_id": "INT-APP-A7-PREP-0001",
@@ -377,6 +385,15 @@
         "scope": "Préparation documentaire en lecture seule du candidat, version, droits, licences, diffusion, vérifications de configuration et plan de retour arrière ; aucun merge, tag, release, déploiement, transfert externe ou changement des jalons scientifiques.",
         "evidence": "../DOSSIER_PREPARATION_A7_V01.md",
         "next": "Préparation documentaire livrée ; attendre arbitrage et approbation distincte pour suite."
+      },
+      {
+        "id": "A7_DUAL_PLAN",
+        "status": "IN_PROGRESS",
+        "deps": [
+          "A6",
+          "A7_PREP"
+        ],
+        "scope": "Formaliser le plan final de coexistence v0.2.0 et v0.3.0, à la demande du porteur ; documentation seulement, aucune publication ni modification applicative."
       }
     ],
     "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",

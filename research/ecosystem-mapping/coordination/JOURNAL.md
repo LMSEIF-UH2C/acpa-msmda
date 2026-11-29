@@ -168,3 +168,5 @@
 | 2026-11-29 | porteur / interactive_assistant | INT-APP-A7-PREP-0001 | Acceptation explicite A6 et réservation préparation A7 | J’accepte officiellement la recette A6 du candidat expérimental ACPA/MSMDA dans le périmètre documenté, avec les limites identifiées. Préparer A7 sans publier. | A6 TECH_VERIFIED ; A7 BLOCKED | Préparer le dossier sans publier |
 
 | 2026-11-29 | interactive_assistant | INT-APP-A7-PREP-0001 | Dossier de préparation A7 et libération | A6 TECH_VERIFIED, A7_PREP TECH_VERIFIED documentaire, A7 BLOCKED | [Dossier](../DOSSIER_PREPARATION_A7_V01.md) | Arbitrage du porteur, aucune publication |
+
+| 2026-11-29 | interactive_assistant | INT-APP-A7-PREP-0002 | Réservation documentaire | A6 acceptée ; A7_PREP vérifiée ; demande du porteur : conserver deux versions | Plan final | Aucun déploiement |

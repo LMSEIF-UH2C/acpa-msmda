@@ -112,6 +112,18 @@ def render_decision(path, lang):
                                    "لم يتم تقييم التغطية: يجب إثبات الأدلة السياقية والهوية وتطابق الوظائف.",
                                    "Coverage not assessed: contextual evidence, identity and function mapping remain to be established."))
                     st.write(msg("Besoins restant à documenter","الحاجات التي تتطلب توثيقا","Needs still to document")+": "+", ".join(fn(x) for x in result["required"]))
+                    if not unsupported:
+                        from .exploratory_composition import explore
+                        options = explore(required, optional, offline, int(budget), int(devices), request)
+                        st.subheader(msg("Pistes de composition à vérifier","مسارات تركيب للتحقق","Composition leads to verify"))
+                        st.caption(msg("Correspondances heuristiques, pas une couverture validée. Vérifiez coûts, compatibilité et confidentialité.","مطابقات استكشافية وليست تغطية مثبتة. تحقق من التكلفة والتوافق والخصوصية.","Heuristic matches, not validated coverage. Check costs, compatibility and privacy."))
+                        for option in options:
+                            st.write(fn(option["function"]))
+                            for tool in option["tools"]:
+                                st.write(tool["name"])
+                                st.link_button(msg("Source officielle","المصدر الرسمي","Official source"), tool["source_url"])
+                            if not option["tools"]:
+                                st.caption(msg("Aucune piste identifiée pour ce besoin.","لم يتم تحديد مسار لهذه الحاجة.","No lead identified for this need."))
                     if unsupported:
                         st.info(msg("Contrainte non modélisée : aucune sélection possible.","قيد غير ممثل: لا يمكن الاختيار.","Unmodelled constraint: no selection possible."))
     with st.expander(msg("Explorer un exemple fictif — relais","استكشاف مثال افتراضي — التتابع","Explore a fictional example — relay")):

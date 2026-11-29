@@ -34,3 +34,6 @@ Ouvrir http://127.0.0.1:8510 (stable) et http://127.0.0.1:8511 (candidat) dans d
 - Pour chaque essai : PASS / FAIL / NON TESTÉ, captures et logs dans evidence, anomalie et action. Vérifier au moins le navigateur physique utilisé le jour J.
 
 Secours : conserver hors ligne les [preuves F3](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46251538375) et [F6](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46253226446), les captures propres du poste et les exports fictifs ; ne pas confondre ceux-ci avec les données de thèse. Le kit est un support local, pas une publication. Validation physique à réaliser par le porteur.
+
+## Recette technique du kit (rev118)
+Trois jobs CI réussis (Windows AMD64, macOS arm64, Ubuntu x86_64), deux instances chacun ; [workflow](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46255576602). Archives de preuve contrôlées. Le réseau n'a pas été physiquement coupé lors des smoke tests ; la réception physique décrite ci-dessus reste obligatoire. Préparer sur le même poste et ne pas changer les versions épinglées.

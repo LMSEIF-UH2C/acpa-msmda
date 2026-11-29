@@ -261,3 +261,6 @@ Rev115 : F6 TECH_VERIFIED dans le périmètre testé, run 46253226446/job 141315
 
 ## Révision 116
 F7_KIT réservé : préparation du kit local ; F7_PHYSICAL WAIT_HUMAN ; aucune publication.
+
+## Révision 117
+Rev117 : kit F7 créé sur branche recherche uniquement, commit 9fa74dca0e3b1366c541754ec4dec3fea58cbe4f : f7/launch_f7.py, f7/README.md, workflow research-f7-local-kit.yml. Deux clones épinglés, Python 3.12, wheelhouses binaires séparées par plateforme, installation --no-index --no-cache-dir, manifeste SHA256 local des exigences/roues/registre et pip freeze, contrôle du code suivi, ports localhost 8510/8511, avis séparés, registre candidat hors code, revue interne OFF, télémétrie Streamlit désactivée, démarrage sans téléchargement prévu, contrôle santé et arrêt des deux processus. Kit non autonome : Python/Git préinstallés, réseau lors de préparation ; compatibilité des roues et fonctionnement physique restent à éprouver. Workflow F7 46255576602 en cours sur Ubuntu/Windows/macOS ; quatre workflows généraux du même commit 46255580337,46255580406,46255580345,46255580314 en attente lors du relevé. Ne pas confondre contrôle santé CI et recette physique sans Internet. Aucun succès anticipé, aucune modification stable/candidat, aucune publication, verrou conservé jusqu'à exploitation des preuves.

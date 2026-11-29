@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 116,
+  "revision": 117,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
@@ -10,8 +10,14 @@
     "task_id": "F7_KIT",
     "acquired_utc": "2026-11-29",
     "base_head": "a36a6498ad1ef864f7d6ee10b8900f0fffd05cfe",
-    "run_refs": [],
-    "resume_note": "Kit local reproductible, deux SHA figés, téléchargement préalable, installations hors réseau à partir des roues, contrôle et lancement ; pas de modification applicative ni publication."
+    "run_refs": [
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46255576602",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46255580337",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46255580406",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46255580345",
+      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46255580314"
+    ],
+    "resume_note": "Rev117 : kit F7 créé sur branche recherche uniquement, commit 9fa74dca0e3b1366c541754ec4dec3fea58cbe4f : f7/launch_f7.py, f7/README.md, workflow research-f7-local-kit.yml. Deux clones épinglés, Python 3.12, wheelhouses binaires séparées par plateforme, installation --no-index --no-cache-dir, manifeste SHA256 local des exigences/roues/registre et pip freeze, contrôle du code suivi, ports localhost 8510/8511, avis séparés, registre candidat hors code, revue interne OFF, télémétrie Streamlit désactivée, démarrage sans téléchargement prévu, contrôle santé et arrêt des deux processus. Kit non autonome : Python/Git préinstallés, réseau lors de préparation ; compatibilité des roues et fonctionnement physique restent à éprouver. Workflow F7 46255576602 en cours sur Ubuntu/Windows/macOS ; quatre workflows généraux du même commit 46255580337,46255580406,46255580345,46255580314 en attente lors du relevé. Ne pas confondre contrôle santé CI et recette physique sans Internet. Aucun succès anticipé, aucune modification stable/candidat, aucune publication, verrou conservé jusqu'à exploitation des preuves."
   },
   "last_handoff": {
     "actor": "interactive_assistant",
@@ -448,7 +454,8 @@
           "F6_F7_PREP"
         ],
         "scope": "Kit local reproductible sans mutation des plateformes ; essai physique séparé.",
-        "next": "Inspecter F3 et dépendances, construire kit et vérifier tests."
+        "next": "Vérifier les trois jobs, logs et artefacts, corriger tout échec sans modifier les deux plateformes ; essai F7_PHYSICAL distinct.",
+        "evidence": "../f7/README.md ; ../f7/launch_f7.py ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46255576602"
       }
     ],
     "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",

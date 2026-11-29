@@ -44,8 +44,15 @@ with sync_playwright() as p:
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 assert page.locator(".st-key-hero").evaluate("(el)=>getComputedStyle(el).getPropertyValue('--hero-accent').trim()") == "#173B80"
                 expect(page.get_by_text({"fr":"Analyser mes besoins","en":"Analyse my needs","ar":"تحليل حاجاتي"}[lang],exact=True)).to_be_visible()
+                expect(page.locator("textarea").first).to_be_visible()
+                expect(page.locator("iframe[title*=acpa_voice]").first).to_be_visible()
                 if lang == "fr":
-                    page.get_by_text("Analyser mes besoins",exact=True).click()
+                    page.locator(".st-key-explore_combine_active").wait_for()
+                    page.get_by_role("button",name="Analyser ma situation",exact=True).click()
+                    expect(page.get_by_text("Précisez le budget, les appareils et la connexion.",exact=True)).to_be_visible(timeout=60000)
+                    page.get_by_role("textbox",name="Activité, objectif et contraintes").fill("Relais, 35 élèves, démontrer, chronométrer et donner un feedback, un seul smartphone, sans Internet et sans budget.")
+                    page.get_by_role("button",name="Préparer mes besoins",exact=True).click()
+                    expect(page.get_by_text("Fonctions repérées — à confirmer",exact=False)).to_be_visible(timeout=60000)
                     page.get_by_role("button",name="Analyser ma situation",exact=True).click()
                     expect(page.get_by_text("Aucune recommandation opérationnelle",exact=True)).to_be_visible(timeout=60000)
                     expect(page.get_by_text("Propositions reliées aux observations",exact=False)).to_have_count(0)

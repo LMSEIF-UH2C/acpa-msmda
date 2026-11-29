@@ -1,30 +1,15 @@
 {
   "schema_version": 1,
-  "revision": 80,
+  "revision": 81,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": {
-    "actor": "interactive_assistant",
-    "intervention_id": "INT-APP-A6-0021",
-    "task_id": "A6",
-    "acquired_utc": "2026-11-28T22:13:22.906Z",
-    "base_head": "cd32c250b3c24f6106d53e0e2a292162c740fdc9",
-    "run_refs": [
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46203807879",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46203807855",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46203808224",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46203807850",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46203804751",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46203804645"
-    ],
-    "resume_note": "A6 : SHA aa5104ad, 6/6 workflows terminaux success. Run candidat 46200389487 : 642/642 tests (321 par Python3.12/3.14), 36/36 dual-entry, 36/36 panneau interne, 12/12 contrôles SHA registre/dossiers (1+5 par environnement), exact freeze 50/50 audit et 0 avis connu par environnement. Archives 15285269345 et 15284654079 téléchargées; SHA256 locaux concordants d9bd091b68e26dc8615e2c27d55f21a59955ebb0a1d7f6eeb71b95f9bea1b0cf et 2f7b20fc0d1279c269058416ac631e634dfb5a6c78d40d15e5733a338dcdf171, CRC OK, freeze SHA 7a9f9f743eca3eea825f90398b405393e53538448518e64638c147e0c460a939 identique; comparaison indépendante 50 noms normalisés/versions exactement, aucun ignoré/avis, 18/18 résultats panneau par archive. Baseline panneau 18/18 + 5 empreintes (46200389470), recette modules 17/17 (46200393972). RET-023 et RET-024 CLOS au périmètre recette, pas preuve exhaustive ni résolution d'un défaut moteur. Adoption contrôlée autorisée par porteur : commit 4baba2ad3bc8d8ef273fc7938fa36a009f028d69 modifie requirements.txt (Pillow13.0.0, Streamlit1.67.0, sept pins additionnels; autres 41 versions inchangées) et deux workflows sécurité pour tester les requirements réellement adoptés, sans duplication de pins; 50 lignes relues. Retest post-intégration lancé, exact freeze et couverture exigés. SEC-04 : adoption effectuée, clôture après résultats post-intégration; pas de certification ni absence future de CVE. Main/base stable b4727bf9 inchangée, aucun changement moteur, aucune publication/admission réelle. A6 reste ouverte pour rendu réel Lab, isolation navigateur et autres domaines sécurité."
-  },
+  "lock": null,
   "last_handoff": {
     "actor": "interactive_assistant",
-    "intervention_id": "INT-APP-A6-0020",
-    "completed": "2026-11-28",
-    "summary": "A6 autorisée par porteur, réservation INT-APP-A6-0020, premier passage statique ciblé au SHA 3b00f41168b7f227f0d9aec11b0faab6dcc6df30. Inventaire arbre non tronqué, aucun nom de secret correspondant aux motifs ciblés (pas scan historique/contenu); protections imports XLSX/JSON/photos observées, typage export XLSX, validation codes CSV; risques conditionnels accès panneau, hygiène secrets, avis anonymes par session influençant classement historique (bonus ±6 avant saturation, aucun effet empirique ni attaque prouvée), clé de confirmation contexte à vérifier. Matrice 12 domaines dans AUDIT_APPLICATION_A6_V01.md. Aucun test actif/scan CVE, aucun correctif, aucune publication, admission réelle 0. Bloc borné achevé, verrou libéré, A6 READY pour contrôles locaux et scans; A7 BLOCKED. Aucun changement des jalons scientifiques.",
+    "intervention_id": "INT-APP-A6-0021",
+    "completed": "2026-11-28T23:59:46Z",
+    "summary": "A6 — post-intégration, 28/11/2026 23:59 UTC : commit applicatif 4baba2ad3bc8d8ef273fc7938fa36a009f028d69, six workflows terminaux success (46203807855, 46203807879, 46203808224, 46203807850, 46203804751, 46203804645). Run 46203804751 : journaux des deux jobs relus, 321/321 tests par environnement Python 3.12 et 3.14 (642/642 exécutions, ne pas additionner à la CI redondante), 18/18 dual-entry et 18/18 panneau par environnement (72/72 parcours), 6/6 contrôles décisionnels inclus par environnement, 6/6 SHA des registres et configurations par environnement, exact audit 50/50 sans avis connu par environnement. Artefacts 15286903481 (3.14; SHA256 déclaré 10533be6532743c578e43684524e5926cb9e9fe672c6ad68b55578162221f004) et 15286518215 (3.12; SHA256 déclaré 665022ccb3d3f01852c7f3dca6754fb81356f881072f467a287f56dec46ef5d4), métadonnées concordantes aux logs; ZIP non téléchargés, CRC et SHA locaux non recalculés dans cette intervention. Tests ACPA : 321/321 sur chaque Python; validation R indépendante 29/29. Run 46203804645 : pip-audit 2.10.1 50/50 déclarés, zéro avis connu, Gitleaks 8.30.1 zéro correspondance sur 88 refs et 767 commits accessibles (non shallow), hors refs supprimées et stockage externe, faux négatifs possibles. Deux AppTest isolent activité/effectif uniquement; déduplication par session observée sur deux dictionnaires synthétiques, agrégat 2; ni deux clients réels ni impact empirique des votes sur classement démontrés. SEC-04 : remédiation dépendances CLOS au périmètre audité et retest post-intégration; examen des permissions/actions CI et sécurité OS/runtime non couvert. RET-022 reste clos uniquement pour assertions AppTest; rendu visuel réel à éprouver. A6 READY pour prochain bloc borné (rendu Lab, deux contextes navigateur indépendants, intégrité décisionnelle SEC-08/08b); A7 BLOCKED, aucun changement main/moteur/catalogue, aucune admission réelle ni publication. Verrou libéré après contrôle terminal; jalons scientifiques inchangés.",
     "next_task": null,
     "next_application_task": "A6",
     "evidence": "../AUDIT_APPLICATION_A6_V01.md"
@@ -354,17 +339,17 @@
       },
       {
         "id": "A6",
-        "status": "IN_PROGRESS",
+        "status": "READY",
         "deps": [
           "A5"
         ],
         "scope": "Recette interne documentée, contrôles techniques et pédagogiques sur preuves, acceptation explicite du porteur; pas de panel expert supplémentaire obligatoire pour la version expérimentale.",
         "security_preparation": {
-          "status": "ADOPTED_PINNED_DEPENDENCIES_POST_INTEGRATION_PENDING",
+          "status": "ADOPTED_DEPENDENCIES_VERIFIED_BOUNDED",
           "evidence": "../AUDIT_APPLICATION_A6_V01.md",
-          "scope": "12 domains initial matrix, targeted static checks only; no certification"
+          "scope": "SEC-04 remédiation dépendances vérifiée sur deux environnements; permissions/actions CI et OS/runtime restent hors périmètre. A6 ouverte."
         },
-        "next": "Verify post-integration CI (actual adopted requirements, exact 50-package scan, full regression, browser, mobile, focused tests). Then close SEC-04 bounded, execute Lab real browser rendering and two-browser session isolation, continue remaining A6 controls; no publication or real admission.",
+        "next": "Recette locale sur navigateur réel : rendu Lab et comparaison valeurs/axes/unités avec résultats de référence, deux contextes indépendants sur un même serveur (mesures, journal, exports), intégrité décisionnelle et confirmation liée au contexte; poursuivre permissions/actions CI et autres domaines A6. Pas de production.",
         "evidence": "../AUDIT_APPLICATION_A6_V01.md"
       },
       {
@@ -378,7 +363,7 @@
     ],
     "integration_commit": "4baba2ad3bc8d8ef273fc7938fa36a009f028d69",
     "pr": 82,
-    "regression_status": "PENDING_A6_ADOPTED_DEPENDENCIES_VERIFICATION",
+    "regression_status": "SUCCESS_6_OF_6_POST_INTEGRATION",
     "next_task": "A6",
     "dual_entry": {
       "stable": "v0.2.0 baseline, default",

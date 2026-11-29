@@ -122,3 +122,5 @@
 | 2026-11-28 | interactive_assistant | INT-APP-A6-0021 | Retest tactile et journal | candidat 34/36 panneau, baseline panneau 18/18, mobile 15/17; corrections scripts | [AUDIT_A6_CANDIDATE_DEPENDENCIES_V01.json](../AUDIT_A6_CANDIDATE_DEPENDENCIES_V01.json) | Vérifier CI |
 
 | 2026-11-28 | interactive_assistant | INT-APP-A6-0021 | Adoption dépendances vérifiées | 6/6 CI, 642/642, 72/72 navigateur, 17/17 modules; adoption expérimentale 50 pins | [AUDIT_A6_CANDIDATE_DEPENDENCIES_V01.json](../AUDIT_A6_CANDIDATE_DEPENDENCIES_V01.json) | Vérifier post-intégration |
+
+| 2026-11-28 23:59 UTC | interactive_assistant | INT-APP-A6-0021 | Post-intégration et libération | 6/6 CI, 642/642 tests, 72/72 navigateur, R 29/29, 50/50 audit par environnement sans avis, 12/12 empreintes; ZIP non réinspectés; remédiation SEC-04 bornée, A6 READY | [Run](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46203804751) | Rendu réel Lab, isolation navigateur et intégrité décisionnelle |

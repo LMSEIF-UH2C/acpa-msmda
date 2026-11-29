@@ -1,10 +1,18 @@
 {
   "schema_version": 1,
-  "revision": 105,
+  "revision": 106,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": null,
+  "lock": {
+    "actor": "interactive_assistant",
+    "intervention_id": "INT-APP-A7-F12-0001",
+    "task_id": "F1_F2",
+    "acquired_utc": "2026-11-29T09:48:48.160Z",
+    "base_head": "f0410891ea9cfa6fe70a17bd473021ea0e113acd",
+    "run_refs": [],
+    "resume_note": "F1/F2 autorisés explicitement. Vérification non mutante des références et du manuscrit ; pas de déploiement."
+  },
   "last_handoff": {
     "actor": "interactive_assistant",
     "intervention_id": "INT-APP-A7-PREP-0002",
@@ -388,6 +396,14 @@
         "scope": "Formaliser le plan final de coexistence v0.2.0 et v0.3.0, à la demande du porteur ; documentation seulement, aucune publication ni modification applicative.",
         "evidence": "../PLAN_ACTION_FINAL_DEUX_VERSIONS_V01.md",
         "next": "F1/F2 inventaire et matrice scientifique à partir du manuscrit, à lancer sur instruction du porteur."
+      },
+      {
+        "id": "F1_F2",
+        "status": "IN_PROGRESS",
+        "deps": [
+          "A7_DUAL_PLAN"
+        ],
+        "scope": "Inventaire des références stables et candidates et matrice d'ancrage scientifique, lecture seule, sans publication."
       }
     ],
     "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",

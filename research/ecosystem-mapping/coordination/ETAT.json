@@ -1,32 +1,18 @@
 {
   "schema_version": 1,
-  "revision": 110,
+  "revision": 111,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": {
-    "actor": "interactive_assistant",
-    "intervention_id": "INT-APP-A7-F12-0002",
-    "task_id": "F1_F2",
-    "acquired_utc": "2026-11-29T10:11:04.041Z",
-    "base_head": "838d2be1684e4d968a71ffe4eb7bb442d1326760",
-    "run_refs": [
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46251542151",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46251542197",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46251542324",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46251542176",
-      "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46251538375"
-    ],
-    "resume_note": "Rev110 : workflow F3 dual-version local preparation déclenché sur SHA recherche 5d45fd02a83f286c5665d9a54941bc0f8fc5d910, run 46251538375. Quatre workflows généraux de PR recherche également déclenchés (ne pas les assimiler à des tests du candidat applicatif). Statuts observés : Tests ACPA MSMDA 46251542151 in_progress; Mobile navigation REC-Y002 46251542197 in_progress; Public web demo 46251542324 in_progress; Independent R validation 46251542176 in_progress; F3 dual-version local preparation 46251538375 in_progress. F3 non validée avant contrôle des preuves ; verrou conservé et références enregistrées. F1 partielle, F2 ancrage V191 documenté. Aucune publication ni modification de main ou de la branche candidate."
-  },
+  "lock": null,
   "last_handoff": {
     "actor": "interactive_assistant",
-    "intervention_id": "INT-APP-A7-F12-0001",
-    "completed": "2026-11-29T09:52:13.357Z",
-    "summary": "Rev107 F1/F2 partiels : trois SHA résolus par GitHub, tag v0.2.0 f489c91c distinct de main b4727bf9 (7 commits, cinq fichiers), candidat A6 09420373 inchangé. DOI v0.2.0 indiqué CFF main, accès direct DOI et release non abouti ; archive et service effectif non vérifiés. V191 finale introuvable dans recherches ; V156 du 23/10 retrouvée et passages E5/E6 lus, matrice provisoire de 10 correspondances, limites explicites (ALT-PE automatisé non attesté, pas de reproduction des essais par grappes, aucune configuration réelle admise). Les deux essais sont distincts, aucune comparaison directe E5/E6 ni effet propre des composantes. F1_F2 READY pour compléter preuves manquantes ; dossier préservé, A6 TECH_VERIFIED et A7 BLOCKED inchangés. Pas de modification application, publication ou transfert manuscrit. Verrou libéré.",
+    "intervention_id": "INT-APP-A7-F12-0002",
+    "completed": "2026-11-29T10:32:27.717Z",
+    "summary": "Rev111 : règle explicite du porteur de préservation intégrale des acquis et réconciliation dans le rapport évolutif uniquement, filiation cumulative E1–E6 documentée, distinction acquisitions/propositions et garde de non-régression. F3 run 46251538375 job 141310641301 success : 12/12 parcours (deux versions × Chromium/WebKit × FR/EN/AR), les deux SHA exacts checkout détaché, pip check OK chaque environnement, stable sans route expérimentale, candidat avec 34 pistes documentaires et sans panneau interne selon assertions, empreinte registre inchangée et diff Git propre. Archive 15306281952 réellement téléchargée : 957022 octets, SHA256 e34a51e565f3c8fbc70d897939219fd600eceb9a2ca8fc30574b0d1d46c76584 concordant, CRC OK, 24 fichiers, JSON 12 PASS distincts et 12 PNG 390×844 ouverts pour dimensions, deux SHA et empreintes requirements concordants dans artefact ; intégrité registre attestée par log, registre lui-même non inclus. Les quatre workflows généraux de recherche 46251542151,46251542197,46251542324,46251542176 terminaux success ; ne pas attribuer à candidat. F3 TECH_VERIFIED borné à démarrage/coexistence locale et parcours ciblés, non démonstration complète d'isolation des données, ni poste physique/hors Internet ni hébergement. F2 ancrage V191 vérifié documentaire ; F1 partielle, archive Zenodo et révision hébergée non vérifiées. Relecture V191 confirme p.160–161 et 174–175 et 194 ; table des matières présente des numéros différents des folios effectifs : référencer les folios constatés et intitulés de sections, pas la table seule. Main, tag et candidat re-vérifiés intacts. Aucun code applicatif, moteur, catalogue, fonctions, déploiement ni publication modifiés. F1_F2 READY (reliquat F1), A6 TECH_VERIFIED, A7 BLOCKED ; verrou libéré.",
     "next_task": null,
     "next_application_task": "F1_F2",
-    "evidence": "../INVENTAIRE_PRESERVATION_VERSIONS_F1_V01.md ; ../MATRICE_ANCRAGE_ETUDES_5_6_V01.md"
+    "evidence": "../RAPPORT_SCIENTIFIQUE_EVOLUTIF.md ; ../PREPARATION_F3_DEUX_INSTANCES_V01.md"
   },
   "priority_queue": [],
   "tasks": [
@@ -405,13 +391,24 @@
       },
       {
         "id": "F1_F2",
-        "status": "IN_PROGRESS",
+        "status": "READY",
         "deps": [
           "A7_DUAL_PLAN"
         ],
         "scope": "Inventaire des références stables et candidates et matrice d'ancrage scientifique, lecture seule, sans publication.",
         "evidence": "../MATRICE_ANCRAGE_ETUDES_5_6_V01.md",
-        "next": "Contrôler les runs terminaux F3 et les preuves ; F1 reste partielle, F2 ancrage V191 documenté."
+        "next": "F1 : confirmer archive Zenodo et référence hébergée autorisée en lecture seule. F2 ancrage documentaire V191 acquis ; logique scientifique dans rapport maître."
+      },
+      {
+        "id": "F3",
+        "status": "TECH_VERIFIED",
+        "deps": [
+          "A6",
+          "A7_DUAL_PLAN"
+        ],
+        "scope": "Coexistence locale de deux SHA épinglés, recette de navigation bornée (12 parcours).",
+        "evidence": "../PREPARATION_F3_DEUX_INSTANCES_V01.md",
+        "next": "F6 non-régression des acquis propres à chaque version ; F7 poste physique/hors Internet. Aucune publication."
       }
     ],
     "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",
@@ -436,7 +433,9 @@
       "v020": "prolongement opérationnel étude 5, référence stable à préserver",
       "v030": "prolongement opérationnel étude 6, candidat expérimental distinct",
       "evidence": "../PLAN_ACTION_FINAL_DEUX_VERSIONS_V01.md",
-      "scientific_mapping": "à vérifier au manuscrit ; aucune attribution automatique de résultats empiriques"
+      "scientific_mapping": "V191 vérifiée pour ancrage documentaire ; filiation cumulative E1–E6 dans RAPPORT_SCIENTIFIQUE_EVOLUTIF.md ; pas de transfert empirique",
+      "preservation_policy": "Aucun abandon des acquis fonctionnels de chaque plateforme. Réconciliation scientifique documentaire, non restriction ou refonte applicative. Extensions seulement après autorisation et tests de non-régression.",
+      "policy_revision": 111
     }
   },
   "documentation_policy": {

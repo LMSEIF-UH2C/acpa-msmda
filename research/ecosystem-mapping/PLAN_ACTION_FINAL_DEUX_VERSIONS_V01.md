@@ -40,3 +40,6 @@ Rev107 F1/F2 partiels : trois SHA résolus par GitHub, tag v0.2.0 f489c91c disti
 
 ## Révision 109
 Rev109 : V191 finale retrouvée et passages E5/E6 lus, pagination imprimée 160–166,171–176,194,197 ; matrice F2 réconciliée (limite E6 non-ajustement intraclasse). F1 DOI/Zenodo inaccessible à nouveau ; référence hébergée et concordance archive non attestées, conserver trois SHA, F1 partielle. F3 scripts et workflow sur branche recherche seulement, deux clones détachés et venv distincts, ports loopback, stable OFF, candidat ON local uniquement, revue interne OFF, registre/avis isolés, 12 parcours prévus. Aucun résultat anticipé ni publication. Verrou conservé.
+
+## Clarification contraignante rev111
+Les deux plateformes conservent tous leurs acquis respectifs ; les correspondances E5/E6 sont des orientations dominantes, non des spécifications de réduction. Voir RAPPORT_SCIENTIFIQUE_EVOLUTIF.md, arbitrage rev111. F3 TECH_VERIFIED borné, F1 partielle, F2 ancrage documentaire vérifié. F4 reste proposition, pas acquis. F6 contrôle les acquis propres à chaque version, pas une mise à niveau forcée. A7/F8 BLOCKED.

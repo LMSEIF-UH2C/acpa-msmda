@@ -38,3 +38,5 @@ Manuscrit final V191 retrouvé dans l'espace privé du porteur et lu localement 
 
 F2 : ancrage conceptuel vérifié sur V191 ; aucune attribution de résultats empiriques aux versions, aucune comparaison directe E5/E6, aucune validation réelle d'une configuration. Vérification des articles et annexes à poursuivre si nécessaire pour diffusion scientifique. Aucun jalon confirmatoire modifié.
 
+## Clarification rev111
+La matrice décrit la filiation scientifique ; elle ne justifie aucun retrait fonctionnel. Le rapport maître porte la logique cumulative E1–E6 et les contributions ultérieures. Références aux folios effectifs V191 plutôt qu'aux numéros divergents de la table des matières.

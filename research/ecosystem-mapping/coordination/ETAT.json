@@ -1,10 +1,18 @@
 {
   "schema_version": 1,
-  "revision": 111,
+  "revision": 112,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": null,
+  "lock": {
+    "actor": "interactive_assistant",
+    "intervention_id": "INT-APP-A7-F67-0001",
+    "task_id": "F6_F7_PREP",
+    "acquired_utc": "2026-11-29T10:34:11.481Z",
+    "base_head": "e8eeb63cf3d7c09c805cd56d17c46e0464fe216d",
+    "run_refs": [],
+    "resume_note": "Préserver tous acquis ; logique scientifique exclusivement rapport maître ; F1 reliquat, F6/F7 préparation sans modification applicative."
+  },
   "last_handoff": {
     "actor": "interactive_assistant",
     "intervention_id": "INT-APP-A7-F12-0002",
@@ -409,6 +417,15 @@
         "scope": "Coexistence locale de deux SHA épinglés, recette de navigation bornée (12 parcours).",
         "evidence": "../PREPARATION_F3_DEUX_INSTANCES_V01.md",
         "next": "F6 non-régression des acquis propres à chaque version ; F7 poste physique/hors Internet. Aucune publication."
+      },
+      {
+        "id": "F6_F7_PREP",
+        "status": "IN_PROGRESS",
+        "deps": [
+          "F3",
+          "A6"
+        ],
+        "scope": "Inventaire des acquis propres aux deux SHA, recette comparative non mutante et dossier de démonstration locale ; reliquat F1 traité si accessible, sans publication."
       }
     ],
     "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",

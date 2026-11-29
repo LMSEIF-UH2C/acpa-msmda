@@ -1,10 +1,18 @@
 {
   "schema_version": 1,
-  "revision": 123,
+  "revision": 124,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": null,
+  "lock": {
+    "actor": "interactive_assistant",
+    "intervention_id": "INT-APP-V3-UI-0001",
+    "task_id": "ONLINE_V3_UI",
+    "acquired_utc": "2026-11-29",
+    "base_head": "06adfc0572202ce9a9a70a6c63cfa88d983ab8e4",
+    "run_refs": [],
+    "resume_note": "Porteur confirme URL v3 et affichage registre 34/2500, active la technothèque ; accès privé non attesté par capture. Charte validée : entête bleu, version identifiable, cinq cartes distinctes, masquer métriques internes y compris diagnostic, conserver avertissements et fonctions ; travailler sur branche staging dérivée de deploy/v030-preview, recette avant promotion, main et candidat A6 intacts."
+  },
   "last_handoff": {
     "actor": "interactive_assistant",
     "intervention_id": "INT-APP-ONLINE-0001",
@@ -465,6 +473,15 @@
         "scope": "Créer instance séparée Streamlit, OFF initialement, visibilité privée confirmée avant ON ; fournir URL attribuée, aucune release scientifique.",
         "next": "Après création privée et activation contrôlée, vérifier les deux services en ligne, corriger anomalies sans toucher stable.",
         "evidence": "https://github.com/LMSEIF-UH2C/acpa-msmda/blob/deploy/v030-preview/docs/hosted-preview-v030.md"
+      },
+      {
+        "id": "ONLINE_V3_UI",
+        "status": "IN_PROGRESS",
+        "deps": [
+          "ONLINE_V3_PREP"
+        ],
+        "scope": "Restitution enseignant trilingue, identité v3, cinq cartes et couleurs, suppression visuelle des indicateurs internes, aucun changement moteur.",
+        "next": "Implémenter sur staging, tester avant promotion vers branche hébergée."
       }
     ],
     "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",

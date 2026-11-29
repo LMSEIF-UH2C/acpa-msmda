@@ -90,6 +90,14 @@ def render_decision(path, lang):
             devices=st.number_input(msg("Appareils disponibles simultanément","الأجهزة المتاحة في الوقت نفسه","Simultaneously available devices"),min_value=0,max_value=100,value=draft.get("devices"),step=1,key=prefix+"devices")
             connectivity = st.selectbox(msg("Connexion sur le lieu de pratique","الاتصال في مكان الممارسة","Connectivity at the practice site"), ["offline", "online"], index=0 if draft.get("offline") is True else (1 if draft.get("offline") is False else None), format_func=lambda x: msg("Sans Internet","دون إنترنت","No Internet") if x == "offline" else msg("Internet autorisé","الإنترنت مسموح","Internet allowed"), key=prefix+"offline")
             offline = None if connectivity is None else connectivity == "offline"
+            from .exploratory_composition import PLATFORM_FAMILIES
+            platform_labels = {"ios":"iPhone / iPad","android":"Android","windows":"Windows",
+                               "macos":"macOS","linux":"Linux","web":"Web"}
+            platform_choices = [None, *PLATFORM_FAMILIES]
+            platform = st.selectbox(msg("Famille des appareils (facultatif)","نوع الأجهزة (اختياري)","Device family (optional)"),
+                                    platform_choices, index=platform_choices.index(draft.get("platform")) if draft.get("platform") in platform_choices else 0,
+                                    format_func=lambda x: platform_labels[x] if x else msg("Non précisée","غير محدد","Unspecified"),
+                                    key=prefix+"platform")
             unsupported=st.checkbox(msg("Autre contrainte non modélisée","قيد آخر غير ممثل","Other unmodelled constraint"),key=prefix+"unsupported")
             st.caption(msg("Confirmez les besoins et les contraintes avant de lancer l’analyse.","أكد الحاجات والقيود قبل التحليل.","Confirm needs and constraints before analysis."))
             submitted=st.form_submit_button(msg("Analyser ma situation","تحليل وضعيتي","Analyse my situation"))
@@ -101,7 +109,7 @@ def render_decision(path, lang):
                              "اختر حاجة إلزامية واحدة على الأقل دون تكرار اختياري.",
                              "Choose at least one required need without optional overlap."))
             else:
-                ctx.put(S, "combine_draft", {"required":list(required),"optional":list(optional),"budget":budget,"devices":devices,"offline":offline,"unsupported":unsupported})
+                ctx.put(S, "combine_draft", {"required":list(required),"optional":list(optional),"budget":budget,"devices":devices,"offline":offline,"unsupported":unsupported,"platform":platform})
                 try:
                     result=inspect_documentary_register(path,decision_context(required,optional,int(budget),int(devices),offline,unsupported))
                 except (OSError,ValueError,RuntimeError,SQLiteError,KeyError,TypeError):
@@ -109,14 +117,17 @@ def render_decision(path, lang):
                 else:
                     if not unsupported:
                         from .exploratory_composition import explore, compose
-                        options = explore(required, optional, offline, int(budget), int(devices), request, lang=lang)
+                        options = explore(required, optional, offline, int(budget), int(devices), request, lang=lang, platform=platform)
                         st.subheader(msg("Pistes de composition à vérifier","مسارات تركيب للتحقق","Composition leads to verify"))
                         st.caption(msg("Pistes documentaires ou lexicales, non validées en situation. Coût réel par séance, capacité simultanée, plateforme, confidentialité et accessibilité restent à vérifier.","مسارات وثائقية أو لفظية غير مثبتة ميدانياً. يجب التحقق من الكلفة الفعلية وعدد الأجهزة والمنصة والخصوصية وإمكانية الوصول.","Documentary or lexical leads, not validated in practice. Session cost, simultaneous capacity, platform, privacy and accessibility remain to be checked."))
-                        combination = compose(options, required, optional)
+                        combination = compose(options, required, optional, platform=platform)
                         def show_group(group, key):
+                            if group["tools"]:
+                                family = platform_labels.get(group["platform_family"], msg("Non documentée","غير موثق","Undocumented"))
+                                st.caption(msg("Famille de distribution repérée (compatibilité réelle à vérifier)","نوع التوزيع المرصود (يجب التحقق من التوافق الفعلي)","Listed distribution family (verify actual compatibility)") + ": " + family)
                             for tool in group["tools"]:
                                 st.write(tool["name"] + " — " + ", ".join(fn(x) for x in tool["roles"]))
-                                st.caption("; ".join(fn(role) + ": " + (msg("usage documenté","استخدام موثق","documented use") if evidence == "documentary" else msg("indice lexical","مؤشر لفظي","lexical lead")) for role, evidence in tool["role_evidence"].items()))
+                                st.caption("; ".join(fn(role) + ": " + (msg("usage associé dans la documentation","استخدام مرتبط في الوثائق","related use in documentation") if evidence == "documentary" else msg("indice lexical","مؤشر لفظي","lexical lead")) for role, evidence in tool["role_evidence"].items()))
                                 if tool.get("price_label"):
                                     st.caption(msg("Prix affiché par la source (pas le coût de séance)","سعر المصدر وليس كلفة الحصة","Source price, not session cost") + ": " + tool["price_label"])
                                 if tool.get("platforms"):
@@ -138,7 +149,7 @@ def render_decision(path, lang):
                             show_group(combination, "empty")
                         for option in options:
                             st.write(fn(option["function"]))
-                            for tool in option["tools"]:
+                            for tool in option["tools"][:3]:
                                 st.write(tool["name"])
                                 st.link_button(msg("Source documentaire","المصدر الوثائقي","Documentary source"), tool["source_url"], key=f"composition_source_{option['function']}_{tool['id']}")
                             if not option["tools"]:

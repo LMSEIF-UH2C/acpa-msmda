@@ -24,6 +24,28 @@ EXPLICIT = {
             "privacy protection", "protection des données", "الإسعافات الأولية"),
 }
 
+PLATFORM_FAMILIES = ("ios", "android", "windows", "macos", "linux", "web")
+    
+def platform_families(tool):
+    """Distribution/declared platform hints, not verified contextual compatibility."""
+    labels = " ".join(str(p).casefold() for p in tool.get("platforms", []))
+    groups = set()
+    for key, words in {
+        "ios": ("iphone", "ipad", "ios", "ipados"),
+        "android": ("android",), "windows": ("windows",),
+        "macos": ("macos", "mac os", "os x"), "linux": ("linux",),
+        "web": ("web", "browser", "navigateur")
+    }.items():
+        if any(word in labels for word in words):
+            groups.add(key)
+    if not groups and not labels:
+        host = (urlsplit(tool.get("source_url") or "").hostname or "").lower()
+        if host == "apps.apple.com":
+            groups.add("ios")
+        elif host in ("f-droid.org", "play.google.com") or host.endswith(".aptoide.com"):
+            groups.add("android")
+    return groups
+
 def _phrase_hits(text, phrases):
     normalized = " " + " ".join(normalize_text(text).split()) + " "
     return [p for p in phrases if " " + " ".join(normalize_text(p).split()) + " " in normalized]
@@ -51,6 +73,9 @@ def _lead(tool, function, wanted, offline, budget):
     if budget == 0 and paid:
         return None
     documented_terms = {k for term in tool.get("uses", []) for k in keywords_in(term)}
+    # Generic plan/schedule terms buried in store descriptions are insufficient for planning.
+    if function == "F01" and "planification" not in keywords_in(_document(tool)):
+        return None
     explicit_hits = _phrase_hits(_document(tool), EXPLICIT.get(function, ()))
     documented = bool(wanted & documented_terms and tool.get("evidence_status") in VERIFIED)
     if function in EXPLICIT:
@@ -65,8 +90,10 @@ def _lead(tool, function, wanted, offline, budget):
             "session_cost_verified": False, "device_capacity_verified": False}
 
 def explore(required, optional, offline, budget, devices, request="", *, recommender=recommend,
-            loader=load_real_tools, lang="fr"):
+            loader=load_real_tools, lang="fr", platform=None):
     """Per-need search with an activity-aware pass and a general functional fallback."""
+    if platform is not None and platform not in PLATFORM_FAMILIES:
+        raise ValueError("Unknown platform family")
     if budget < 0 or devices < 0:
         raise ValueError("Invalid context")
     activities = sorted(set(keywords_in(request)) & ACTIVITIES)
@@ -103,38 +130,84 @@ def explore(required, optional, offline, budget, devices, request="", *, recomme
                     if lead:
                         key = (lead["evidence"] != "documentary", False, -len(hits), lead["id"])
                         candidates[lead["id"]] = (key, lead)
-        result.append({"function": function, "tools": [v[1] for v in sorted(candidates.values(), key=lambda v: v[0])[:3]]})
+        # Retain at most three candidates per family and per need. A single global
+        # shortlist can erase the only viable iOS/Android alternatives.
+        selected, counts = [], {}
+        for _, lead in sorted(candidates.values(), key=lambda v: v[0]):
+            families = platform_families(lead) or {"unknown"}
+            if platform is not None:
+                families &= {platform}
+            available = [p for p in families if counts.get(p, 0) < 3]
+            if not available:
+                continue
+            selected.append(lead)
+            for p in available:
+                counts[p] = counts.get(p, 0) + 1
+        result.append({"function": function, "tools": selected})
     return result
 
-def compose(rows, required, optional, limit=3):
-    """Rank bounded combinations by required coverage, documented roles, optional needs and size."""
-    pool = {}
+def compose(rows, required, optional, limit=3, platform=None):
+    """Search within one declared distribution family; unknown platform means single-tool only."""
+    if platform is not None and platform not in PLATFORM_FAMILIES:
+        raise ValueError("Unknown platform family")
     required, optional = set(required), set(optional) - set(required)
+    by_family = {}
     for row in rows:
+        counts = {}
         for rank, tool in enumerate(row["tools"]):
-            entry = pool.setdefault(tool["id"], {**tool, "roles": set(), "role_evidence": {}, "ranks": {}})
-            role = row["function"]
-            entry["roles"].add(role)
-            entry["role_evidence"][role] = tool.get("evidence", "lexical")
-            entry["ranks"][role] = rank
-    best = []
-    # Default remains three; allow one extra only to improve required coverage.
-    max_size = min(4 if limit == 3 else limit, len(pool))
-    for size in range(1, max_size + 1):
-        for group in combinations(pool.values(), size):
-            roles = set().union(*(x["roles"] for x in group))
-            documented = {role for x in group for role, evidence in x["role_evidence"].items() if evidence == "documentary"}
-            if size > limit and (not best or len(roles & required) <= -best[0][0][0]):
-                continue
-            key = (-len(roles & required), -len(documented & required), -len(roles & optional),
-                   size, sum(min(x["ranks"].values()) for x in group), tuple(sorted(x["id"] for x in group)))
-            best.append((key, group, roles))
-            best.sort(key=lambda x: x[0])
-            del best[3:]
-    def pack(group, roles):
+            for family in sorted(platform_families(tool) or {"unknown"}):
+                if platform is not None and platform != family:
+                    continue
+                if counts.get(family, 0) >= 3:
+                    continue
+                counts[family] = counts.get(family, 0) + 1
+                pool = by_family.setdefault(family, {})
+                entry = pool.setdefault(tool["id"], {**tool, "roles": set(), "role_evidence": {}, "ranks": {}})
+                role = row["function"]
+                entry["roles"].add(role)
+                entry["role_evidence"][role] = tool.get("evidence", "lexical")
+                entry["ranks"][role] = rank
+    best_all = []
+    for family, pool in by_family.items():
+        best = []
+        max_size = min(1 if family == "unknown" else (4 if limit == 3 else limit), len(pool))
+        for size in range(1, max_size + 1):
+            if size > limit and best and -best[0][0][0] == len(required):
+                break
+            for group in combinations(pool.values(), size):
+                # Do not propose the same named technology twice; not an identity merge.
+                if len({normalize_text(x["name"]) for x in group}) != size:
+                    continue
+                roles = set().union(*(x["roles"] for x in group))
+                if not roles & required:
+                    continue
+                documented = {role for x in group for role, evidence in x["role_evidence"].items() if evidence == "documentary"}
+                if size > limit and (not best or len(roles & required) <= -best[0][0][0]):
+                    continue
+                key = (-len(roles & required), family == "unknown", -len(documented & required),
+                       -len(roles & optional), size, sum(min(x["ranks"].values()) for x in group),
+                       tuple(sorted(x["id"] for x in group)))
+                best.append((key, group, roles, family))
+                best.sort(key=lambda x: x[0])
+                del best[3:]
+        best_all.extend(best)
+    def pack(group, roles, family):
         return {"tools": [{**{k:v for k,v in x.items() if k not in ("roles","ranks")},
                             "roles": sorted(x["roles"])} for x in group],
+                "platform_family": family, "platform_compatibility_verified": False,
                 "missing": sorted(required - roles), "missing_optional": sorted(optional - roles)}
-    if not best:
-        return {**pack([], set()), "alternatives": []}
-    return {**pack(best[0][1], best[0][2]), "alternatives": [pack(x[1], x[2]) for x in best[1:]]}
+    if not best_all:
+        return {**pack([], set(), platform or "unknown"), "alternatives": []}
+    best_all.sort(key=lambda x: x[0])
+    unique, seen = [], set()
+    for _, group, roles, family in best_all:
+        ids = tuple(sorted(x["id"] for x in group))
+        if ids in seen:
+            continue
+        seen.add(ids)
+        unique.append(pack(group, roles, family))
+    first = unique[0]
+    # Prefer an alternative from a different distribution family if it covers
+    # as many required needs, otherwise keep the better coverage.
+    remaining = sorted(unique[1:], key=lambda x: (len(x["missing"]), x["platform_family"] == first["platform_family"]))
+    return {**first, "alternatives": remaining[:2]}

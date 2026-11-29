@@ -54,6 +54,10 @@ class CompositionRegression(unittest.TestCase):
             self.assertFalse(result["missing"], rows)
             self.assertTrue(all(not t["session_cost_verified"] for t in result["tools"]))
             self.assertEqual(len({t["id"] for t in result["tools"]}), len(result["tools"]))
+            from acpa_msmda.exploratory_composition import platform_families
+            for group in [result, *result["alternatives"]]:
+                if len(group["tools"]) > 1:
+                    self.assertTrue(all(group["platform_family"] in platform_families(t) for t in group["tools"]))
         for offline, budget, devices in ((True, 0, 1), (False, 50, 1), (False, 0, 0)):
             result = compose(explore(required, optional, offline, budget, devices), required, optional)
             print("COMPOSITION_CONSTRAINTS", offline, budget, devices, json.dumps(result, ensure_ascii=False))
@@ -76,8 +80,35 @@ class CompositionRegression(unittest.TestCase):
     def test_fourth_tool_only_for_missing_required_role(self):
         from acpa_msmda.exploratory_composition import compose
         roles = ["F01","F02","F03","F04"]
-        rows = [{"function":role,"tools":[{"id":role,"name":role}]} for role in roles]
+        rows = [{"function":role,"tools":[{"id":role,"name":role,"platforms":["Android"]}]} for role in roles]
         result = compose(rows, roles, [])
         self.assertEqual(len(result["tools"]), 4)
         self.assertEqual(result["missing"], [])
         self.assertEqual(len(compose(rows, roles[:3], roles[3:])["tools"]), 3)
+
+    def test_platform_filter_and_mixed_group_refusal(self):
+        from acpa_msmda.exploratory_composition import compose
+        ios = {"id":"i","name":"I","platforms":["iPhone"]}
+        android = {"id":"a","name":"A","platforms":["Android"]}
+        rows = [{"function":"F03","tools":[ios]}, {"function":"F05","tools":[android]}]
+        result = compose(rows, ["F03","F05"], [])
+        self.assertEqual(len(result["tools"]), 1)
+        self.assertEqual(len(result["missing"]), 1)
+        selected = compose(rows, ["F03","F05"], [], platform="ios")
+        self.assertEqual([t["id"] for t in selected["tools"]], ["i"])
+        self.assertEqual(selected["missing"], ["F05"])
+        self.assertFalse(selected["platform_compatibility_verified"])
+
+    def test_real_ios_android_single_device(self):
+        import json
+        from acpa_msmda.exploratory_composition import compose, platform_families
+        required, optional = ["F03","F05","F10"], ["F06","F04","F02","F01"]
+        for platform in ("ios","android"):
+            for offline in (False, True):
+                rows = explore(required, optional, offline, 0, 1, platform=platform)
+                result = compose(rows, required, optional, platform=platform)
+                print("COMPOSITION_PLATFORM", platform, offline, json.dumps(result, ensure_ascii=False))
+                self.assertTrue(all(platform in platform_families(t) for t in result["tools"]))
+                self.assertFalse(result["platform_compatibility_verified"])
+                if offline:
+                    self.assertTrue(all(t["offline_announced"] for t in result["tools"]))

@@ -290,3 +290,7 @@ Le profil local v3, ajouté au SHA de coordination d4aabfac844ecbefc50dd857aa73c
 
 ## Rev144 — dernière correction bornée Combiner
 30/11/2026 — INT-APP-V3-COST-FINAL-0005. Orientation du porteur : ligne droite, pas de chantier graphique. Qualification documentaire coût/fonction, recette et intégration conditionnelle, main/A6 et publication inchangés.
+
+
+## Rev145 — candidat final coût/fonction
+30/11/2026 — PR84, SHA fc915d3c4fe0d80c381ce6c8693b22db419ab1a2 en staging seulement. Qualification par identifiant App Store exact et fonction, sources datées 30/11/2026, trois fiches pilotes (Alpha Progression, Interval Timer X, CoachNow), coût de séance et capacité non validés. À 0 DH, exclusion prudente des fonctions avec abonnement/essai de coaching annoncé ; inconnus restent pistes conditionnelles ; F03 mesure individuelle indirecte distincte F10 journal/CSV. Classement par qualification, restitution trilingue et deux tests de non-régression ajoutés. Independent R validation 46332681454 in_progress/non terminal ; Public web demo 46332681461 in_progress/non terminal ; Hosted preview local acceptance 46332665642 in_progress/non terminal. Pas de promotion anticipée ; verrou conservé.

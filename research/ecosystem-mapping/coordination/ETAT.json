@@ -1,23 +1,15 @@
 {
   "schema_version": 1,
-  "revision": 153,
+  "revision": 154,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": {
-    "actor": "interactive_assistant",
-    "intervention_id": "INT-APP-A7-READY-0007",
-    "task_id": "A7_FINAL_PREPARATION",
-    "acquired_utc": "2026-11-30",
-    "base_head": "d5c4e2b66149cbbf5161edf833dda1bf8a9fbb29",
-    "run_refs": [],
-    "resume_note": "Accord du porteur pour lancer la préparation A7. Préparation vérifiable, sans release/tag/publication, sans modifier main ou deploy; réserver décision de diffusion distincte."
-  },
+  "lock": null,
   "last_handoff": {
     "actor": "interactive_assistant",
-    "intervention_id": "INT-APP-V3-EDITORIAL-0006",
+    "intervention_id": "INT-APP-A7-READY-0007",
     "completed": "2026-11-30",
-    "summary": "Réception générale déclarée par le porteur, bilan final applicatif et dossier de préparation complétés, gel maintenu ; publication et recherche confirmatoire distinctes. Réserves non déduites, verrou libre.",
+    "summary": "Sept brouillons et dossier A7 V02 prêts, aucune intégration applicative ni publication, verrou libre.",
     "next_application_task": "A7",
     "run_refs": []
   },
@@ -534,13 +526,14 @@
       },
       {
         "id": "A7_FINAL_PREPARATION",
-        "status": "IN_PROGRESS",
+        "status": "TECH_VERIFIED",
         "deps": [
           "ONLINE_V3_EDITORIAL_CLOSURE",
           "A7_PREP"
         ],
         "scope": "Contrôler versionnage, droits, métadonnées, archivage et produire dossier de préparation final sur SHA PR84; sans publication ni mutation applicative.",
-        "next": "Audit ciblé et dossier de métadonnées préparatoires."
+        "next": "Intégrer les métadonnées sur branche de release isolée ; validation CFF et recette exacte avant diffusion. Droits, intégration Zenodo et autorisation distincte requis.",
+        "evidence": "../publication-v030/DOSSIER_A7_FINAL_V02.md ; ../publication-v030/MANIFESTE_PREPARATION.json"
       }
     ],
     "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",
@@ -637,6 +630,22 @@
         "streamlit_sha": "NOT_VERIFIED",
         "visibility": "NOT_VERIFIED",
         "physical_offline": "NOT_VERIFIED"
+      },
+      "release_preparation": {
+        "status": "DRAFT_FILES_READY",
+        "target_version": "0.3.0",
+        "functional_base": "51781611b0bb3524daba432bde63c7e544575c76",
+        "release_sha": null,
+        "target_tag": "v0.3.0",
+        "tag_lookup": "404",
+        "release_lookup": "404",
+        "historical_tag_sha": "f489c91c36df070c0d70a9a52f061276174a2de9",
+        "historical_release_id": 458703284,
+        "zenodo_integration": "NOT_VERIFIED",
+        "archive_v2": "NOT_VERIFIED",
+        "cff_validation": "PENDING_SCHEMA_VALIDATION",
+        "rights": "PENDING_CONFIRMATION",
+        "manifest": "../publication-v030/MANIFESTE_PREPARATION.json"
       }
     }
   },

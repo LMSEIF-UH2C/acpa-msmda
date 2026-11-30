@@ -64,8 +64,10 @@ SPORT_VARIANTS = {"voile": ("kitesurfing", "kiteboarding", "kitefoiling", "winds
                   "surf": ("surfboard", "bodyboarding")}
 ROLE_CUES = {
     "F03": ("diagnostic", "fitness test", "physical fitness test", "beep test", "bleep test",
-            "shuttle run", "cooper test", "motor test", "assessment rubric", "baseline assessment",
-            "test physique", "test moteur", "evaluation diagnostique", "اختبار بدني"),
+            "shuttle run", "cooper test", "luc leger", "yo yo test", "yoyo test", "motor test",
+            "assessment rubric", "baseline assessment", "fitness assessment", "vertical jump test",
+            "test physique", "test moteur", "test de cooper", "test navette", "test de leger",
+            "evaluation diagnostique", "اختبار بدني", "اختبار اللياقة البدنية"),
     "F10": ("gradebook", "grade book", "rubric", "assessment record", "workout logger",
             "training log", "progress tracking", "record results", "suivi des eleves",
             "carnet de notes", "journal de bord", "تتبع النتائج"),
@@ -126,7 +128,8 @@ def _lead(tool, function, wanted, offline, budget, activities=()):
         return None
     # A grade book, timer or individual log does not establish a diagnostic
     # protocol. Use explicit role cues only to prioritize lexical leads.
-    cue = bool(_phrase_hits(_document(tool), ROLE_CUES.get(function, ())))
+    cue_terms = _phrase_hits(_document(tool), ROLE_CUES.get(function, ()))
+    cue = bool(cue_terms)
     documented_terms = {k for term in tool.get("uses", []) for k in keywords_in(term)}
     # Generic plan/schedule terms buried in store descriptions are insufficient for planning.
     if function == "F01" and "planification" not in keywords_in(_document(tool)):
@@ -139,18 +142,20 @@ def _lead(tool, function, wanted, offline, budget, activities=()):
     return {"id": tool["id"], "name": tool["name"], "source_url": url,
             "evidence": "documentary" if documented else "lexical",
             "matched_terms": sorted((wanted & set(tool.get("matched_terms", []))) or explicit_hits),
-            "role_qualification": qualification, "context_scope": scope, "role_cue": cue, "price_label": str(price), "offline_announced": works_offline(tool),
+            "role_qualification": qualification, "context_scope": scope, "role_cue": cue, "cue_terms": cue_terms, "price_label": str(price), "offline_announced": works_offline(tool),
             "platforms": list(store.get("platforms") or []),
             "privacy_verified": False, "accessibility_verified": False,
             "session_cost_verified": False, "device_capacity_verified": False}
 
 def explore(required, optional, offline, budget, devices, request="", *, recommender=recommend,
-            loader=load_real_tools, lang="fr", platform=None):
+            loader=None, lang="fr", platform=None):
     """Per-need search with an activity-aware pass and a general functional fallback."""
     if platform is not None and platform not in PLATFORM_FAMILIES:
         raise ValueError("Unknown platform family")
     if budget < 0 or devices < 0:
         raise ValueError("Invalid context")
+    # Keep injected catalogue/recommender sources isolated.
+    loader = loader if loader is not None else (load_real_tools if recommender is recommend else lambda: [])
     activities = sorted(_activities(request))
     functions = list(dict.fromkeys([*required, *optional]))
     extra = None
@@ -185,20 +190,42 @@ def explore(required, optional, offline, budget, devices, request="", *, recomme
                     if lead:
                         key = (lead["context_scope"] == "conditioning_adaptation", not lead["role_cue"], fit_priority(lead["role_qualification"]), cost_priority(lead["role_qualification"]), lead["evidence"] != "documentary", False, -len(hits), lead["id"])
                         candidates[lead["id"]] = (key, lead)
+        # Diagnostic is not a synonym for tracking or grade storage. Search
+        # explicit test terms in existing names/uses/features even if the
+        # generic recommendation vocabulary did not retrieve that entry.
+        if function == "F03" and devices > 0:
+            if extra is None:
+                extra = loader()
+            for tool in extra:
+                if not _phrase_hits(_document(tool), ROLE_CUES["F03"]):
+                    continue
+                lead = _lead(tool, function, wanted, offline, budget, activities)
+                if not lead:
+                    continue
+                key = (lead["context_scope"] == "conditioning_adaptation", not lead["role_cue"],
+                       fit_priority(lead["role_qualification"]), cost_priority(lead["role_qualification"]),
+                       lead["evidence"] != "documentary", bool(activities), 100000, lead["id"])
+                if lead["id"] not in candidates or key < candidates[lead["id"]][0]:
+                    candidates[lead["id"]] = (key, lead)
         # Retain at most three candidates per family and per need. A single global
         # shortlist can erase the only viable iOS/Android alternatives.
-        selected, counts = [], {}
+        selected, conditional = [], []
+        counts, conditional_counts = {}, {}
         for _, lead in sorted(candidates.values(), key=lambda v: v[0]):
+            # Mere F03 lexical associations remain visible, but do not count
+            # toward the composition's diagnostic coverage.
+            indirect = function == "F03" and not lead["role_cue"]
+            target, quota = (conditional, conditional_counts) if indirect else (selected, counts)
             families = platform_families(lead) or {"unknown"}
             if platform is not None:
                 families &= {platform}
-            available = [p for p in families if counts.get(p, 0) < 3]
+            available = [p for p in families if quota.get(p, 0) < 3]
             if not available:
                 continue
-            selected.append(lead)
+            target.append(lead)
             for p in available:
-                counts[p] = counts.get(p, 0) + 1
-        result.append({"function": function, "tools": selected})
+                quota[p] = quota.get(p, 0) + 1
+        result.append({"function": function, "tools": selected, "conditional_tools": conditional})
     return result
 
 def compose(rows, required, optional, limit=3, platform=None):
@@ -217,12 +244,13 @@ def compose(rows, required, optional, limit=3, platform=None):
                     continue
                 counts[family] = counts.get(family, 0) + 1
                 pool = by_family.setdefault(family, {})
-                entry = pool.setdefault(tool["id"], {**tool, "roles": set(), "role_evidence": {}, "role_qualifications": {}, "role_cues": {}, "ranks": {}})
+                entry = pool.setdefault(tool["id"], {**tool, "roles": set(), "role_evidence": {}, "role_qualifications": {}, "role_cues": {}, "role_cue_terms": {}, "ranks": {}})
                 role = row["function"]
                 entry["roles"].add(role)
                 entry["role_evidence"][role] = tool.get("evidence", "lexical")
                 entry["role_qualifications"][role] = tool.get("role_qualification", {"cost":"unknown","fit":"unknown"})
                 entry["role_cues"][role] = tool.get("role_cue", False)
+                entry["role_cue_terms"][role] = tool.get("cue_terms", [])
                 entry["ranks"][role] = rank
     best_all = []
     for family, pool in by_family.items():
@@ -256,7 +284,7 @@ def compose(rows, required, optional, limit=3, platform=None):
                 del best[3:]
         best_all.extend(best)
     def pack(group, roles, family):
-        return {"tools": [{**{k:v for k,v in x.items() if k not in ("roles","ranks","role_qualification","role_cue")},
+        return {"tools": [{**{k:v for k,v in x.items() if k not in ("roles","ranks","role_qualification","role_cue","cue_terms")},
                             "roles": sorted(x["roles"])} for x in group],
                 "platform_family": family, "platform_compatibility_verified": False,
                 "missing": sorted(required - roles), "missing_optional": sorted(optional - roles)}

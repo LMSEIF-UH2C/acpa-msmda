@@ -128,6 +128,8 @@ def render_decision(path, lang):
                             for tool in group["tools"]:
                                 st.write(tool["name"] + " — " + ", ".join(fn(x) for x in tool["roles"]))
                                 st.caption("; ".join(fn(role) + ": " + (msg("usage associé dans la documentation","استخدام مرتبط في الوثائق","related use in documentation") if evidence == "documentary" else msg("indice lexical","مؤشر لفظي","lexical lead")) for role, evidence in tool["role_evidence"].items()))
+                                if tool.get("role_cues", {}).get("F03"):
+                                    st.caption(msg("Indice explicite de test ou diagnostic ; protocole scolaire à vérifier.","مؤشر صريح لاختبار أو تشخيص؛ يجب التحقق من البروتوكول المدرسي.","Explicit test or diagnostic cue; verify the school protocol."))
                                 if tool.get("context_scope") == "conditioning_adaptation":
                                     st.caption(msg("Outil de condition physique : adaptation à l’APS et à la classe nécessaire.","أداة للياقة البدنية تحتاج إلى تكييف مع النشاط والقسم.","Fitness tool: adapt to the sport and class."))
                                 for role, q in tool.get("role_qualifications", {}).items():
@@ -171,7 +173,13 @@ def render_decision(path, lang):
                                     st.link_button(msg("Preuve de la fonction et du tarif","دليل الوظيفة والتسعير","Function and pricing evidence"), q["source"], key=f"role_option_{option['function']}_{tool['id']}")
                                 st.link_button(msg("Source documentaire","المصدر الوثائقي","Documentary source"), tool["source_url"], key=f"composition_source_{option['function']}_{tool['id']}")
                             if not option["tools"]:
-                                st.caption(msg("Aucune piste identifiée pour ce besoin.","لم يتم تحديد مسار لهذه الحاجة.","No lead identified for this need."))
+                                st.caption(msg("Aucune piste directe identifiée pour ce besoin.","لم يتم تحديد مسار مباشر لهذه الحاجة.","No direct lead identified for this need."))
+                            if option.get("conditional_tools"):
+                                with st.expander(msg("Pistes indirectes — hors composition diagnostique","مسارات غير مباشرة — خارج التركيب التشخيصي","Indirect leads — outside diagnostic composition")):
+                                    st.caption(msg("Le suivi ou la notation ne démontre pas une fonction diagnostique.","التتبع أو التنقيط لا يثبت وظيفة تشخيصية.","Tracking or grading does not establish a diagnostic function."))
+                                    for tool in option["conditional_tools"][:3]:
+                                        st.write(tool["name"])
+                                        st.link_button(msg("Source documentaire","المصدر الوثائقي","Documentary source"), tool["source_url"], key=f"conditional_{option['function']}_{tool['id']}")
                     st.warning(msg("Aucune recommandation opérationnelle validée","لا توجد توصية تشغيلية مثبتة","No validated operational recommendation"))
                     st.caption(msg("Couverture non évaluée : preuves contextuelles, identité et correspondances fonctionnelles à établir.",
                                    "لم يتم تقييم التغطية: يجب إثبات الأدلة السياقية والهوية وتطابق الوظائف.",

@@ -5,9 +5,9 @@ from acpa_msmda.exploratory_composition import explore
 def test_exploratory_constraints():
     def fake(query):
         return {"matches": [
-            {"id":"a","name":"A","source_url":"https://example.org","matched_terms":["evaluation"],"offline_hint":True},
-            {"id":"b","name":"B","source_url":"https://example.org","matched_terms":["evaluation"],"offline_hint":False},
-            {"id":"c","name":"C","source_url":"https://example.org","matched_terms":["evaluation"],"offline_hint":True,"device":True},
+            {"id":"a","name":"Fitness Test A","source_url":"https://example.org","matched_terms":["evaluation"],"offline_hint":True},
+            {"id":"b","name":"Fitness Test B","source_url":"https://example.org","matched_terms":["evaluation"],"offline_hint":False},
+            {"id":"c","name":"Fitness Test C","source_url":"https://example.org","matched_terms":["evaluation"],"offline_hint":True,"device":True},
         ]}
     rows = explore(["F03"], ["F13"], True, 0, 1, recommender=fake, loader=lambda: [])
     assert [x["id"] for x in rows[0]["tools"]] == ["a"]
@@ -38,7 +38,8 @@ class CompositionRegression(unittest.TestCase):
         self.assertTrue(all(row["tools"] for row in rows), rows)
         result = compose(rows, ["F03", "F05", "F10"], [])
         self.assertTrue(result["tools"])
-        self.assertEqual(result["missing"], [])
+        self.assertFalse(set(result["missing"]) & {"F05", "F10"})
+        self.assertTrue(all(t["role_cues"].get("F03") for t in result["tools"] if "F03" in t["roles"]))
         self.assertTrue(all(tool["source_url"].startswith("https://") for tool in result["tools"]))
 
     def test_real_user_scenario_and_languages(self):
@@ -51,7 +52,9 @@ class CompositionRegression(unittest.TestCase):
             result = compose(rows, required, optional)
             print("COMPOSITION_REAL", lang, json.dumps(result, ensure_ascii=False))
             self.assertTrue(result["tools"], rows)
-            self.assertFalse(result["missing"], rows)
+            self.assertFalse(set(result["missing"]) & {"F05", "F10"}, rows)
+            for group in [result, *result["alternatives"]]:
+                self.assertTrue(all(t["role_cues"].get("F03") for t in group["tools"] if "F03" in t["roles"]))
             self.assertTrue(all(not t["session_cost_verified"] for t in result["tools"]))
             self.assertEqual(len({t["id"] for t in result["tools"]}), len(result["tools"]))
             from acpa_msmda.exploratory_composition import platform_families
@@ -136,7 +139,8 @@ class CompositionRegression(unittest.TestCase):
         self.assertEqual(role_evidence(alpha["source_url"],"F10")["cost"],"free_scope")
         rows = explore(["F03","F10"],[],False,0,30,recommender=lambda q:{"matches":[alpha]})
         group = compose(rows,["F03","F10"],[])
-        self.assertEqual(group["tools"][0]["role_qualifications"]["F03"]["cost"],"unknown")
+        self.assertEqual(group["missing"],["F03"])
+        self.assertEqual(rows[0]["conditional_tools"][0]["role_qualification"]["cost"],"unknown")
         self.assertEqual(group["tools"][0]["role_qualifications"]["F10"]["cost"],"free_scope")
         self.assertFalse(group["tools"][0]["session_cost_verified"])
         self.assertFalse(group["tools"][0]["device_capacity_verified"])
@@ -153,8 +157,8 @@ class CompositionRegression(unittest.TestCase):
         for req in ("", "relais, collège", "basketball"):
             rows = explore(["F03"],[],False,0,30,req,recommender=rec)
             self.assertEqual([x["id"] for x in rows[0]["tools"]],["generic"])
-        self.assertIn("kite",[x["id"] for x in explore(["F03"],[],False,0,1,"kitesurfing",recommender=rec)[0]["tools"]])
-        self.assertIn("ball",[x["id"] for x in explore(["F03"],[],False,0,1,"football",recommender=rec)[0]["tools"]])
+        self.assertIn("kite",[x["id"] for x in explore(["F03"],[],False,0,1,"kitesurfing",recommender=rec)[0]["conditional_tools"]])
+        self.assertIn("ball",[x["id"] for x in explore(["F03"],[],False,0,1,"football",recommender=rec)[0]["conditional_tools"]])
         self.assertFalse(compose(explore(["F03"],[],False,0,30,recommender=rec),["F03"],[])["missing"])
 
     def test_diagnostic_not_equivalent_to_gradebook(self):
@@ -165,7 +169,8 @@ class CompositionRegression(unittest.TestCase):
         diagnostic = tool("test","Fitness Test")
         rec = lambda q:{"matches":[grade,diagnostic]}
         rows = explore(["F03","F10"],[],False,0,30,recommender=rec)
-        self.assertEqual(rows[0]["tools"][0]["id"],"test")
+        self.assertEqual([x["id"] for x in rows[0]["tools"]],["test"])
+        self.assertEqual([x["id"] for x in rows[0]["conditional_tools"]],["grade"])
         self.assertEqual(rows[1]["tools"][0]["id"],"grade")
         self.assertTrue(all(not x["session_cost_verified"] for row in rows for x in row["tools"]))
 
@@ -176,3 +181,19 @@ class CompositionRegression(unittest.TestCase):
         self.assertEqual(role_evidence(onform["source_url"],"F04")["cost"],"paid_plan_trial")
         self.assertFalse(explore(["F04"],[],False,0,30,recommender=lambda q:{"matches":[onform]})[0]["tools"])
         self.assertTrue(explore(["F04"],[],False,50,30,recommender=lambda q:{"matches":[onform]})[0]["tools"])
+
+    def test_diagnostic_explicit_catalogue_fallback_and_honest_abstention(self):
+        from acpa_msmda.exploratory_composition import compose
+        log = {"id":"log","name":"Grade Book","source_url":"https://example.org/log",
+               "matched_terms":["evaluation"],"store":{"platforms":["iOS"]}}
+        test = {"id":"beep","name":"Beep Test","source_url":"https://example.org/beep",
+                "store":{"platforms":["iOS"]}}
+        rec = lambda q:{"matches":[log]}
+        rows = explore(["F03","F10"],[],False,0,30,recommender=rec,loader=lambda:[test])
+        self.assertEqual([x["id"] for x in rows[0]["tools"]],["beep"])
+        self.assertEqual([x["id"] for x in rows[0]["conditional_tools"]],["log"])
+        group = compose(rows,["F03","F10"],[])
+        self.assertFalse(group["missing"])
+        self.assertTrue(all(x["role_cues"]["F03"] for x in group["tools"] if "F03" in x["roles"]))
+        rows = explore(["F03","F10"],[],False,0,30,recommender=rec,loader=lambda:[])
+        self.assertEqual(compose(rows,["F03","F10"],[])["missing"],["F03"])

@@ -1,31 +1,17 @@
 {
   "schema_version": 1,
-  "revision": 151,
+  "revision": 152,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": {
-    "actor": "interactive_assistant",
-    "intervention_id": "INT-APP-V3-EDITORIAL-0006",
-    "task_id": "ONLINE_V3_EDITORIAL_CLOSURE",
-    "acquired_utc": "2026-11-30",
-    "base_head": "829d3fce391caff6feda1bc5b468a714954595ee",
-    "run_refs": [],
-    "resume_note": "Confirmation du porteur « C’est vérifié » après invitation à tester les deux plateformes sur iPhone. Clôture documentaire bornée, sans inventer résultats individuels, SHA hébergé, visibilité ni essai hors ligne; pas de publication."
-  },
+  "lock": null,
   "last_handoff": {
     "actor": "interactive_assistant",
-    "intervention_id": "INT-APP-V3-COST-FINAL-0005",
+    "intervention_id": "INT-APP-V3-EDITORIAL-0006",
     "completed": "2026-11-30",
-    "summary": "PR84 exacte fusionnée 51781611; 357 tests par mode pré/post, Web et R success, kit v3-final 3 OS 6 démarrages, 7 ZIP vérifiés indépendamment, gel fonctionnel, réception réelle et publication distinctes. Verrou libre.",
-    "next_application_task": "ONLINE_V3_HOST",
-    "run_refs": [
-      46338284141,
-      46338289552,
-      46338289606,
-      46338612294,
-      46338778498
-    ]
+    "summary": "Réception générale déclarée par le porteur, bilan final applicatif et dossier de préparation complétés, gel maintenu ; publication et recherche confirmatoire distinctes. Réserves non déduites, verrou libre.",
+    "next_application_task": "A7",
+    "run_refs": []
   },
   "priority_queue": [],
   "tasks": [
@@ -476,8 +462,8 @@
           "ONLINE_V3_PREP"
         ],
         "scope": "Créer instance séparée Streamlit, OFF initialement, visibilité privée confirmée avant ON ; fournir URL attribuée, aucune release scientifique.",
-        "next": "Vérifier sur tableau de bord Streamlit SHA effectivement servi et visibilité privée ; tester v2/v3 et dictée sur appareil réel, données fictives seulement. Accès direct indisponible depuis outil.",
-        "evidence": "https://github.com/LMSEIF-UH2C/acpa-msmda/blob/deploy/v030-preview/docs/hosted-preview-v030.md ; URL et écran activé confirmés par captures du porteur le 29/11/2026, pas de vérification privée ni recette complète. ; code transféré SHA 46d8ef3bf344051ba91a5dc5c47c179ee89b88d3. ; PR83 fusionnée, branche deploy/v030-preview vérifiée au SHA 58fa46f9b5c0d481bf836560c8df729b67c24b6d ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46319493072 ; PR84 fusionnée SHA 51781611b0bb3524daba432bde63c7e544575c76 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46338612294"
+        "next": "Réception générale déclarée ; ne pas redemander le test général. SHA servi, accès privé et résultats individuels non documentés; compléter preuves ciblées seulement si nécessaires au passage publication.",
+        "evidence": "https://github.com/LMSEIF-UH2C/acpa-msmda/blob/deploy/v030-preview/docs/hosted-preview-v030.md ; URL et écran activé confirmés par captures du porteur le 29/11/2026, pas de vérification privée ni recette complète. ; code transféré SHA 46d8ef3bf344051ba91a5dc5c47c179ee89b88d3. ; PR83 fusionnée, branche deploy/v030-preview vérifiée au SHA 58fa46f9b5c0d481bf836560c8df729b67c24b6d ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46319493072 ; PR84 fusionnée SHA 51781611b0bb3524daba432bde63c7e544575c76 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46338612294 ; réception générale déclarée par porteur 30/11/2026 « C’est vérifié » ; ../FICHE_RECEPTION_V3_LIVREE_V01.md"
       },
       {
         "id": "ONLINE_V3_UI",
@@ -529,19 +515,20 @@
       },
       {
         "id": "ONLINE_V3_EDITORIAL_CLOSURE",
-        "status": "IN_PROGRESS",
+        "status": "TECH_VERIFIED",
         "deps": [
           "ONLINE_V3_COST_ROLE",
           "ONLINE_V3_POST_PROMOTION_EVIDENCE"
         ],
         "scope": "Consigner la réception déclarée du porteur et synthèse finale applicative, limites et preuves; pas de mutation applicative, admission ou publication.",
-        "next": "Documenter déclaration et état des réserves, produire synthèse, libérer verrou."
+        "next": "Clôture logicielle et synthèse documentaire établies ; publication séparée A7/F8 bloquée jusqu'à autorisation et preuves nécessaires.",
+        "evidence": "../BILAN_FINAL_APPLICATIF_V3_V01.md ; ../FICHE_RECEPTION_V3_LIVREE_V01.md ; ../RAPPORT_SCIENTIFIQUE_EVOLUTIF.md"
       }
     ],
     "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",
     "pr": 82,
     "regression_status": "FINAL_CONFIG_VERIFIED_BOUNDED",
-    "next_task": "ONLINE_V3_HOST",
+    "next_task": "A7",
     "dual_entry": {
       "stable": "v0.2.0 baseline, default",
       "experimental": "opt-in separate route; no automatic switch or promotion before documented owner acceptance and applicable evidence gates"
@@ -617,12 +604,22 @@
           "physical_offline": "NOT_VERIFIED"
         }
       },
-      "feature_scope": "FROZEN_FOR_PHYSICAL_ACCEPTANCE",
+      "feature_scope": "FROZEN_AFTER_OWNER_RECEPTION_DECLARATION",
       "pre_promotion_artifacts": [
         15341022320,
         15340602888
       ],
-      "proof_archives_verified_sha256_crc": 7
+      "proof_archives_verified_sha256_crc": 7,
+      "owner_reception": {
+        "status": "GENERAL_RECEPTION_DECLARED",
+        "date": "2026-11-30",
+        "statement": "C’est vérifié",
+        "context": "Invitation à tester les deux plateformes sur iPhone",
+        "individual_scenarios": "NOT_DOCUMENTED",
+        "streamlit_sha": "NOT_VERIFIED",
+        "visibility": "NOT_VERIFIED",
+        "physical_offline": "NOT_VERIFIED"
+      }
     }
   },
   "documentation_policy": {

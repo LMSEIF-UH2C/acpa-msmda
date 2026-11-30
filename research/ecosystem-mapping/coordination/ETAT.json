@@ -1,10 +1,18 @@
 {
   "schema_version": 1,
-  "revision": 154,
+  "revision": 155,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": null,
+  "lock": {
+    "actor": "interactive_assistant",
+    "intervention_id": "INT-APP-A7-CANDIDATE-0008",
+    "task_id": "A7_RELEASE_CANDIDATE",
+    "acquired_utc": "2026-11-30",
+    "base_head": "a27386711f7a410af79f639a1560af91e095783d",
+    "run_refs": [],
+    "resume_note": "Accord pour intégrer les métadonnées sur branche isolée et recetter. Aucun tag, release, DOI, mutation main/deploy ni changement d'accès."
+  },
   "last_handoff": {
     "actor": "interactive_assistant",
     "intervention_id": "INT-APP-A7-READY-0007",
@@ -534,6 +542,15 @@
         "scope": "Contrôler versionnage, droits, métadonnées, archivage et produire dossier de préparation final sur SHA PR84; sans publication ni mutation applicative.",
         "next": "Intégrer les métadonnées sur branche de release isolée ; validation CFF et recette exacte avant diffusion. Droits, intégration Zenodo et autorisation distincte requis.",
         "evidence": "../publication-v030/DOSSIER_A7_FINAL_V02.md ; ../publication-v030/MANIFESTE_PREPARATION.json"
+      },
+      {
+        "id": "A7_RELEASE_CANDIDATE",
+        "status": "IN_PROGRESS",
+        "deps": [
+          "A7_FINAL_PREPARATION"
+        ],
+        "scope": "Candidat de publication isolé, validation métadonnées, CI et archive de preuve; aucune diffusion officielle.",
+        "next": "Contrôle des brouillons, création de branche exacte et recette."
       }
     ],
     "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",

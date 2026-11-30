@@ -1,6 +1,6 @@
 # Checklist de coordination — 29/11/2026
-Révision courante 154; [état machine](ETAT.json) faisant foi. [Règles](README.md) · [Journal](JOURNAL.md).
-**Verrou : libre — rev154 ; préparation A7 documentée, publication bloquée.** [Dossier de passage](../GATE_VALIDATION_EQUIPE_V01.md).
+Révision courante 155; [état machine](ETAT.json) faisant foi. [Règles](README.md) · [Journal](JOURNAL.md).
+**Verrou : INT-APP-A7-CANDIDATE-0008 — rev155.** [Dossier de passage](../GATE_VALIDATION_EQUIPE_V01.md).
 14 acquis techniques, 5 interventions humaines, 5 bloqués. Récupération historique terminée au périmètre disponible; proposition de limitation à approuver, aucun passage confirmatoire autorisé.
 | ID | Phase | Jalon | État | Responsable | Dépendances | Preuve / suite |
 |---|---:|---|---|---|---|---|
@@ -393,3 +393,7 @@ Après l'invitation à tester les deux plateformes sur iPhone, le porteur confir
 
 ## Rev154 — préparation A7 documentée (30/11/2026)
 Base PR84 51781611b0bb3524daba432bde63c7e544575c76 vérifiée ; A6 ancêtre (20 commits, 16 fichiers, aucun changement assets/data, licences et requirements identiques). Tag/release v0.2.0 retrouvés (f489c91c, 458703284); tag/release v0.3.0 404. CFF et version interne encore 0.2.0, .zenodo.json absente. DOI historique déclaré dans GitHub mais archive/intégration Zenodo non vérifiées ; accès DOI/API Zenodo/API DataCite indisponible. Sept brouillons et manifeste enregistrés au SHA 5e2e374a1e33362a032c8e51064e3f869734e213, [dossier A7 V02](publication-v030/DOSSIER_A7_FINAL_V02.md). Contrôle textuel réussi, schéma CFF et recette nouveau SHA non exécutés. Auteur(s), ordre et affiliations repris du CFF historique, aucun DOI/date v3 inventé. Première écriture interrompue par RemoteProtocolError, ref restée rev153, reprise réussie en lot séparé. A7_FINAL_PREPARATION TECH_VERIFIED pour le dossier seulement ; A7/F8 BLOCKED, main/deploy inchangés, aucune release/tag/DOI ni autorisation de publication, verrou libéré.
+
+
+## Rev155 — réservation candidat de publication
+30/11/2026 — INT-APP-A7-CANDIDATE-0008. Accord du porteur pour intégration sur branche isolée et validation du candidat. Aucune publication effective, tag, DOI, fusion main, mise à jour deploy ou droits d'accès autorisée par cette étape.

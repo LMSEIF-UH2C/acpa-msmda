@@ -1,10 +1,18 @@
 {
   "schema_version": 1,
-  "revision": 143,
+  "revision": 144,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": null,
+  "lock": {
+    "actor": "interactive_assistant",
+    "intervention_id": "INT-APP-V3-COST-FINAL-0005",
+    "task_id": "ONLINE_V3_COST_ROLE",
+    "acquired_utc": "2026-11-30",
+    "base_head": "dc8d45106e52538832413cc66850ee63285ca9a9",
+    "run_refs": [],
+    "resume_note": "Dernière correction bornée de la qualité documentaire des coûts par fonction; staging isolé, recette puis promotion conditionnelle, pas de publication."
+  },
   "last_handoff": {
     "actor": "interactive_assistant",
     "intervention_id": "INT-APP-V3-RECEPTION-0004",
@@ -504,6 +512,16 @@
         "scope": "Vérification documentaire des preuves terminales post-promotion et préparation réception physique; aucune modification applicative ; adaptation du profil local F7 au SHA v3 livré (A6 conservé)",
         "next": "Réception physique R01–R09, vérification coût par fonction distincte. Pas de validation scientifique ni de publication.",
         "evidence": "../FICHE_RECEPTION_V3_LIVREE_V01.md ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46319759456 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46327170959"
+      },
+      {
+        "id": "ONLINE_V3_COST_ROLE",
+        "status": "IN_PROGRESS",
+        "deps": [
+          "ONLINE_V3_COMPOSITION",
+          "ONLINE_V3_POST_PROMOTION_EVIDENCE"
+        ],
+        "scope": "Qualifier les coûts par fonction et la pertinence des pistes, privilégier les preuves sans supprimer les alternatives inconnues, aucune admission ni garantie de coût",
+        "next": "Recette exacte du candidat en staging puis promotion si conforme."
       }
     ],
     "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",

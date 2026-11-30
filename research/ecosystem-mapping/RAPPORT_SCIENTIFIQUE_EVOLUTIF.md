@@ -681,3 +681,18 @@ Recette post-promotion terminale success (350/350 ON et OFF, même SHA 58fa46f9b
 
 ## Rev143 — clôture de réception technique complémentaire (30/11/2026)
 Le profil local v3, ajouté au SHA de coordination d4aabfac844ecbefc50dd857aa73c833f81992b8, a réussi le [workflow F7 46327170959](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46327170959) : 3/3 jobs terminaux success (macOS 141548542224, Ubuntu 141548542480, Windows 141548542492). Journaux relus : checkout b4727bf et 58fa46f sur les trois OS, pip check sans dépendance cassée, F7_PREPARED et F7_LOCAL_HEALTH_PASS, ports 8510 et 8511 chacun (6 démarrages). Installation depuis wheelhouse avec --no-index, mais réseau non coupé physiquement lors du smoke CI ; santé serveur ne prouve pas le rendu des pages ou les exports hors réseau. Le profil historique A6 et ses preuves restent distincts. Artefacts F7 : [macOS 15335728494](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46327170959/artifacts/15335728494) sha256:87c18efb38a035caa5e138d3aecd393335ae421fc00fc937824c1286d15140bd ; [Ubuntu 15336277602](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46327170959/artifacts/15336277602) sha256:a6d4bb286a2dc4c28cbe93f3c7a6b75eee99d0539a2a350d939c9d797bff0188 ; [Windows 15336547627](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46327170959/artifacts/15336547627) sha256:b3e80b404122d82e000cfd1e183e0333ffb0e9bdd3d0340ba3522630ab743811. Métadonnées vérifiées, ZIP non relus indépendamment. [Fiche de réception](FICHE_RECEPTION_V3_LIVREE_V01.md) R01–R09 : NON TESTÉ physiquement. Post-promotion 46319759456 success, main, intégration A6 et deploy inchangés. La limite documentaire de coût par fonction (CoachNow notamment) reste ouverte ; aucune modification des recommandations ou admission scientifique. F7_PHYSICAL et ONLINE_V3_HOST WAIT_HUMAN, F1_F2 WAIT_HUMAN, A7/F8 BLOCKED. Aucun nouveau workflow scientifique lancé, verrou libéré.
+
+
+## Figure à conserver pour le rapport final (orientation du porteur, 30/11/2026)
+Retenir le schéma de flux vertical « Évolution de la logique algorithmique » (blocs arrondis, flèches, sorties parallèles), à mettre en forme à la clôture seulement. Source : logique du moteur Combiner au SHA 58fa46f9 ; actualiser les libellés selon les preuves finales. Ne pas ouvrir un chantier graphique maintenant.
+
+```mermaid
+flowchart TD
+ A["Besoins et contraintes de l'enseignant"] --> B["Moteur Sélectionner existant"]
+ B --> C["Filtrage et qualification documentaire"]
+ C --> D["Recherche combinatoire bornée"]
+ D --> E["Composition principale : alternatives, rôles, sources"]
+ D --> F["Limites résiduelles : besoins et contraintes non établis"]
+ G["Admission scientifique indépendante"]
+```
+La figure décrit le chemin exploratoire, non une admission scientifique ou une preuve de couverture validée.

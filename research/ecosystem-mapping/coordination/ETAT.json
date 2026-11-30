@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 145,
+  "revision": 146,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
@@ -13,9 +13,12 @@
     "run_refs": [
       46332681454,
       46332681461,
-      46332665642
+      46332665642,
+      46337670805,
+      46337670730,
+      46337664210
     ],
-    "resume_note": "PR84 créée ; correction fc915d3c4fe0d80c381ce6c8693b22db419ab1a2 en staging ; CI non terminale ; ne pas promouvoir avant preuve."
+    "resume_note": "Reprise même acteur après trois runs terminal success. Candidat 49ec85e846774102fa8162c5973874cb71be6e83 corrige spécialisation APS, indices diagnostiques et coût Onform ; CI à contrôler avant promotion."
   },
   "last_handoff": {
     "actor": "interactive_assistant",

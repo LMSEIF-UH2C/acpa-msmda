@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 147,
+  "revision": 148,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
@@ -19,9 +19,12 @@
       46337664210,
       46338129966,
       46338129965,
-      46338124211
+      46338124211,
+      46338289552,
+      46338289606,
+      46338284141
     ],
-    "resume_note": "49ec85e8 trois runs terminal success (355 tests par mode), mais F03 gradebook lexical : candidat 9ebb3edda566c8a3c8358afcde2990025ef4df9a impose indice diagnostique direct, recherche existante complémentaire et pistes indirectes hors composition. CI à contrôler."
+    "resume_note": "Candidat 51781611b0bb3524daba432bde63c7e544575c76 préserve exclusions C13 et C6 existantes dans le parcours de recherche diagnostique ; recette exacte en cours, aucune promotion."
   },
   "last_handoff": {
     "actor": "interactive_assistant",

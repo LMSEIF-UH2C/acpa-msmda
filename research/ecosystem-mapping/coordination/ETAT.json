@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "revision": 162,
+  "revision": 163,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
   "lock": null,
   "last_handoff": {
     "actor": "interactive_assistant",
-    "intervention_id": "INT-APP-A7-TERMS-0012",
+    "intervention_id": "INT-APP-A7-GITHUB-PUBLISHED-0013",
     "completed": "2026-11-30",
-    "summary": "Accord sur trois conditions, candidat intact, aucun tag/release. Formulaire opérateur nécessaire, contrôles post-publication à faire.",
+    "summary": "Release officielle v0.3.0 id 463214714 vérifiée, Latest choisi par porteur, SHA exact, V2 préservée. DOI Zenodo en attente de preuve; verrou libre.",
     "next_application_task": "A7",
     "run_refs": []
   },
@@ -365,7 +365,7 @@
           "A6",
           "release approval"
         ],
-        "next": "Trois conditions confirmées par porteur ; acte final de publication via formulaire opérateur, contrôle tag/DOI. Pas de mutation main/deploy."
+        "next": "Release GitHub publiée et vérifiée ; attente confirmation du DOI Zenodo, notice et archive. Ne pas republier."
       },
       {
         "id": "A7_PREP",
@@ -544,6 +544,16 @@
         "scope": "Candidat de publication isolé, validation métadonnées, CI et archive de preuve; aucune diffusion officielle.",
         "next": "Candidat de version recetté, ne pas modifier main/deploy. Confirmer droits/auteurs, Zenodo intégration et autorisation distincte de diffusion ; contrôler tag et métadonnées finales. A7/F8 bloqués tant que conditions manquent.",
         "evidence": "https://github.com/LMSEIF-UH2C/acpa-msmda/tree/release/v0.3.0 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46379716232 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46379716199 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46379716151 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46379716297 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46379716193 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46379716206 ; ../publication-v030/DOSSIER_A7_FINAL_V02.md"
+      },
+      {
+        "id": "A7_GITHUB_PUBLICATION",
+        "status": "TECH_VERIFIED",
+        "deps": [
+          "A7_RELEASE_CANDIDATE"
+        ],
+        "scope": "Publication de la release par le porteur et vérification du tag exact.",
+        "evidence": "https://github.com/LMSEIF-UH2C/acpa-msmda/releases/tag/v0.3.0 ; 0bd7b05453bef68c9d46cb7667d9d8746973c479",
+        "next": "Contrôle Zenodo séparé."
       }
     ],
     "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",
@@ -585,7 +595,7 @@
       "streamlit_sync": "NOT_VERIFIED",
       "visibility": "NOT_VERIFIED",
       "rollback": "Conserver SHA précédent; si régression, créer un commit de réversion non destructif ou restauration par opérateur autorisé, test et CAS; ne pas déplacer main ni effacer historique.",
-      "release": "NOT_AUTHORIZED",
+      "release": "GITHUB_PUBLISHED_ZENODO_PENDING",
       "post_promotion_artifacts": [
         15340119855,
         15341003641
@@ -642,13 +652,13 @@
         "physical_offline": "NOT_VERIFIED"
       },
       "release_preparation": {
-        "status": "TECH_VERIFIED_OWNER_TERMS_CONFIRMED_OPERATOR_RELEASE_PENDING",
+        "status": "GITHUB_PUBLISHED_ZENODO_PENDING",
         "target_version": "0.3.0",
         "functional_base": "51781611b0bb3524daba432bde63c7e544575c76",
         "release_sha": "0bd7b05453bef68c9d46cb7667d9d8746973c479",
         "target_tag": "v0.3.0",
-        "tag_lookup": "404",
-        "release_lookup": "404",
+        "tag_lookup": "EXISTS_VERIFIED_EXACT_SHA",
+        "release_lookup": "PUBLISHED_VERIFIED",
         "historical_tag_sha": "f489c91c36df070c0d70a9a52f061276174a2de9",
         "historical_release_id": 458703284,
         "zenodo_integration": "ENABLED_ON_SCREENSHOT_SYNC_REQUESTED_BY_OWNER",
@@ -699,7 +709,7 @@
           "installation": "CONNECTOR_NOT_ALLOWED",
           "historical_record": "UNREACHABLE",
           "datacite": "UNREACHABLE",
-          "next": "Owner GitHub form, verify actual tag and DOI after publication",
+          "next": "Verify processing status and actual version DOI, metadata and archive; no duplicate deposit",
           "owner_screenshot": {
             "date": "2026-11-30",
             "repository": "LMSEIF-UH2C/acpa-msmda",
@@ -709,7 +719,8 @@
             "live_webhook": "NOT_VERIFIED",
             "sync_now_clicked_before_capture": true,
             "sync_success": "NOT_INDEPENDENTLY_VERIFIED"
-          }
+          },
+          "v030_doi": "NOT_VERIFIED"
         },
         "authors": "OWNER_CONFIRMED_EXISTING_ORDER",
         "dual_version": "OWNER_CONFIRMED_V2_PRESERVED",
@@ -721,8 +732,18 @@
             "MIT code and separate resource licences",
             "publish V3 without replacing V2"
           ],
-          "publication_action": "PENDING_OWNER_GITHUB_FORM",
+          "publication_action": "OWNER_PUBLISHED_VERIFIED",
           "independent_rights_audit": "NOT_PERFORMED"
+        },
+        "github_release": {
+          "id": 463214714,
+          "tag": "v0.3.0",
+          "sha": "0bd7b05453bef68c9d46cb7667d9d8746973c479",
+          "published_at": "2026-11-30T10:31:38Z",
+          "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/releases/tag/v0.3.0",
+          "latest": true,
+          "draft": false,
+          "prerelease": false
         }
       }
     }

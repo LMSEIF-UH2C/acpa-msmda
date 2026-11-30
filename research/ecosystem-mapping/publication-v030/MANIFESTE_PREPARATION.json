@@ -1,0 +1,25 @@
+{
+  "status": "DRAFT_NOT_PUBLISHED",
+  "target_version": "0.3.0",
+  "target_tag": "v0.3.0",
+  "functional_base": "51781611b0bb3524daba432bde63c7e544575c76",
+  "base_tree": "e3f17530967f7337d83b936c997e1a697ca5a5e5",
+  "stable_main": "b4727bf9f200ee58c7b0920f9f153ef4ae05127d",
+  "historical_v2_tag": "f489c91c36df070c0d70a9a52f061276174a2de9",
+  "historical_v2_release_id": 458703284,
+  "historical_v2_doi_declared": "10.5281/zenodo.24544420",
+  "doi_v3": null,
+  "release_date": null,
+  "release_sha": null,
+  "metadata_route": "CITATION.cff only; no .zenodo.json present",
+  "proposed_target_branch": "release/v0.3.0",
+  "draft_files": {
+    "CITATION.cff": "CITATION.cff.draft",
+    "src/acpa_msmda/__init__.py": "init.py.draft",
+    "README.md": "README.md.draft",
+    "CHANGELOG.md": "CHANGELOG.md.draft",
+    "NOTICE": "NOTICE.draft",
+    "docs/release-v0.3.0.md": "release-v0.3.0.md",
+    "docs/statut-scientifique-v0.3.0.md": "statut-scientifique-v0.3.0.md"
+  }
+}

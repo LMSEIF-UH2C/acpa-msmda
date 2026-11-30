@@ -1,0 +1,31 @@
+ACPA/MSMDA — research demonstrator and archived heuristic engine
+
+Copyright (c) 2026 Youness Moudettir.
+
+The archived v0.1.1 implements an illustrative ranking pipeline with synthetic data.
+The v0.2.0 release includes a real-app catalogue, descriptive assessments,
+heuristic recommendations and pedagogical preparation tools. Neither version
+establishes empirical educational efficacy.
+
+The published source code is a defined subset of the wider ACPA/MSMDA
+development project. Separate private components, original research data,
+student records and local state are not included.
+
+Proposed v0.3.0 consolidates exploratory role-based composition while preserving teaching and Laboratory functions. The stable v0.2.0 release remains separate. Scientific admission is independent; no claim of verified session cost, classroom efficacy or institutional compliance is made.
+
+The MIT License covers the original included copyrightable software files.
+Third-party fonts retain their own licenses: IBM Plex Sans Arabic under SIL OFL (assets/fonts/IBM-Plex-OFL.txt), Amiri retained under SIL OFL (assets/fonts/OFL.txt),
+DejaVu under its accompanying license. The pictograms in assets/visual-bank/pictograms/
+are unmodified OpenMoji files (openmoji.org) licensed under CC BY-SA 4.0
+(https://creativecommons.org/licenses/by-sa/4.0/), not under the MIT License.
+The AI-generated Laboratory illustrations in assets/lab/ are licensed under CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/) to the extent of the rights held by the
+project holder; no trademark or patent rights are granted. They were generated with AI,
+selected by the project holder as non-normative teaching aids, and six of them were
+locally edited to remove commercial logos (see assets/visual-bank/LICENCE-ILLUSTRATIONS.md).
+Catalogue links and third-party marks
+are not grants of rights in the linked products. It does
+not contain an express patent grant. Patent-related rights associated with
+the broader project are distinct and are not characterized here.
+
+Related industrial-property filing: OMPIC patent application No. 74877 (23 April 2026). Filing does not indicate grant. This notice does not change the MIT License or determine rights under applicable law.

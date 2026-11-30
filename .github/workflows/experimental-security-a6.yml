@@ -4,6 +4,7 @@ on:
     branches: [integration/ecosystem-v030, release/v0.3.0]
     paths:
       - '.github/workflows/experimental-security-a6.yml'
+      - '.github/workflows/release-candidate-v030.yml'
       - 'CITATION.cff'
       - 'requirements.txt'
       - 'scripts/audit_a6_security.py'

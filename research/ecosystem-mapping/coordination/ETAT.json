@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "revision": 159,
+  "revision": 160,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
   "lock": null,
   "last_handoff": {
     "actor": "interactive_assistant",
-    "intervention_id": "INT-APP-A7-ZENODO-CHECK-0009",
+    "intervention_id": "INT-APP-A7-ZENODO-SCREEN-0010",
     "completed": "2026-11-30",
-    "summary": "Vérification lecture seule intégration non accessible; candidat exact intact; aucune publication. Confirmation ciblée du porteur requise.",
+    "summary": "Intégration ON et DOI historique visibles sur capture; fraîcheur et livraison webhook non attestées; candidat exact intact. Publication non effectuée.",
     "next_application_task": "A7",
     "run_refs": []
   },
@@ -365,7 +365,7 @@
           "A6",
           "release approval"
         ],
-        "next": "WAIT_HUMAN : confirmer état intégration Zenodo, droits/auteurs et autorisation explicite; préserver V2 et ne créer qu'une seule notice V3."
+        "next": "Capture ON reçue ; actualiser dashboard, confirmer droits/auteurs et autorisation de diffusion ; release par opérateur sur branche dédiée, puis preuve DOI."
       },
       {
         "id": "A7_PREP",
@@ -651,7 +651,7 @@
         "release_lookup": "404",
         "historical_tag_sha": "f489c91c36df070c0d70a9a52f061276174a2de9",
         "historical_release_id": 458703284,
-        "zenodo_integration": "WAIT_HUMAN_DASHBOARD",
+        "zenodo_integration": "ENABLED_ON_OWNER_SCREENSHOT_REFRESH_PENDING",
         "archive_v2": "NOT_VERIFIED",
         "cff_validation": "PASS",
         "rights": "PENDING_CONFIRMATION",
@@ -699,7 +699,15 @@
           "installation": "CONNECTOR_NOT_ALLOWED",
           "historical_record": "UNREACHABLE",
           "datacite": "UNREACHABLE",
-          "next": "Read-only dashboard confirmation, rights/authors and explicit release approval"
+          "next": "Refresh dashboard; confirm rights/authors and authorize release explicitly; one GitHub release via operator, then verify Zenodo",
+          "owner_screenshot": {
+            "date": "2026-11-30",
+            "repository": "LMSEIF-UH2C/acpa-msmda",
+            "enabled": true,
+            "displayed_doi": "10.5281/zenodo.24544420",
+            "dashboard_freshness": "updated 2 months ago",
+            "live_webhook": "NOT_VERIFIED"
+          }
         }
       }
     }

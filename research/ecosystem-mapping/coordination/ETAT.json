@@ -1,10 +1,18 @@
 {
   "schema_version": 1,
-  "revision": 150,
+  "revision": 151,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": null,
+  "lock": {
+    "actor": "interactive_assistant",
+    "intervention_id": "INT-APP-V3-EDITORIAL-0006",
+    "task_id": "ONLINE_V3_EDITORIAL_CLOSURE",
+    "acquired_utc": "2026-11-30",
+    "base_head": "829d3fce391caff6feda1bc5b468a714954595ee",
+    "run_refs": [],
+    "resume_note": "Confirmation du porteur « C’est vérifié » après invitation à tester les deux plateformes sur iPhone. Clôture documentaire bornée, sans inventer résultats individuels, SHA hébergé, visibilité ni essai hors ligne; pas de publication."
+  },
   "last_handoff": {
     "actor": "interactive_assistant",
     "intervention_id": "INT-APP-V3-COST-FINAL-0005",
@@ -518,6 +526,16 @@
         "scope": "Qualifier les coûts par fonction et la pertinence des pistes, privilégier les preuves sans supprimer les alternatives inconnues, aucune admission ni garantie de coût",
         "next": "Gel fonctionnel ; réception physique et contrôle d'hébergement. Réouverture uniquement anomalie reproductible bloquante ou décision explicite.",
         "evidence": "https://github.com/LMSEIF-UH2C/acpa-msmda/pull/84 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46338284141 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46338289552 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46338289606 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46338612294 ; ../FICHE_RECEPTION_V3_LIVREE_V01.md"
+      },
+      {
+        "id": "ONLINE_V3_EDITORIAL_CLOSURE",
+        "status": "IN_PROGRESS",
+        "deps": [
+          "ONLINE_V3_COST_ROLE",
+          "ONLINE_V3_POST_PROMOTION_EVIDENCE"
+        ],
+        "scope": "Consigner la réception déclarée du porteur et synthèse finale applicative, limites et preuves; pas de mutation applicative, admission ou publication.",
+        "next": "Documenter déclaration et état des réserves, produire synthèse, libérer verrou."
       }
     ],
     "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",

@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "revision": 164,
+  "revision": 165,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
   "lock": null,
   "last_handoff": {
     "actor": "interactive_assistant",
-    "intervention_id": "INT-APP-A7-ZENODO-PUBLISHED-0014",
+    "intervention_id": "INT-APP-FINAL-REPORT-0015",
     "completed": "2026-11-30",
-    "summary": "DOI v0.3.0 10.5281/zenodo.24680570 et concept 10.5281/zenodo.23244628 confirmés par captures, quatre versions préservées, SHA Git exact. Réserve archive/metadata indépendantes. Verrou libre.",
+    "summary": "Rapport final illustré 20 pages et MD préparés sur rev164; limitations historiques/scientifiques conservées, notice API inaccessible, aucun changement applicatif ou scientifique. Verrou libre.",
     "next_application_task": "A7",
     "run_refs": []
   },
@@ -564,6 +564,17 @@
         "scope": "Vérification visuelle de la publication Zenodo, DOI de version et concept, historique et auteurs.",
         "evidence": "Captures porteur 30/11/2026 ; https://doi.org/10.5281/zenodo.24680570 ; https://doi.org/10.5281/zenodo.23244628",
         "next": "Contrôler indépendamment métadonnées et octets archive lorsque accessibles; ne pas republier."
+      },
+      {
+        "id": "A7_FINAL_REPORT",
+        "status": "TECH_VERIFIED",
+        "deps": [
+          "A7_GITHUB_PUBLICATION",
+          "A7_ZENODO_PUBLICATION"
+        ],
+        "scope": "Synthèse documentaire illustrée de clôture applicative et développement méthodologique exploratoire; sans validation empirique nouvelle.",
+        "evidence": "PDF et MD remis au porteur dans la conversation, source rev164; registre et rapport maître rev165.",
+        "next": "Validation éditoriale du porteur; contrôle indépendant de l'archive Zenodo si accessible; article confirmatoire distinct."
       }
     ],
     "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",

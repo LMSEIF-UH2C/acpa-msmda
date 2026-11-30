@@ -1,0 +1,829 @@
+{
+  "schema_version": 1,
+  "revision": 165,
+  "branch": "research/ecosystem-mapping-pilot",
+  "scientific_version": "0.1.58",
+  "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
+  "lock": null,
+  "last_handoff": {
+    "actor": "interactive_assistant",
+    "intervention_id": "INT-APP-FINAL-REPORT-0015",
+    "completed": "2026-11-30",
+    "summary": "Rapport final illustré 20 pages et MD préparés sur rev164; limitations historiques/scientifiques conservées, notice API inaccessible, aucun changement applicatif ou scientifique. Verrou libre.",
+    "next_application_task": "A7",
+    "run_refs": []
+  },
+  "priority_queue": [],
+  "tasks": [
+    {
+      "id": "P1-01",
+      "phase": 1,
+      "title": "Audit des pilotes et du diagramme historique",
+      "status": "TECH_VERIFIED",
+      "owner": "assistant",
+      "deps": [],
+      "evidence": "../AUDIT_APPLE_V02_INDEPENDANT.md",
+      "next": "Pilotes auditables; pas de comparaison exhaustive historique"
+    },
+    {
+      "id": "P1-02",
+      "phase": 1,
+      "title": "Récupérer les archives historiques 45 676 et décisions",
+      "status": "WAIT_HUMAN",
+      "owner": "porteur",
+      "deps": [],
+      "evidence": "../AUDIT_FINALISATION_EXPLORATOIRE_V01.json",
+      "next": "Effort de récupération achevé selon porteur; 45676 registre, 28220 IDs contre archives; sélection finale non exactement reproduite, Aptoide/provenance manquants. Décision équipe sur périmètre limité, pas de nouvelles demandes répétitives."
+    },
+    {
+      "id": "P1-03",
+      "phase": 1,
+      "title": "Pérennité des preuves prioritaires",
+      "status": "TECH_VERIFIED",
+      "owner": "assistant",
+      "deps": [],
+      "evidence": "../EVIDENCE_REGISTER_V01.md",
+      "next": "10 archives prioritaires vérifiées; inventaire complet et droits encore ouverts"
+    },
+    {
+      "id": "P1-04",
+      "phase": 1,
+      "title": "Inventaire complémentaire et droits de conservation",
+      "status": "TECH_VERIFIED",
+      "owner": "assistant",
+      "deps": [],
+      "evidence": "../EVIDENCE_INVENTORY_V02.csv",
+      "next": "35 artefacts recensés; 2 kits originaux et projection temporelle privés relus; droits par source documentés, décision P2-15 en attente."
+    },
+    {
+      "id": "P2-01",
+      "phase": 2,
+      "title": "Audits de couverture mobile, langues, APS et fonctions",
+      "status": "TECH_VERIFIED",
+      "owner": "assistant",
+      "deps": [],
+      "evidence": "../AUDIT_COUVERTURE_V01.md",
+      "next": "288/1592 couples observés dans les pilotes; couverture partielle"
+    },
+    {
+      "id": "P2-02",
+      "phase": 2,
+      "title": "Prospection Web, SILL, Wikidata, matériel et commercial",
+      "status": "TECH_VERIFIED",
+      "owner": "assistant",
+      "deps": [],
+      "evidence": "../AUDIT_PROSPECTION_MATERIEL_COMMERCIAL_V01.json",
+      "next": "17+17 observations documentaires; couverture non exhaustive"
+    },
+    {
+      "id": "P2-03",
+      "phase": 2,
+      "title": "Modèle relationnel et registre persistant",
+      "status": "TECH_VERIFIED",
+      "owner": "assistant",
+      "deps": [],
+      "evidence": "../AUDIT_IDENTITY_REGISTRY_V03.json",
+      "next": "31/31 tests; 34 entités provisoires; aucune identité arbitrée"
+    },
+    {
+      "id": "P2-04",
+      "phase": 2,
+      "title": "Intégration des anciens pilotes et reprise hors ligne",
+      "status": "TECH_VERIFIED",
+      "owner": "assistant",
+      "deps": [],
+      "evidence": "../AUDIT_LEGACY_INTEGRATION_V01.json",
+      "next": "12956 enregistrements et 16245 observations; 83 événements conservés"
+    },
+    {
+      "id": "P2-05",
+      "phase": 2,
+      "title": "Rapprochement global intersource",
+      "status": "TECH_VERIFIED",
+      "owner": "assistant",
+      "deps": [],
+      "evidence": "../AUDIT_GLOBAL_IDENTITY_V01.json",
+      "next": "321 candidats intersources, 656 anciens intra séparés; pas de fusion"
+    },
+    {
+      "id": "P2-06",
+      "phase": 2,
+      "title": "Audit des 2 paires non régénérées, nom court et champs techniques",
+      "status": "TECH_VERIFIED",
+      "owner": "assistant",
+      "deps": [
+        "P2-05"
+      ],
+      "evidence": "../AUDIT_RESIDUAL_IDENTITY_V01.json",
+      "next": "Deux paires courtes SILL/Wikidata expliquées et conservées; source_url contient 1795 liens Apple, 90 F-Droid; mapping à valider. 6/6 tests."
+    },
+    {
+      "id": "P2-07",
+      "phase": 2,
+      "title": "Sensibilité blocage et contrôle des groupes différés",
+      "status": "TECH_VERIFIED",
+      "owner": "assistant",
+      "deps": [
+        "P2-06"
+      ],
+      "evidence": "../AUDIT_IDENTITY_SENSITIVITY_V01.json",
+      "next": "204 correspondances de listing, 28 nouvelles paires, union intersources 349; caps 10–100 comparés; groupe 63 conserve 1953 paires de dépôt non arbitrées; 8/8 tests."
+    },
+    {
+      "id": "P2-08",
+      "phase": 2,
+      "title": "Contrôle indépendant hors candidats et plan confirmatoire",
+      "status": "TECH_VERIFIED",
+      "owner": "assistant",
+      "deps": [
+        "P2-07"
+      ],
+      "evidence": "../IDENTITY_INDEPENDENT_VALIDATION_PLAN_V01.md",
+      "next": "Plan prospectif, trois contrôles distincts et métriques 10/10 tests synthétiques; tailles/seuils à approuver, aucune sélection confirmatoire ni jugement humain."
+    },
+    {
+      "id": "P2-09",
+      "phase": 2,
+      "title": "Double calibration identité (57+10 paires)",
+      "status": "WAIT_HUMAN",
+      "owner": "équipe/juges",
+      "deps": [],
+      "evidence": "../AUDIT_IDENTITY_REGISTRY_V03.json",
+      "next": "Lots individuels préparés, 57+10 paires distinctes; désigner deux juges et arbitre, approuver codebooks puis recueillir."
+    },
+    {
+      "id": "P2-10",
+      "phase": 2,
+      "title": "Essai réel séquentiel moteur et reprise entre runners",
+      "status": "TECH_VERIFIED",
+      "owner": "assistant",
+      "deps": [],
+      "evidence": "../AUDIT_LIVE_CHECKPOINT_V01.json",
+      "next": "Wikidata 4/4 requêtes réelles, 2+2 entre jobs, 0 répétition hors ligne, 16/16 tests; archive finale Drive SHA/CRC contrôlés; autres adaptateurs et panne réelle non validés."
+    },
+    {
+      "id": "P2-11",
+      "phase": 2,
+      "title": "Saturation prospective et comparateurs",
+      "status": "TECH_VERIFIED",
+      "owner": "assistant",
+      "deps": [
+        "P2-10"
+      ],
+      "evidence": "../AUDIT_SATURATION_COMPARISON_V01.json",
+      "next": "Rejeu 288 requêtes Apple, 3709 IDs, 10 scénarios, 7/7 tests. 238 appels préservent union observée dans quatre scénarios; 236 perdent 9 IDs; 224/226 perdent 105/64. Aucun seuil adopté."
+    },
+    {
+      "id": "P2-12",
+      "phase": 2,
+      "title": "Compléments de couverture justifiés et textes EPS",
+      "status": "TECH_VERIFIED",
+      "owner": "assistant",
+      "deps": [],
+      "evidence": "../AUDIT_TARGETED_COVERAGE_V02.json",
+      "next": "10 scénarios, 15 fonctions, 12 contextes, 16 familles; 7 témoins, 18 sondes sans correspondance exacte; revue experts et textes authentifiés requise."
+    },
+    {
+      "id": "P2-13",
+      "phase": 2,
+      "title": "Calibration de pertinence (141 fiches)",
+      "status": "WAIT_HUMAN",
+      "owner": "équipe/juges",
+      "deps": [],
+      "evidence": "../CALIBRATION_CASES_V01.json",
+      "next": "Lots individuels 141 fiches préparés; approbation et deux évaluateurs indépendants requis."
+    },
+    {
+      "id": "P2-14",
+      "phase": 2,
+      "title": "Validation des ancres 10D/97P",
+      "status": "WAIT_HUMAN",
+      "owner": "experts",
+      "deps": [],
+      "evidence": "../OPERATIONNALISATION_10D97P_PROTOCOL.md",
+      "next": "97 paramètres par expert, lots prêts; 361 lignes cotation en réserve, sept configurations et ancres à valider."
+    },
+    {
+      "id": "P2-15",
+      "phase": 2,
+      "title": "Droits, choix des sources et périmètre autorisé",
+      "status": "WAIT_HUMAN",
+      "owner": "équipe",
+      "deps": [
+        "P1-04"
+      ],
+      "evidence": "../SOURCE_REGISTER.md",
+      "next": "Aptoide suspendu, Google Play non confirmé; décisions documentées"
+    },
+    {
+      "id": "P2-16",
+      "phase": 2,
+      "title": "Approbation protocole, seuils, éthique et préenregistrement",
+      "status": "BLOCKED",
+      "owner": "équipe",
+      "deps": [
+        "P1-02",
+        "P1-04",
+        "P2-08",
+        "P2-09",
+        "P2-11",
+        "P2-12",
+        "P2-13",
+        "P2-14",
+        "P2-15"
+      ],
+      "evidence": "../PLAN_FINALISATION.md",
+      "next": "Toutes préconditions résolues par preuve et décision explicite, y compris périmètre historique"
+    },
+    {
+      "id": "P3-01",
+      "phase": 3,
+      "title": "Collecte définitive par blocs et normalisation",
+      "status": "BLOCKED",
+      "owner": "équipe/assistant",
+      "deps": [
+        "P2-16"
+      ],
+      "evidence": "../PLAN_FINALISATION.md",
+      "next": "Collecte seulement après approbation"
+    },
+    {
+      "id": "P4-01",
+      "phase": 4,
+      "title": "Qualification et validation scientifique",
+      "status": "BLOCKED",
+      "owner": "équipe/juges",
+      "deps": [
+        "P3-01"
+      ],
+      "evidence": "../PLAN_FINALISATION.md",
+      "next": "Criblage, 10D/97P, contrôles et arbitrages"
+    },
+    {
+      "id": "P5-01",
+      "phase": 5,
+      "title": "Moteur écosystémique et validation avant intégration",
+      "status": "BLOCKED",
+      "owner": "équipe/assistant",
+      "deps": [
+        "P4-01"
+      ],
+      "evidence": "../PLAN_FINALISATION.md",
+      "next": "Tests comparatifs, contraintes et validation; aucune modification main"
+    },
+    {
+      "id": "P6-01",
+      "phase": 6,
+      "title": "Article, dépôt et clôture",
+      "status": "BLOCKED",
+      "owner": "équipe",
+      "deps": [
+        "P5-01"
+      ],
+      "evidence": "../PLAN_FINALISATION.md",
+      "next": "Article, preuves, relecture et accord avant diffusion"
+    }
+  ],
+  "application_track": {
+    "target": "v0.3.0",
+    "branch": "integration/ecosystem-v030",
+    "base_main": "b4727bf9f200ee58c7b0920f9f153ef4ae05127d",
+    "scope": "Technical prototype only; no scientific gate changed; no collection, release, or merge.",
+    "tasks": [
+      {
+        "id": "A1",
+        "status": "TECH_VERIFIED",
+        "scope": "Legacy bridge implemented; targeted tests verified",
+        "evidence": "../AUDIT_APPLICATION_A1_V01.json",
+        "next": "7/7 CI succeeded; A2"
+      },
+      {
+        "id": "A2",
+        "status": "TECH_VERIFIED",
+        "deps": [
+          "A1"
+        ],
+        "scope": "Persistence and optional entry implemented; 38/38 targeted tests",
+        "evidence": "../AUDIT_APPLICATION_A2_BROWSER_V01.json",
+        "next": "A3"
+      },
+      {
+        "id": "A3",
+        "status": "TECH_VERIFIED",
+        "deps": [
+          "A2"
+        ],
+        "next": "A4",
+        "evidence": "../AUDIT_APPLICATION_A3_V01.json"
+      },
+      {
+        "id": "A4",
+        "status": "TECH_VERIFIED",
+        "deps": [
+          "A3"
+        ],
+        "next": "A5",
+        "evidence": "../AUDIT_APPLICATION_A4_V01.json",
+        "scope": "Verified fictional solver, documentary read-only diagnostics and descriptive native historical comparator; no real paired comparison or admission."
+      },
+      {
+        "id": "A5",
+        "status": "TECH_VERIFIED",
+        "deps": [
+          "A4"
+        ],
+        "next": "A6 internal acceptance and security audit; real Calc dossier remains unapproved, reopen only on actual context evidence and explicit decision.",
+        "evidence": "../AUDIT_APPLICATION_A5_V01.json",
+        "scope": "Interface expérimentale, admission interne conditionnelle et abstention vérifiées techniquement; aucun candidat réel admis."
+      },
+      {
+        "id": "A6",
+        "status": "TECH_VERIFIED",
+        "deps": [
+          "A5"
+        ],
+        "scope": "Recette interne documentée, contrôles techniques et pédagogiques sur preuves, acceptation explicite du porteur; pas de panel expert supplémentaire obligatoire pour la version expérimentale.",
+        "security_preparation": {
+          "status": "DEPENDENCIES_AND_CI_VERIFIED_BOUNDED",
+          "evidence": "../MATRICE_SECURITE_A6_CONSOLIDEE_V01.md",
+          "scope": "SEC-04 dépendances/CI vérifiées ; OS/runtime et limites restantes documentés."
+        },
+        "next": "A7 préparation documentaire autorisée ; publication interdite sans approbation distincte.",
+        "evidence": "../DOSSIER_ACCEPTATION_A6_V01.md",
+        "acceptance": {
+          "authority": "project_owner",
+          "recorded_utc": "2026-11-29T09:21:29.707Z",
+          "statement": "J’accepte officiellement la recette A6 du candidat expérimental ACPA/MSMDA dans le périmètre documenté, avec les limites identifiées. Préparer A7 sans publier.",
+          "candidate_sha": "09420373213e10951d2fca6239b480022c0a021c",
+          "scope": "Recette interne expérimentale bornée, limites du dossier V01 acceptées ; ni validation scientifique supplémentaire, ni autorisation de publication."
+        }
+      },
+      {
+        "id": "A7",
+        "status": "BLOCKED",
+        "deps": [
+          "A6",
+          "release approval"
+        ],
+        "next": "Publication GitHub et Zenodo acquise, DOI vérifié sur captures du porteur. Réserve de concordance indépendante de l'archive et des métadonnées; aucun nouveau dépôt."
+      },
+      {
+        "id": "A7_PREP",
+        "status": "TECH_VERIFIED",
+        "deps": [
+          "A6"
+        ],
+        "scope": "Préparation documentaire en lecture seule du candidat, version, droits, licences, diffusion, vérifications de configuration et plan de retour arrière ; aucun merge, tag, release, déploiement, transfert externe ou changement des jalons scientifiques.",
+        "evidence": "../DOSSIER_PREPARATION_A7_V01.md",
+        "next": "Préparation documentaire livrée ; attendre arbitrage et approbation distincte pour suite."
+      },
+      {
+        "id": "A7_DUAL_PLAN",
+        "status": "TECH_VERIFIED",
+        "deps": [
+          "A6",
+          "A7_PREP"
+        ],
+        "scope": "Formaliser le plan final de coexistence v0.2.0 et v0.3.0, à la demande du porteur ; documentation seulement, aucune publication ni modification applicative.",
+        "evidence": "../PLAN_ACTION_FINAL_DEUX_VERSIONS_V01.md",
+        "next": "F1/F2 inventaire et matrice scientifique à partir du manuscrit, à lancer sur instruction du porteur."
+      },
+      {
+        "id": "F1_F2",
+        "status": "WAIT_HUMAN",
+        "deps": [
+          "A7_DUAL_PLAN"
+        ],
+        "scope": "Inventaire des références stables et candidates et matrice d'ancrage scientifique, lecture seule, sans publication.",
+        "evidence": "../INVENTAIRE_PRESERVATION_VERSIONS_F1_V01.md ; ../MATRICE_ANCRAGE_ETUDES_5_6_V01.md",
+        "next": "F2 acquis. F1 : obtenir archive Zenodo et métadonnées/checksum, preuve de configuration et SHA réellement déployé Streamlit ; ne pas répéter les accès identiques sans élément nouveau."
+      },
+      {
+        "id": "F3",
+        "status": "TECH_VERIFIED",
+        "deps": [
+          "A6",
+          "A7_DUAL_PLAN"
+        ],
+        "scope": "Coexistence locale de deux SHA épinglés, recette de navigation bornée (12 parcours).",
+        "evidence": "../PREPARATION_F3_DEUX_INSTANCES_V01.md",
+        "next": "F6 non-régression des acquis propres à chaque version ; F7 poste physique/hors Internet. Aucune publication."
+      },
+      {
+        "id": "F6_F7_PREP",
+        "status": "TECH_VERIFIED",
+        "deps": [
+          "F3",
+          "A6"
+        ],
+        "scope": "Inventaire des acquis propres aux deux SHA, recette comparative non mutante et dossier de démonstration locale ; reliquat F1 traité si accessible, sans publication.",
+        "next": "F7_PHYSICAL : essai sur poste du porteur sans Internet ; F1 reliquat archive/hébergement. A7/F8 restent bloqués.",
+        "evidence": "../RECETTE_F6_NON_REGRESSION_V01.md ; ../PREPARATION_F7_SOUTENANCE_V01.md ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46253226446/artifacts/15306793272"
+      },
+      {
+        "id": "F7_PHYSICAL",
+        "status": "WAIT_HUMAN",
+        "owner": "porteur",
+        "deps": [
+          "F6_F7_PREP",
+          "F7_KIT"
+        ],
+        "scope": "Essai physique des deux SHA, lancement et parcours essentiels avec Internet déconnecté après installation, exports fictifs et secours; ne pas modifier applications.",
+        "evidence": "../PREPARATION_F7_SOUTENANCE_V01.md ; ../FICHE_RECEPTION_V3_LIVREE_V01.md ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46327170959 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46338778498",
+        "next": "Essayer profil v3-final sur poste physique avec Internet coupé après préparation, parcours et exports ; hors ligne complémentaire à réception en ligne."
+      },
+      {
+        "id": "F7_KIT",
+        "status": "TECH_VERIFIED",
+        "deps": [
+          "F3",
+          "F6_F7_PREP"
+        ],
+        "scope": "Kit local reproductible sans mutation des plateformes ; essai physique séparé. ; profil v3 épinglé au SHA 58fa46f9, 3 OS et 6 démarrages de santé CI, A6 conservé",
+        "next": "Préparer nouveau dossier --profile v3-final ; trois OS validés au périmètre santé CI, essai physique séparé.",
+        "evidence": "../f7/README.md ; ../PREPARATION_F7_SOUTENANCE_V01.md ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46255576602 ; profil v3 https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46327170959 ; ../f7/README.md ; profil v3-final https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46338778498"
+      },
+      {
+        "id": "ONLINE_V3_PREP",
+        "status": "TECH_VERIFIED",
+        "deps": [
+          "A6",
+          "F6_F7_PREP"
+        ],
+        "scope": "Entrée hébergement indépendante pour recette en ligne ; revue interne OFF, activation explicite sur instance à accès contrôlé ; aucune release scientifique.",
+        "next": "ONLINE_V3_HOST : action opérateur hébergeur puis recette en ligne.",
+        "evidence": "https://github.com/LMSEIF-UH2C/acpa-msmda/tree/deploy/v030-preview ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46262196727"
+      },
+      {
+        "id": "ONLINE_V3_HOST",
+        "status": "WAIT_HUMAN",
+        "owner": "porteur",
+        "deps": [
+          "ONLINE_V3_PREP"
+        ],
+        "scope": "Créer instance séparée Streamlit, OFF initialement, visibilité privée confirmée avant ON ; fournir URL attribuée, aucune release scientifique.",
+        "next": "Réception générale déclarée ; ne pas redemander le test général. SHA servi, accès privé et résultats individuels non documentés; compléter preuves ciblées seulement si nécessaires au passage publication.",
+        "evidence": "https://github.com/LMSEIF-UH2C/acpa-msmda/blob/deploy/v030-preview/docs/hosted-preview-v030.md ; URL et écran activé confirmés par captures du porteur le 29/11/2026, pas de vérification privée ni recette complète. ; code transféré SHA 46d8ef3bf344051ba91a5dc5c47c179ee89b88d3. ; PR83 fusionnée, branche deploy/v030-preview vérifiée au SHA 58fa46f9b5c0d481bf836560c8df729b67c24b6d ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46319493072 ; PR84 fusionnée SHA 51781611b0bb3524daba432bde63c7e544575c76 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46338612294 ; réception générale déclarée par porteur 30/11/2026 « C’est vérifié » ; ../FICHE_RECEPTION_V3_LIVREE_V01.md"
+      },
+      {
+        "id": "ONLINE_V3_UI",
+        "status": "TECH_VERIFIED",
+        "deps": [
+          "ONLINE_V3_PREP"
+        ],
+        "scope": "Restitution enseignant trilingue, identité v3, cinq cartes et couleurs, suppression visuelle des indicateurs internes, aucun changement moteur.",
+        "next": "Vérification effective Streamlit et accès contrôlé par porteur via ONLINE_V3_HOST.",
+        "evidence": "https://github.com/LMSEIF-UH2C/acpa-msmda/tree/staging/v030-ui-harmony ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46267324170 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46267441786 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46268208951 ; https://github.com/LMSEIF-UH2C/acpa-msmda/commit/46d8ef3bf344051ba91a5dc5c47c179ee89b88d3"
+      },
+      {
+        "id": "ONLINE_V3_INPUT",
+        "status": "TECH_VERIFIED",
+        "deps": [
+          "ONLINE_V3_UI"
+        ],
+        "scope": "Saisie et dictée, contexte partagé volontaire, proposition prudente de fonctions, correction/confirmation avant diagnostic expérimental.",
+        "next": "Recette distante et physique, EN/AR et micro réel; synchronisation et confidentialité Streamlit à vérifier.",
+        "evidence": "https://github.com/LMSEIF-UH2C/acpa-msmda/tree/staging/v030-combine-input ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46270004220 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46270072247 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46270957869 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46271252145 ; run 46271252145 ON/OFF success, artefacts 15313514198 et 15313244701, SHA testé et promu 34fa55704e3da3a232e2a38833c925da1ed4baa1."
+      },
+      {
+        "id": "ONLINE_V3_COMPOSITION",
+        "status": "TECH_VERIFIED",
+        "scope": "Composition exploratoire documentaire, pistes lexicales par rôle, familles de distribution distinctes, limites explicites, aucune admission scientifique ou garantie de coût/compatibilité",
+        "evidence": "https://github.com/LMSEIF-UH2C/acpa-msmda/pull/83 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46319493072 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46319499323 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46319499327 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46319759456",
+        "next": "SHA testé promu sur deploy/v030-preview; ONLINE_V3_HOST et F7_PHYSICAL WAIT_HUMAN, preuve F1, A7/F8 BLOCKED. Vérifier contrôle redondant post-promotion si non terminal."
+      },
+      {
+        "id": "ONLINE_V3_POST_PROMOTION_EVIDENCE",
+        "status": "TECH_VERIFIED",
+        "deps": [
+          "ONLINE_V3_COMPOSITION"
+        ],
+        "scope": "Vérification documentaire des preuves terminales post-promotion et préparation réception physique; aucune modification applicative ; adaptation du profil local F7 au SHA v3 livré (A6 conservé)",
+        "next": "Réception physique, contrôle hébergement et contraintes non vérifiées documentées ; gel fonctionnel.",
+        "evidence": "../FICHE_RECEPTION_V3_LIVREE_V01.md ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46319759456 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46327170959 ; PR84 https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46338612294 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46338778498 ; 7 ZIP SHA256/CRC vérifiés"
+      },
+      {
+        "id": "ONLINE_V3_COST_ROLE",
+        "status": "TECH_VERIFIED",
+        "deps": [
+          "ONLINE_V3_COMPOSITION",
+          "ONLINE_V3_POST_PROMOTION_EVIDENCE"
+        ],
+        "scope": "Qualifier les coûts par fonction et la pertinence des pistes, privilégier les preuves sans supprimer les alternatives inconnues, aucune admission ni garantie de coût",
+        "next": "Gel fonctionnel ; réception physique et contrôle d'hébergement. Réouverture uniquement anomalie reproductible bloquante ou décision explicite.",
+        "evidence": "https://github.com/LMSEIF-UH2C/acpa-msmda/pull/84 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46338284141 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46338289552 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46338289606 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46338612294 ; ../FICHE_RECEPTION_V3_LIVREE_V01.md"
+      },
+      {
+        "id": "ONLINE_V3_EDITORIAL_CLOSURE",
+        "status": "TECH_VERIFIED",
+        "deps": [
+          "ONLINE_V3_COST_ROLE",
+          "ONLINE_V3_POST_PROMOTION_EVIDENCE"
+        ],
+        "scope": "Consigner la réception déclarée du porteur et synthèse finale applicative, limites et preuves; pas de mutation applicative, admission ou publication.",
+        "next": "Clôture logicielle et synthèse documentaire établies ; publication séparée A7/F8 bloquée jusqu'à autorisation et preuves nécessaires.",
+        "evidence": "../BILAN_FINAL_APPLICATIF_V3_V01.md ; ../FICHE_RECEPTION_V3_LIVREE_V01.md ; ../RAPPORT_SCIENTIFIQUE_EVOLUTIF.md"
+      },
+      {
+        "id": "A7_FINAL_PREPARATION",
+        "status": "TECH_VERIFIED",
+        "deps": [
+          "ONLINE_V3_EDITORIAL_CLOSURE",
+          "A7_PREP"
+        ],
+        "scope": "Contrôler versionnage, droits, métadonnées, archivage et produire dossier de préparation final sur SHA PR84; sans publication ni mutation applicative.",
+        "next": "Intégrer les métadonnées sur branche de release isolée ; validation CFF et recette exacte avant diffusion. Droits, intégration Zenodo et autorisation distincte requis.",
+        "evidence": "../publication-v030/DOSSIER_A7_FINAL_V02.md ; ../publication-v030/MANIFESTE_PREPARATION.json"
+      },
+      {
+        "id": "A7_RELEASE_CANDIDATE",
+        "status": "TECH_VERIFIED",
+        "deps": [
+          "A7_FINAL_PREPARATION"
+        ],
+        "scope": "Candidat de publication isolé, validation métadonnées, CI et archive de preuve; aucune diffusion officielle.",
+        "next": "Candidat de version recetté, ne pas modifier main/deploy. Confirmer droits/auteurs, Zenodo intégration et autorisation distincte de diffusion ; contrôler tag et métadonnées finales. A7/F8 bloqués tant que conditions manquent.",
+        "evidence": "https://github.com/LMSEIF-UH2C/acpa-msmda/tree/release/v0.3.0 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46379716232 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46379716199 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46379716151 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46379716297 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46379716193 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46379716206 ; ../publication-v030/DOSSIER_A7_FINAL_V02.md"
+      },
+      {
+        "id": "A7_GITHUB_PUBLICATION",
+        "status": "TECH_VERIFIED",
+        "deps": [
+          "A7_RELEASE_CANDIDATE"
+        ],
+        "scope": "Publication de la release par le porteur et vérification du tag exact.",
+        "evidence": "https://github.com/LMSEIF-UH2C/acpa-msmda/releases/tag/v0.3.0 ; 0bd7b05453bef68c9d46cb7667d9d8746973c479",
+        "next": "Contrôle Zenodo séparé."
+      },
+      {
+        "id": "A7_ZENODO_PUBLICATION",
+        "status": "TECH_VERIFIED",
+        "deps": [
+          "A7_GITHUB_PUBLICATION"
+        ],
+        "scope": "Vérification visuelle de la publication Zenodo, DOI de version et concept, historique et auteurs.",
+        "evidence": "Captures porteur 30/11/2026 ; https://doi.org/10.5281/zenodo.24680570 ; https://doi.org/10.5281/zenodo.23244628",
+        "next": "Contrôler indépendamment métadonnées et octets archive lorsque accessibles; ne pas republier."
+      },
+      {
+        "id": "A7_FINAL_REPORT",
+        "status": "TECH_VERIFIED",
+        "deps": [
+          "A7_GITHUB_PUBLICATION",
+          "A7_ZENODO_PUBLICATION"
+        ],
+        "scope": "Synthèse documentaire illustrée de clôture applicative et développement méthodologique exploratoire; sans validation empirique nouvelle.",
+        "evidence": "PDF et MD remis au porteur dans la conversation, source rev164; registre et rapport maître rev165.",
+        "next": "Validation éditoriale du porteur; contrôle indépendant de l'archive Zenodo si accessible; article confirmatoire distinct."
+      }
+    ],
+    "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",
+    "pr": 82,
+    "regression_status": "FINAL_CONFIG_VERIFIED_BOUNDED",
+    "next_task": "A7",
+    "dual_entry": {
+      "stable": "v0.2.0 baseline, default",
+      "experimental": "opt-in separate route; no automatic switch or promotion before documented owner acceptance and applicable evidence gates"
+    },
+    "acceptance_policy": {
+      "decision_date": "2026-11-28",
+      "authority": "project_owner_communicating_laboratory_team_orientations",
+      "scope": "experimental application v0.3.0",
+      "original_framework": "reuse existing study 3 validation; no repeat expert panel",
+      "A6": "documented internal acceptance by project owner communicating team orientations, with AI assistance; no claim of independent external validation",
+      "scientific_confirmatory_gates": "unchanged; separate research scope",
+      "publication": "explicit owner approval and applicable evidence/rights requirements"
+    },
+    "dual_version_orientation": {
+      "recorded_date": "2026-11-29",
+      "v020": "prolongement opérationnel étude 5, référence stable à préserver",
+      "v030": "prolongement opérationnel étude 6, candidat expérimental distinct",
+      "evidence": "../PLAN_ACTION_FINAL_DEUX_VERSIONS_V01.md",
+      "scientific_mapping": "V191 vérifiée pour ancrage documentaire ; filiation cumulative E1–E6 dans RAPPORT_SCIENTIFIQUE_EVOLUTIF.md ; pas de transfert empirique",
+      "preservation_policy": "Aucun abandon des acquis fonctionnels de chaque plateforme. Réconciliation scientifique documentaire, non restriction ou refonte applicative. Extensions seulement après autorisation et tests de non-régression.",
+      "policy_revision": 111
+    },
+    "hosted_preview_delivery": {
+      "branch": "deploy/v030-preview",
+      "candidate_sha": "51781611b0bb3524daba432bde63c7e544575c76",
+      "previous_sha": "58fa46f9b5c0d481bf836560c8df729b67c24b6d",
+      "stable_main_sha": "b4727bf9f200ee58c7b0920f9f153ef4ae05127d",
+      "accepted_a6_sha": "09420373213e10951d2fca6239b480022c0a021c",
+      "pr": 84,
+      "promotion": "fast-forward CAS, PR merged, branch identical to tested candidate",
+      "post_promotion_run": 46338612294,
+      "post_promotion_status": "success",
+      "streamlit_sync": "NOT_VERIFIED",
+      "visibility": "NOT_VERIFIED",
+      "rollback": "Conserver SHA précédent; si régression, créer un commit de réversion non destructif ou restauration par opérateur autorisé, test et CAS; ne pas déplacer main ni effacer historique.",
+      "release": "GITHUB_ZENODO_PUBLISHED_ARCHIVE_CHECK_PENDING",
+      "post_promotion_artifacts": [
+        15340119855,
+        15341003641
+      ],
+      "local_kit_v3": {
+        "status": "TECH_VERIFIED_HEALTH_ONLY",
+        "profile": "v3-final",
+        "sha": "51781611b0bb3524daba432bde63c7e544575c76",
+        "run_id": 46338778498,
+        "artifacts": [
+          15341405146,
+          15341197938,
+          15340508432
+        ],
+        "physical_offline": "NOT_VERIFIED"
+      },
+      "previous_delivery": {
+        "candidate_sha": "58fa46f9b5c0d481bf836560c8df729b67c24b6d",
+        "previous_sha": "34fa55704e3da3a232e2a38833c925da1ed4baa1",
+        "pr": 83,
+        "post_promotion_run": 46319759456,
+        "post_promotion_status": "success",
+        "post_promotion_artifacts": [
+          15333337415,
+          15333531833
+        ],
+        "local_kit_v3": {
+          "status": "TECH_VERIFIED_HEALTH_ONLY",
+          "profile": "v3",
+          "sha": "58fa46f9b5c0d481bf836560c8df729b67c24b6d",
+          "run_id": 46327170959,
+          "artifacts": [
+            15335728494,
+            15336277602,
+            15336547627
+          ],
+          "physical_offline": "NOT_VERIFIED"
+        }
+      },
+      "feature_scope": "FROZEN_AFTER_OWNER_RECEPTION_DECLARATION",
+      "pre_promotion_artifacts": [
+        15341022320,
+        15340602888
+      ],
+      "proof_archives_verified_sha256_crc": 7,
+      "owner_reception": {
+        "status": "GENERAL_RECEPTION_DECLARED",
+        "date": "2026-11-30",
+        "statement": "C’est vérifié",
+        "context": "Invitation à tester les deux plateformes sur iPhone",
+        "individual_scenarios": "NOT_DOCUMENTED",
+        "streamlit_sha": "NOT_VERIFIED",
+        "visibility": "NOT_VERIFIED",
+        "physical_offline": "NOT_VERIFIED"
+      },
+      "release_preparation": {
+        "status": "GITHUB_ZENODO_PUBLISHED_ARCHIVE_CHECK_PENDING",
+        "target_version": "0.3.0",
+        "functional_base": "51781611b0bb3524daba432bde63c7e544575c76",
+        "release_sha": "0bd7b05453bef68c9d46cb7667d9d8746973c479",
+        "target_tag": "v0.3.0",
+        "tag_lookup": "EXISTS_VERIFIED_EXACT_SHA",
+        "release_lookup": "PUBLISHED_VERIFIED",
+        "historical_tag_sha": "f489c91c36df070c0d70a9a52f061276174a2de9",
+        "historical_release_id": 458703284,
+        "zenodo_integration": "ARCHIVAL_CONFIRMED_BY_OWNER_SCREENSHOTS",
+        "archive_v2": "NOT_VERIFIED",
+        "cff_validation": "PASS",
+        "rights": "OWNER_CONFIRMED_EXISTING_LICENSE_SCOPE",
+        "manifest": "../publication-v030/MANIFESTE_PREPARATION.json",
+        "candidate_branch": "release/v0.3.0",
+        "candidate_runs": [
+          46379716232,
+          46379716199,
+          46379716151,
+          46379716297,
+          46379716193,
+          46379716206
+        ],
+        "archive_proof": {
+          "id": 15358440910,
+          "run_id": 46379716297,
+          "source_sha256": "1855ed76e6afa3ff7f57d9755025d6f05dfa11589b1959503375bea7d4579965",
+          "outer_sha256": "7e1434495e0758e21a96d3e60eab7200dcb3fd044b935f8b213490b9f47b8229",
+          "files": 339,
+          "tree_reconstructed": true
+        },
+        "candidate_tree": "cad6e949ca4c1e99d2c0e9d950e616aefa64ac48",
+        "security": {
+          "status": "PASS_BOUNDED",
+          "run_id": 46379716193,
+          "declared_dependencies": 50,
+          "audited_dependencies": 50,
+          "known_advisories": 0,
+          "secret_matches": 0,
+          "refs": 93,
+          "commits": 881
+        },
+        "proof_archive_ids": [
+          15358440910,
+          15357538091,
+          15357134299,
+          15358281511,
+          15358171764
+        ],
+        "zenodo_check": {
+          "date": "2026-11-30",
+          "github_v030_tag": "404",
+          "github_v030_release": "ABSENT_FROM_LIST",
+          "hooks": "CONNECTOR_NOT_ALLOWED",
+          "installation": "CONNECTOR_NOT_ALLOWED",
+          "historical_record": "UNREACHABLE",
+          "datacite": "UNREACHABLE",
+          "next": "Independent metadata and deposited archive verification if accessible; no republication",
+          "owner_screenshot": {
+            "date": "2026-11-30",
+            "repository": "LMSEIF-UH2C/acpa-msmda",
+            "enabled": true,
+            "displayed_doi": "10.5281/zenodo.24544420",
+            "dashboard_freshness": "updated 2 months ago",
+            "live_webhook": "NOT_VERIFIED",
+            "sync_now_clicked_before_capture": true,
+            "sync_success": "NOT_INDEPENDENTLY_VERIFIED"
+          },
+          "v030_doi": "10.5281/zenodo.24680570"
+        },
+        "authors": "OWNER_CONFIRMED_EXISTING_ORDER",
+        "dual_version": "OWNER_CONFIRMED_V2_PRESERVED",
+        "owner_decision": {
+          "date": "2026-11-30",
+          "statement": "Je confirme les 3",
+          "scope": [
+            "existing authors and order",
+            "MIT code and separate resource licences",
+            "publish V3 without replacing V2"
+          ],
+          "publication_action": "OWNER_PUBLISHED_VERIFIED",
+          "independent_rights_audit": "NOT_PERFORMED"
+        },
+        "github_release": {
+          "id": 463214714,
+          "tag": "v0.3.0",
+          "sha": "0bd7b05453bef68c9d46cb7667d9d8746973c479",
+          "published_at": "2026-11-30T10:31:38Z",
+          "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/releases/tag/v0.3.0",
+          "latest": true,
+          "draft": false,
+          "prerelease": false
+        },
+        "doi_v3": "10.5281/zenodo.24680570",
+        "concept_doi": "10.5281/zenodo.23244628",
+        "zenodo_publication": {
+          "record_id": 24680570,
+          "doi": "10.5281/zenodo.24680570",
+          "concept_doi": "10.5281/zenodo.23244628",
+          "version": "v0.3.0",
+          "publication_date": "2026-11-30",
+          "resource_type": "Software",
+          "access": "Open",
+          "source": "Owner screenshots",
+          "github_release": "v0.3.0",
+          "authors_displayed": [
+            "Moudettir, Youness",
+            "Ouhrir, Siham",
+            "Lotfi, Said"
+          ],
+          "orcid_icons_visible": true,
+          "openAIRE_displayed": true,
+          "api_verification": "UNAVAILABLE",
+          "archive_byte_verification": "PENDING",
+          "versions": [
+            {
+              "version": "v0.1.1",
+              "doi": "10.5281/zenodo.23244629",
+              "date": "2026-10-08"
+            },
+            {
+              "version": "v0.2.0-rc.1",
+              "doi": "10.5281/zenodo.24496151",
+              "date": "2026-11-24"
+            },
+            {
+              "version": "v0.2.0",
+              "doi": "10.5281/zenodo.24544420",
+              "date": "2026-11-25"
+            },
+            {
+              "version": "v0.3.0",
+              "doi": "10.5281/zenodo.24680570",
+              "date": "2026-11-30"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "documentation_policy": {
+    "negative_results": "append_only_events_and_retests",
+    "register": "../REGISTRE_ECHECS_ANOMALIES_LIMITES_V01.md",
+    "scope": "all technical and scientific passes, retain original failures and distinguish limitations",
+    "requested_on": "2026-11-28"
+  },
+  "governance": {
+    "date": "2026-11-28",
+    "decision_channel": "project owner communicating team orientations after consultation with co-supervisors and laboratory colleagues, as stated by owner",
+    "scope": "project operational and scientific steering decisions",
+    "attribution": "owner-reported team orientation; not independently verified institutional authorization",
+    "rule": "Do not request duplicate approval of explicit decisions; preserve decision evidence and distinguish empirical validation and formal approvals."
+  }
+}

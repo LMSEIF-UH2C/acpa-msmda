@@ -1,0 +1,13 @@
+# ACPA/MSMDA v0.3.0 — notes de version proposées (non publiées)
+Base fonctionnelle : 51781611b0bb3524daba432bde63c7e544575c76 (PR84). SHA de publication à produire et retester. Date et DOI propres à la V3 non attribués.
+
+## FR
+Démonstrateur de recherche trilingue pour l'EPS : maintien de la sélection contextualisée, de l'espace enseignant, du studio et du laboratoire ; consolidation de Combiner, avec expression libre ou dictée, confirmation des besoins et contraintes, recherche par rôle, filtrage contextuel, familles de plateformes, alternatives et limites. Distinction des indices diagnostiques et des pistes indirectes, des coûts documentés par fonction et du coût de séance non établi. L'admission scientifique reste indépendante.
+
+La base PR84 a réussi 357 tests distincts en modes ON/OFF avant et après fusion (1 428 exécutions), contrôles R/Web, 12 exécutions navigateur (6 cas distincts répétés) et six démarrages locaux sur trois OS. Réception générale déclarée par le porteur ; pas de validation détaillée du micro, de l'hébergement ni de l'usage hors réseau. Les essais ne démontrent ni efficacité pédagogique, ni sécurité exhaustive, ni préparation institutionnelle.
+
+## EN
+Trilingual physical education research demonstrator preserving contextual selection, teacher space, teaching studio and Laboratory. Exploratory role-based technology composition now includes free-text or dictated requests, confirmation of needs and constraints, platform-family grouping, alternative combinations and unresolved needs. Diagnostic cues and indirect leads are distinguished, as are advertised function cost and unverified session cost. Scientific admission remains independent. The tested functional base passed 357 distinct tests in ON/OFF modes before and after integration, R and web checks, browser acceptance and local health checks. These are not evidence of educational effectiveness or institutional production readiness. Version 0.2.0 remains separate.
+
+Original code MIT; illustrations CC BY 4.0 to the extent of rights held; OpenMoji CC BY-SA 4.0; fonts retain their own licences. See NOTICE. No patent grant is asserted.
+[PR84](https://github.com/LMSEIF-UH2C/acpa-msmda/pull/84) · [CI pré-fusion](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46338284141) · [CI post-fusion](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46338612294) · [R](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46338289552) · [Web](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46338289606) · [Kit local](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46338778498).

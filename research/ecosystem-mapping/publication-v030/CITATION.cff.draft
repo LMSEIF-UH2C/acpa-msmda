@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "Please cite the exact software version, using its DOI once assigned."
+type: software
+title: "ACPA/MSMDA: EPS Technology Evaluation and Teaching Assistant"
+authors:
+  - family-names: "Moudettir"
+    given-names: "Youness"
+    affiliation: "LMSEIF, École Normale Supérieure de Casablanca, Hassan II University of Casablanca"
+    orcid: "https://orcid.org/0000-0002-6793-740X"
+  - family-names: "Ouhrir"
+    given-names: "Siham"
+    affiliation: "LMSEIF, École Normale Supérieure de Casablanca, Hassan II University of Casablanca"
+    orcid: "https://orcid.org/0000-0001-9870-5655"
+  - family-names: "Lotfi"
+    given-names: "Said"
+    affiliation: "LMSEIF, École Normale Supérieure de Casablanca, Hassan II University of Casablanca"
+    orcid: "https://orcid.org/0000-0002-0008-6145"
+repository-code: "https://github.com/LMSEIF-UH2C/acpa-msmda"
+license: "MIT"
+keywords:
+  - physical education
+  - educational technology
+  - context-aware recommendation
+  - heuristic ranking
+  - exploratory technology composition
+  - pedagogical scenarios
+  - Morocco
+version: "0.3.0"
+abstract: >-
+  Trilingual research demonstrator for physical education technology
+  evaluation, contextual selection, exploratory technology composition
+  and teaching support. Role-based documentary leads, platform-family
+  constraints and unresolved needs are distinguished from scientific
+  admission. The teaching studio and field Laboratory are retained.
+  The implementation is distinct from the doctoral prototype evaluated
+  in associated studies. Software tests establish bounded computational
+  and interface behaviour, not educational effectiveness or institutional
+  production readiness. Original code is MIT; third-party resources
+  retain their separate licences described in NOTICE.

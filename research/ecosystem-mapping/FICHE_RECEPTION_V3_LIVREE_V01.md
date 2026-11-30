@@ -1,0 +1,60 @@
+# Fiche de réception — ACPA/MSMDA v3 livrée
+
+30 novembre 2026 — document de contrôle technique et pratique, non validation scientifique ni autorisation de publication. Données fictives exclusivement.
+
+## 1. Références de livraison
+
+| Référence | SHA / résultat |
+|---|---|
+| v2 stable maintenue | b4727bf9f200ee58c7b0920f9f153ef4ae05127d |
+| A6 accepté (historique) | 09420373213e10951d2fca6239b480022c0a021c |
+| v3 livrée (deploy/v030-preview) | 58fa46f9b5c0d481bf836560c8df729b67c24b6d |
+| Retour arrière à préparer si nécessaire | 34fa55704e3da3a232e2a38833c925da1ed4baa1 |
+| PR83 | fusionnée ; fast-forward CAS |
+| Recette avant fusion | [46319493072](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46319493072), ON/OFF success, 350 tests distincts dans chaque mode |
+| Recette après fusion | [46319759456](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46319759456), ON/OFF success, 350 tests dans chaque mode |
+| Profil F7 v3 | [46327170959](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46327170959), démarrage CI à confirmer |
+
+Les deux recettes du même SHA représentent 1 400 exécutions de 350 tests distincts. Ne pas les présenter comme 1 400 méthodes distinctes, ni comme une validation de l'efficacité pédagogique. Les tests navigateur couvrent navigation FR/AR/EN, largeur 390 px et 320 px en mode ON, saisie FR de bout en bout, visibilité du composant de dictée, contrôle de route OFF et simulation fictive. Le parcours arabe/anglais intégral avec soumission et le microphone physique ne sont pas attestés par ce script. Les erreurs simulées TypeError dans les tests du laboratoire servent à vérifier la conservation des tableaux/exports après panne graphique (tests/test_lab_results.py et tests/test_lab_runtime.py).
+
+Artefacts après fusion, métadonnées GitHub vérifiées (ZIP non téléchargés indépendamment) :
+- [ON 15333337415](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46319759456/artifacts/15333337415) — sha256:15bd9c645eec0a53ba4101db962b9926103d52ad3c54fc87a02918156d5c42da
+- [OFF 15333531833](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46319759456/artifacts/15333531833) — sha256:a18f765f67cae9efc2613ddcfe1ff61116f6bc083fa6b369251a11a69b6efa68
+
+## 2. Réception sur les appareils réels
+
+Date et heure : à renseigner. OS / navigateur / appareil : à renseigner. SHA effectivement servi : à renseigner depuis le tableau de bord ou logs authentifiés (la seule couleur de l'interface ne constitue pas une preuve de SHA). Vérifier dépôt, branche deploy/v030-preview, entrée app_preview.py, Python 3.12, et restriction d'accès avant ON. Ne pas partager de secrets. L'accès aux deux URL depuis l'outil d'intervention retourne DisabledError : disponibilité réelle et visibilité non vérifiées.
+
+| ID | Action | Attendu | État physique |
+|---|---|---|---|
+| R01 | Ouvrir [v2](https://acpa-msmda.streamlit.app/) et [v3](https://acpa-msmda-v3.streamlit.app/) séparément | Deux instances distinctes, v2 préservée, v3 synchronisée au SHA ci-dessus | NON TESTÉ |
+| R02 | Sur iPhone, ouvrir Explorer / Sélectionner puis Combiner et revenir | Cinq onglets, vert/bleu distincts, pas de défilement horizontal ou compteur interne | NON TESTÉ |
+| R03 | Soumettre F03/F05/F10 obligatoires ; F06/F04/F02/F01 facultatifs ; 0 DH, 30 appareils, Internet autorisé | Pistes et alternatives réelles, sources, limites explicites ; aucun coût, conformité ni couverture validés par simple correspondance | NON TESTÉ |
+| R04 | Même cas, famille iPhone/iPad, puis Android si disponible | Composition d'une seule famille, pistes partielles autorisées | NON TESTÉ |
+| R05 | Un appareil, 0 DH, sans Internet ; puis aucun appareil | Pistes hors ligne annoncées, aucune piste si zéro appareil | NON TESTÉ |
+| R06 | Écrire en FR, AR et EN puis dicter une demande fictive ; confirmer le formulaire | Saisie modifiable, aucune mutation automatique du contexte partagé ; aucune donnée d'élève | NON TESTÉ |
+| R07 | Mesures fictives, analyse, graphique et export ; studio et cahier journalier | Modules conservés et export utilisable | NON TESTÉ |
+| R08 | Tableau de bord de l'hébergeur : vérifier restriction d'accès et SHA servi | Accès contrôlé confirmé ; panneau de revue interne désactivé ; aucune modification v2 | NON TESTÉ |
+| R09 | Préparer le profil F7 v3 sur le poste, couper réellement Wi-Fi/Ethernet et démarrer sur 8510/8511 | Deux serveurs localhost et parcours essentiels/exports disponibles sans réseau, liens tiers non ouverts | NON TESTÉ |
+
+Consigner date, captures sans données personnelles, PASS/FAIL/NON TESTÉ, anomalie et correction. Les statuts d'acceptation humaine ne changent pas sans preuve. Ne pas ouvrir de données réelles ou filmer des élèves pour tester les outils.
+
+## 3. Contrôle documentaire ciblé du résultat FR (30/11/2026)
+
+Les trois pistes ci-dessous sont celles de la recette du moteur et non des outils nouvellement admis. Consultation des pages officielles ; aucune installation, test de licence marocaine ou validation de terrain.
+
+| Piste | Ce que la documentation permet de dire | Limite pour le scénario 0 DH |
+|---|---|---|
+| Alpha Progression | Suivi manuel de musculation, mesures, vidéos et export CSV gratuits annoncés ; graphiques et évaluations avancées Pro | F03/F10 restent contextuels ; diagnostic EPS et suivi collectif non établis. Ne pas assimiler un suivi individuel à une évaluation scolaire. |
+| Interval Timer X | Minuteur d'intervalles, compteur et routines ; export/import, combinaisons illimitées et options avancées premium | F05/F06 plausibles pour organiser le temps de pratique ; la mesure de performance individuelle, l'accessibilité, le coût exact et la capacité collective restent inconnus. |
+| CoachNow | Analyse vidéo, communication et stockage avec abonnements et essai de 7 jours annoncés | Gratuité durable pour F04 non démontrée ; piste conditionnelle, à écarter d'une composition déclarée compatible 0 DH tant que coût nul et contraintes ne sont pas établis. |
+
+Sources : [guide éditeur Alpha Progression](https://alphaprogression.com/en/blog/alpha-progression-guide), [fiche App Store Interval Timer X](https://apps.apple.com/us/app/interval-timer-x-workout-timer/id1448144846?platform=ipad), [tarifs CoachNow](https://coachnow.com/pricing). Les déclarations d'éditeurs ne constituent pas une validation indépendante.
+
+Décision de réception : conserver les pistes exploratoires comme telles. Le budget par fonction, l'évaluation diagnostique spécifique à l'EPS et la capacité simultanée ne sont pas validés ; ne pas présenter la composition comme immédiatement opérationnelle à 0 DH. Aucune modification du moteur, de la fiche catalogue ni du registre d'admission dans cette passe ; une correction algorithmique ultérieure nécessiterait une règle généralisable, des données de coût par fonction et une nouvelle recette du SHA.
+
+## 4. Démarrage local — référence récente
+
+Consulter [f7/README.md](f7/README.md) et utiliser le nouveau profil explicite `v3` dans un dossier distinct. Le profil A6 reste disponible. Le kit démarre app.py sur localhost avec registre préparé avant la coupure. La recette hébergée ON/OFF et les contrôles de santé locaux ne prouvent pas la coupure réelle du réseau.
+
+Les jalons A7/F8 et la validation confirmatoire de recherche restent inchangés.

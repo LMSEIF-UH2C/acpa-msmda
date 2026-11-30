@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 141,
+  "revision": 142,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
@@ -11,9 +11,10 @@
     "acquired_utc": "2026-11-30",
     "base_head": "64f8b348978326dc1c2eda4da5d499931945c459",
     "run_refs": [
-      46319759456
+      46319759456,
+      46327170959
     ],
-    "resume_note": "Recette post-promotion confirmée. Écart F7 découvert : kit historique épinglé A6. Profil explicite v3 ajouté au kit sans modifier A6/main/deploy ; recette F7 dédiée à suivre."
+    "resume_note": "F7 v3 CI en cours 46327170959 ; fiche réception et vérification documentaire des trois pistes FR ; coût CoachNow non compatible à 0 DH sans preuve spécifique. Aucune nouvelle admission ni modification applicative."
   },
   "last_handoff": {
     "actor": "interactive_assistant",
@@ -518,7 +519,8 @@
           "ONLINE_V3_COMPOSITION"
         ],
         "scope": "Vérification documentaire des preuves terminales post-promotion et préparation réception physique; aucune modification applicative ; adaptation du profil local F7 au SHA v3 livré (A6 conservé)",
-        "next": "Contrôler recette CI du profil v3 et réception physique séparée."
+        "next": "Lire conclusion terminale F7 et preuves, consigner puis libérer verrou. R01–R09 physiques à réaliser.",
+        "evidence": "../FICHE_RECEPTION_V3_LIVREE_V01.md ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46319759456 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46327170959"
       }
     ],
     "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",

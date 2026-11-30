@@ -274,3 +274,7 @@ Retour arrière : conserver référence 34fa55704e3da3a232e2a38833c925da1ed4baa1
 
 ## Rev140 — réservation réception documentaire
 30/11/2026 — interactive_assistant, INT-APP-V3-RECEPTION-0004. Run 46319759456 terminal success, SHA 58fa46f9 confirmé. Reprise autorisée par demande de continuation; uniquement preuves post-promotion et réception documentaire, aucun changement de code, de visibilité, ni publication.
+
+
+## Rev141 — alignement du kit local sur la livraison v3
+30/11/2026 — INT-APP-V3-RECEPTION-0004. Le kit F7 historique pointait encore sur A6, et non le SHA promu. Ajout d'un profil explicite v3 épinglé à 58fa46f9b5c0d481bf836560c8df729b67c24b6d, manifeste avec contrôle de profil, ancien profil A6 et anciens dossiers conservés. Le workflow F7 vérifie désormais le profil v3 sur trois OS ; résultat non présumé. Run post-promotion 46319759456 terminal success (350 tests chacun ON/OFF ; artefacts 15333337415 et 15333531833). Les traces 'closed' proviennent de tests injectant volontairement une panne de graphique. Aucune mutation du code applicatif ni des branches main et deploy, aucune publication. Verrou conservé pour le suivi du nouveau kit.

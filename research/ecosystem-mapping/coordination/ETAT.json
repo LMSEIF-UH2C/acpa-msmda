@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 140,
+  "revision": 141,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
@@ -13,7 +13,7 @@
     "run_refs": [
       46319759456
     ],
-    "resume_note": "Clôture documentaire de la recette post-promotion terminale et fiche de réception, sans modification du code ni validation physique."
+    "resume_note": "Recette post-promotion confirmée. Écart F7 découvert : kit historique épinglé A6. Profil explicite v3 ajouté au kit sans modifier A6/main/deploy ; recette F7 dédiée à suivre."
   },
   "last_handoff": {
     "actor": "interactive_assistant",
@@ -517,8 +517,8 @@
         "deps": [
           "ONLINE_V3_COMPOSITION"
         ],
-        "scope": "Vérification documentaire des preuves terminales post-promotion et préparation réception physique; aucune modification applicative",
-        "next": "Consigner résultats, limites et fiche de réception, libérer verrou."
+        "scope": "Vérification documentaire des preuves terminales post-promotion et préparation réception physique; aucune modification applicative ; adaptation du profil local F7 au SHA v3 livré (A6 conservé)",
+        "next": "Contrôler recette CI du profil v3 et réception physique séparée."
       }
     ],
     "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",
@@ -556,11 +556,15 @@
       "pr": 83,
       "promotion": "fast-forward CAS, PR merged, branch identical to tested candidate",
       "post_promotion_run": 46319759456,
-      "post_promotion_status": "in_progress",
+      "post_promotion_status": "success",
       "streamlit_sync": "NOT_VERIFIED",
       "visibility": "NOT_VERIFIED",
       "rollback": "Conserver SHA précédent; si régression, créer un commit de réversion non destructif ou restauration par opérateur autorisé, test et CAS; ne pas déplacer main ni effacer historique.",
-      "release": "NOT_AUTHORIZED"
+      "release": "NOT_AUTHORIZED",
+      "post_promotion_artifacts": [
+        15333337415,
+        15333531833
+      ]
     }
   },
   "documentation_policy": {

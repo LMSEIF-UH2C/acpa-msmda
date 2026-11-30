@@ -20,6 +20,13 @@ VERSIONS = {
     "candidate": ("09420373213e10951d2fca6239b480022c0a021c", 8511),
 }
 
+# Keep the historically accepted A6 profile unchanged. The v3 profile is an
+# explicit opt-in, pinned to the exact technically tested deployment commit.
+PROFILES = {
+    "a6": VERSIONS,
+    "v3": {**VERSIONS, "candidate": ("58fa46f9b5c0d481bf836560c8df729b67c24b6d", 8511)},
+}
+
 def digest(path):
     with path.open("rb") as f:
         return hashlib.file_digest(f, "sha256").hexdigest()
@@ -38,29 +45,30 @@ def clean_env():
     env.update(PIP_DISABLE_PIP_VERSION_CHECK="1", PIP_CONFIG_FILE=os.devnull, STREAMLIT_BROWSER_GATHER_USAGE_STATS="false")
     return env
 
-def check_source(workspace, mode):
+def check_source(workspace, mode, versions=VERSIONS):
     source = workspace / mode
-    if output("git", "rev-parse", "HEAD", cwd=source) != VERSIONS[mode][0]:
+    if output("git", "rev-parse", "HEAD", cwd=source) != versions[mode][0]:
         raise RuntimeError("Unexpected commit: " + mode)
     if output("git", "status", "--porcelain", "--untracked-files=no", cwd=source):
         raise RuntimeError("Tracked source files changed: " + mode)
 
-def prepare(workspace, repo):
+def prepare(workspace, repo, profile="a6"):
+    versions = PROFILES[profile]
     workspace.mkdir(parents=True, exist_ok=True)
     if any(workspace.iterdir()):
         raise RuntimeError("Preparation requires a new empty workspace")
     evidence = workspace / "evidence"
     evidence.mkdir()
     (workspace / "state").mkdir()
-    manifest = {"python": platform.python_version(), "platform": platform.platform(), "architecture": platform.machine(), "versions": {}}
+    manifest = {"python": platform.python_version(), "platform": platform.platform(), "architecture": platform.machine(), "profile": profile, "versions": {}}
     env = clean_env()
-    for mode, (sha, port) in VERSIONS.items():
+    for mode, (sha, port) in versions.items():
         source = workspace / mode
         wheels = workspace / ("wheels-" + mode)
         wheels.mkdir()
         run("git", "clone", "--no-hardlinks", "--no-checkout", repo, source)
         run("git", "checkout", "--detach", sha, cwd=source)
-        check_source(workspace, mode)
+        check_source(workspace, mode, versions)
         run(sys.executable, "-m", "venv", workspace / ("venv-" + mode))
         py = python_for(workspace, mode)
         req = source / "requirements.txt"
@@ -78,20 +86,23 @@ def prepare(workspace, repo):
     register = workspace / "state/candidate-register.sqlite"
     run(python_for(workspace, "candidate"), "scripts/build_experimental_register.py", "--db", register, "--date", "2026-11-28", cwd=workspace / "candidate", env=env)
     manifest["register_sha256"] = digest(register)
-    for mode in VERSIONS:
-        check_source(workspace, mode)
+    for mode in versions:
+        check_source(workspace, mode, versions)
     (workspace / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     print("F7_PREPARED: disconnect Internet before running the start command.")
 
-def verify(workspace):
+def verify(workspace, profile="a6"):
+    versions = PROFILES[profile]
     manifest = json.loads((workspace / "manifest.json").read_text(encoding="utf-8"))
+    if manifest.get("profile", "a6") != profile:
+        raise RuntimeError("Workspace profile mismatch; use the profile selected at preparation")
     if manifest["architecture"] != platform.machine() or manifest["python"] != platform.python_version() or manifest["platform"] != platform.platform():
         raise RuntimeError("Use the same OS, architecture and Python version as preparation")
     if digest(workspace / "state/candidate-register.sqlite") != manifest["register_sha256"]:
         raise RuntimeError("Experimental register changed")
     env = clean_env()
-    for mode, (sha, port) in VERSIONS.items():
-        check_source(workspace, mode)
+    for mode, (sha, port) in versions.items():
+        check_source(workspace, mode, versions)
         v = manifest["versions"][mode]
         if v["commit"] != sha or v["port"] != port or digest(workspace / mode / "requirements.txt") != v["requirements_sha256"]:
             raise RuntimeError("Version manifest mismatch: " + mode)
@@ -123,14 +134,15 @@ def health(process, port):
         time.sleep(1)
     raise RuntimeError("Health check timed out: " + str(port))
 
-def start(workspace, smoke):
-    manifest = verify(workspace)
-    for _, port in VERSIONS.values():
+def start(workspace, smoke, profile="a6"):
+    versions = PROFILES[profile]
+    manifest = verify(workspace, profile)
+    for _, port in versions.values():
         check_port(port)
     processes = []
     logs = []
     try:
-        for mode, (_, port) in VERSIONS.items():
+        for mode, (_, port) in versions.items():
             env = clean_env()
             env.update(ACPA_EXPERIMENTAL_ECOSYSTEM="1" if mode == "candidate" else "0",
                        ACPA_EXPERIMENTAL_INTERNAL_REVIEW="0",
@@ -168,8 +180,8 @@ def start(workspace, smoke):
             log.close()
         if digest(workspace / "state/candidate-register.sqlite") != manifest["register_sha256"]:
             raise RuntimeError("Register changed during launch")
-        for mode in VERSIONS:
-            check_source(workspace, mode)
+        for mode in versions:
+            check_source(workspace, mode, versions)
 
 def main():
     if sys.version_info[:2] != (3, 12):
@@ -179,15 +191,17 @@ def main():
     parser.add_argument("workspace", type=Path)
     parser.add_argument("--repo", default=REPO, help="Git repository URL or local clone with both commits")
     parser.add_argument("--smoke", action="store_true", help="Stop after both local health checks")
+    parser.add_argument("--profile", choices=tuple(PROFILES), default="a6",
+                        help="a6: accepted historical candidate; v3: consolidated preview SHA")
     args = parser.parse_args()
     workspace = args.workspace.expanduser().resolve()
     if args.action == "prepare":
-        prepare(workspace, args.repo)
+        prepare(workspace, args.repo, args.profile)
     elif args.action == "verify":
-        verify(workspace)
+        verify(workspace, args.profile)
         print("F7_INTEGRITY_PASS")
     else:
-        start(workspace, args.smoke)
+        start(workspace, args.smoke, args.profile)
 
 if __name__ == "__main__":
     main()

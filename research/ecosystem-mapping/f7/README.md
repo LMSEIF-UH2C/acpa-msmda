@@ -37,3 +37,15 @@ Secours : conserver hors ligne les [preuves F3](https://github.com/LMSEIF-UH2C/a
 
 ## Recette technique du kit (rev118)
 Trois jobs CI réussis (Windows AMD64, macOS arm64, Ubuntu x86_64), deux instances chacun ; [workflow](https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46255576602). Archives de preuve contrôlées. Le réseau n'a pas été physiquement coupé lors des smoke tests ; la réception physique décrite ci-dessus reste obligatoire. Préparer sur le même poste et ne pas changer les versions épinglées.
+
+## Profil v3 consolidé — 30/11/2026
+Le profil historique `a6` reste disponible par défaut et ne change pas de SHA. Pour préparer la v3 effectivement intégrée sur la branche de déploiement, utiliser un **nouveau** dossier, et préciser le même profil à chaque commande. Le profil est enregistré dans le manifeste ; un dossier préparé pour A6 ne peut pas être démarré comme v3.
+
+| Profil | Stable (port 8510) | Candidat (port 8511) |
+|---|---|---|
+| a6 (défaut) | b4727bf9f200ee58c7b0920f9f153ef4ae05127d | 09420373213e10951d2fca6239b480022c0a021c |
+| v3 | b4727bf9f200ee58c7b0920f9f153ef4ae05127d | 58fa46f9b5c0d481bf836560c8df729b67c24b6d |
+
+Windows : `py -3.12 launch_f7.py prepare ACPA-Soutenance-V3 --profile v3`, puis après coupure réelle du réseau : `py -3.12 launch_f7.py start ACPA-Soutenance-V3 --profile v3`.
+
+macOS/Linux : remplacer `py -3.12` par `python3.12`. Vérification locale : `python3.12 launch_f7.py verify ACPA-Soutenance-V3 --profile v3` (sur Windows, même substitution). Le profil local utilise app.py et le registre préparé localement ; il n'émule pas l'authentification Streamlit Cloud et n'expose pas les ports. Le code du logiciel, les anciens manifestes A6 et les deux branches applicatives ne sont pas modifiés. Recette du nouveau profil à établir séparément ; ne pas transférer rétroactivement la validation F7 de A6 à v3. Aucun essai physique hors Internet présumé.

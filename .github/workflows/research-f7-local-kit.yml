@@ -25,13 +25,13 @@ jobs:
       - name: Compile launcher
         run: python -m py_compile research/ecosystem-mapping/f7/launch_f7.py
       - name: Prepare wheelhouses and install without index
-        run: python research/ecosystem-mapping/f7/launch_f7.py prepare f7-workspace --repo .
+        run: python research/ecosystem-mapping/f7/launch_f7.py prepare f7-workspace --repo . --profile v3
       - name: Verify and check both local health endpoints
-        run: python research/ecosystem-mapping/f7/launch_f7.py start f7-workspace --smoke
+        run: python research/ecosystem-mapping/f7/launch_f7.py start f7-workspace --smoke --profile v3
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: f7-kit-${{ matrix.os }}
+          name: f7-kit-v3-${{ matrix.os }}
           path: |
             f7-workspace/manifest.json
             f7-workspace/evidence/

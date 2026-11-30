@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "revision": 163,
+  "revision": 164,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
   "lock": null,
   "last_handoff": {
     "actor": "interactive_assistant",
-    "intervention_id": "INT-APP-A7-GITHUB-PUBLISHED-0013",
+    "intervention_id": "INT-APP-A7-ZENODO-PUBLISHED-0014",
     "completed": "2026-11-30",
-    "summary": "Release officielle v0.3.0 id 463214714 vérifiée, Latest choisi par porteur, SHA exact, V2 préservée. DOI Zenodo en attente de preuve; verrou libre.",
+    "summary": "DOI v0.3.0 10.5281/zenodo.24680570 et concept 10.5281/zenodo.23244628 confirmés par captures, quatre versions préservées, SHA Git exact. Réserve archive/metadata indépendantes. Verrou libre.",
     "next_application_task": "A7",
     "run_refs": []
   },
@@ -365,7 +365,7 @@
           "A6",
           "release approval"
         ],
-        "next": "Release GitHub publiée et vérifiée ; attente confirmation du DOI Zenodo, notice et archive. Ne pas republier."
+        "next": "Publication GitHub et Zenodo acquise, DOI vérifié sur captures du porteur. Réserve de concordance indépendante de l'archive et des métadonnées; aucun nouveau dépôt."
       },
       {
         "id": "A7_PREP",
@@ -554,6 +554,16 @@
         "scope": "Publication de la release par le porteur et vérification du tag exact.",
         "evidence": "https://github.com/LMSEIF-UH2C/acpa-msmda/releases/tag/v0.3.0 ; 0bd7b05453bef68c9d46cb7667d9d8746973c479",
         "next": "Contrôle Zenodo séparé."
+      },
+      {
+        "id": "A7_ZENODO_PUBLICATION",
+        "status": "TECH_VERIFIED",
+        "deps": [
+          "A7_GITHUB_PUBLICATION"
+        ],
+        "scope": "Vérification visuelle de la publication Zenodo, DOI de version et concept, historique et auteurs.",
+        "evidence": "Captures porteur 30/11/2026 ; https://doi.org/10.5281/zenodo.24680570 ; https://doi.org/10.5281/zenodo.23244628",
+        "next": "Contrôler indépendamment métadonnées et octets archive lorsque accessibles; ne pas republier."
       }
     ],
     "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",
@@ -595,7 +605,7 @@
       "streamlit_sync": "NOT_VERIFIED",
       "visibility": "NOT_VERIFIED",
       "rollback": "Conserver SHA précédent; si régression, créer un commit de réversion non destructif ou restauration par opérateur autorisé, test et CAS; ne pas déplacer main ni effacer historique.",
-      "release": "GITHUB_PUBLISHED_ZENODO_PENDING",
+      "release": "GITHUB_ZENODO_PUBLISHED_ARCHIVE_CHECK_PENDING",
       "post_promotion_artifacts": [
         15340119855,
         15341003641
@@ -652,7 +662,7 @@
         "physical_offline": "NOT_VERIFIED"
       },
       "release_preparation": {
-        "status": "GITHUB_PUBLISHED_ZENODO_PENDING",
+        "status": "GITHUB_ZENODO_PUBLISHED_ARCHIVE_CHECK_PENDING",
         "target_version": "0.3.0",
         "functional_base": "51781611b0bb3524daba432bde63c7e544575c76",
         "release_sha": "0bd7b05453bef68c9d46cb7667d9d8746973c479",
@@ -661,7 +671,7 @@
         "release_lookup": "PUBLISHED_VERIFIED",
         "historical_tag_sha": "f489c91c36df070c0d70a9a52f061276174a2de9",
         "historical_release_id": 458703284,
-        "zenodo_integration": "ENABLED_ON_SCREENSHOT_SYNC_REQUESTED_BY_OWNER",
+        "zenodo_integration": "ARCHIVAL_CONFIRMED_BY_OWNER_SCREENSHOTS",
         "archive_v2": "NOT_VERIFIED",
         "cff_validation": "PASS",
         "rights": "OWNER_CONFIRMED_EXISTING_LICENSE_SCOPE",
@@ -709,7 +719,7 @@
           "installation": "CONNECTOR_NOT_ALLOWED",
           "historical_record": "UNREACHABLE",
           "datacite": "UNREACHABLE",
-          "next": "Verify processing status and actual version DOI, metadata and archive; no duplicate deposit",
+          "next": "Independent metadata and deposited archive verification if accessible; no republication",
           "owner_screenshot": {
             "date": "2026-11-30",
             "repository": "LMSEIF-UH2C/acpa-msmda",
@@ -720,7 +730,7 @@
             "sync_now_clicked_before_capture": true,
             "sync_success": "NOT_INDEPENDENTLY_VERIFIED"
           },
-          "v030_doi": "NOT_VERIFIED"
+          "v030_doi": "10.5281/zenodo.24680570"
         },
         "authors": "OWNER_CONFIRMED_EXISTING_ORDER",
         "dual_version": "OWNER_CONFIRMED_V2_PRESERVED",
@@ -744,6 +754,50 @@
           "latest": true,
           "draft": false,
           "prerelease": false
+        },
+        "doi_v3": "10.5281/zenodo.24680570",
+        "concept_doi": "10.5281/zenodo.23244628",
+        "zenodo_publication": {
+          "record_id": 24680570,
+          "doi": "10.5281/zenodo.24680570",
+          "concept_doi": "10.5281/zenodo.23244628",
+          "version": "v0.3.0",
+          "publication_date": "2026-11-30",
+          "resource_type": "Software",
+          "access": "Open",
+          "source": "Owner screenshots",
+          "github_release": "v0.3.0",
+          "authors_displayed": [
+            "Moudettir, Youness",
+            "Ouhrir, Siham",
+            "Lotfi, Said"
+          ],
+          "orcid_icons_visible": true,
+          "openAIRE_displayed": true,
+          "api_verification": "UNAVAILABLE",
+          "archive_byte_verification": "PENDING",
+          "versions": [
+            {
+              "version": "v0.1.1",
+              "doi": "10.5281/zenodo.23244629",
+              "date": "2026-10-08"
+            },
+            {
+              "version": "v0.2.0-rc.1",
+              "doi": "10.5281/zenodo.24496151",
+              "date": "2026-11-24"
+            },
+            {
+              "version": "v0.2.0",
+              "doi": "10.5281/zenodo.24544420",
+              "date": "2026-11-25"
+            },
+            {
+              "version": "v0.3.0",
+              "doi": "10.5281/zenodo.24680570",
+              "date": "2026-11-30"
+            }
+          ]
         }
       }
     }

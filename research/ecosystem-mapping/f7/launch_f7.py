@@ -25,6 +25,7 @@ VERSIONS = {
 PROFILES = {
     "a6": VERSIONS,
     "v3": {**VERSIONS, "candidate": ("58fa46f9b5c0d481bf836560c8df729b67c24b6d", 8511)},
+    "v3-final": {**VERSIONS, "candidate": ("51781611b0bb3524daba432bde63c7e544575c76", 8511)},
 }
 
 def digest(path):
@@ -192,7 +193,7 @@ def main():
     parser.add_argument("--repo", default=REPO, help="Git repository URL or local clone with both commits")
     parser.add_argument("--smoke", action="store_true", help="Stop after both local health checks")
     parser.add_argument("--profile", choices=tuple(PROFILES), default="a6",
-                        help="a6: accepted historical candidate; v3: consolidated preview SHA")
+                        help="a6: accepted historical candidate; v3: previous consolidated preview SHA; v3-final: current PR84 delivery")
     args = parser.parse_args()
     workspace = args.workspace.expanduser().resolve()
     if args.action == "prepare":

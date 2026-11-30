@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 148,
+  "revision": 149,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
@@ -22,9 +22,10 @@
       46338124211,
       46338289552,
       46338289606,
-      46338284141
+      46338284141,
+      46338612294
     ],
-    "resume_note": "Candidat 51781611b0bb3524daba432bde63c7e544575c76 préserve exclusions C13 et C6 existantes dans le parcours de recherche diagnostique ; recette exacte en cours, aucune promotion."
+    "resume_note": "PR84 fusionnée au SHA exact 51781611b0bb3524daba432bde63c7e544575c76 (357 tests ON/OFF, Web/R success) ; kit local v3-final ajouté, preuves terminales post-promotion et kit à lire."
   },
   "last_handoff": {
     "actor": "interactive_assistant",
@@ -528,14 +529,14 @@
       },
       {
         "id": "ONLINE_V3_COST_ROLE",
-        "status": "IN_PROGRESS",
+        "status": "TECH_VERIFIED",
         "deps": [
           "ONLINE_V3_COMPOSITION",
           "ONLINE_V3_POST_PROMOTION_EVIDENCE"
         ],
         "scope": "Qualifier les coûts par fonction et la pertinence des pistes, privilégier les preuves sans supprimer les alternatives inconnues, aucune admission ni garantie de coût",
-        "next": "Recette exacte du candidat en staging puis promotion si conforme.",
-        "evidence": "https://github.com/LMSEIF-UH2C/acpa-msmda/pull/84 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46332681454 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46332681461 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46332665642"
+        "next": "Promotion réalisée ; contrôle post-promotion et profil local v3-final à conclure, puis réception physique distincte.",
+        "evidence": "https://github.com/LMSEIF-UH2C/acpa-msmda/pull/84 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46338284141 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46338289552 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46338289606"
       }
     ],
     "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",
@@ -566,34 +567,49 @@
     },
     "hosted_preview_delivery": {
       "branch": "deploy/v030-preview",
-      "candidate_sha": "58fa46f9b5c0d481bf836560c8df729b67c24b6d",
-      "previous_sha": "34fa55704e3da3a232e2a38833c925da1ed4baa1",
+      "candidate_sha": "51781611b0bb3524daba432bde63c7e544575c76",
+      "previous_sha": "58fa46f9b5c0d481bf836560c8df729b67c24b6d",
       "stable_main_sha": "b4727bf9f200ee58c7b0920f9f153ef4ae05127d",
       "accepted_a6_sha": "09420373213e10951d2fca6239b480022c0a021c",
-      "pr": 83,
+      "pr": 84,
       "promotion": "fast-forward CAS, PR merged, branch identical to tested candidate",
-      "post_promotion_run": 46319759456,
-      "post_promotion_status": "success",
+      "post_promotion_run": 46338612294,
+      "post_promotion_status": "in_progress",
       "streamlit_sync": "NOT_VERIFIED",
       "visibility": "NOT_VERIFIED",
       "rollback": "Conserver SHA précédent; si régression, créer un commit de réversion non destructif ou restauration par opérateur autorisé, test et CAS; ne pas déplacer main ni effacer historique.",
       "release": "NOT_AUTHORIZED",
-      "post_promotion_artifacts": [
-        15333337415,
-        15333531833
-      ],
+      "post_promotion_artifacts": [],
       "local_kit_v3": {
-        "status": "TECH_VERIFIED_HEALTH_ONLY",
-        "profile": "v3",
-        "sha": "58fa46f9b5c0d481bf836560c8df729b67c24b6d",
-        "run_id": 46327170959,
-        "artifacts": [
-          15335728494,
-          15336277602,
-          15336547627
-        ],
+        "status": "PENDING_CI",
+        "profile": "v3-final",
+        "sha": "51781611b0bb3524daba432bde63c7e544575c76",
         "physical_offline": "NOT_VERIFIED"
-      }
+      },
+      "previous_delivery": {
+        "candidate_sha": "58fa46f9b5c0d481bf836560c8df729b67c24b6d",
+        "previous_sha": "34fa55704e3da3a232e2a38833c925da1ed4baa1",
+        "pr": 83,
+        "post_promotion_run": 46319759456,
+        "post_promotion_status": "success",
+        "post_promotion_artifacts": [
+          15333337415,
+          15333531833
+        ],
+        "local_kit_v3": {
+          "status": "TECH_VERIFIED_HEALTH_ONLY",
+          "profile": "v3",
+          "sha": "58fa46f9b5c0d481bf836560c8df729b67c24b6d",
+          "run_id": 46327170959,
+          "artifacts": [
+            15335728494,
+            15336277602,
+            15336547627
+          ],
+          "physical_offline": "NOT_VERIFIED"
+        }
+      },
+      "feature_scope": "FROZEN_FOR_PHYSICAL_ACCEPTANCE"
     }
   },
   "documentation_policy": {

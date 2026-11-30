@@ -1,10 +1,18 @@
 {
   "schema_version": 1,
-  "revision": 152,
+  "revision": 153,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": null,
+  "lock": {
+    "actor": "interactive_assistant",
+    "intervention_id": "INT-APP-A7-READY-0007",
+    "task_id": "A7_FINAL_PREPARATION",
+    "acquired_utc": "2026-11-30",
+    "base_head": "d5c4e2b66149cbbf5161edf833dda1bf8a9fbb29",
+    "run_refs": [],
+    "resume_note": "Accord du porteur pour lancer la préparation A7. Préparation vérifiable, sans release/tag/publication, sans modifier main ou deploy; réserver décision de diffusion distincte."
+  },
   "last_handoff": {
     "actor": "interactive_assistant",
     "intervention_id": "INT-APP-V3-EDITORIAL-0006",
@@ -523,6 +531,16 @@
         "scope": "Consigner la réception déclarée du porteur et synthèse finale applicative, limites et preuves; pas de mutation applicative, admission ou publication.",
         "next": "Clôture logicielle et synthèse documentaire établies ; publication séparée A7/F8 bloquée jusqu'à autorisation et preuves nécessaires.",
         "evidence": "../BILAN_FINAL_APPLICATIF_V3_V01.md ; ../FICHE_RECEPTION_V3_LIVREE_V01.md ; ../RAPPORT_SCIENTIFIQUE_EVOLUTIF.md"
+      },
+      {
+        "id": "A7_FINAL_PREPARATION",
+        "status": "IN_PROGRESS",
+        "deps": [
+          "ONLINE_V3_EDITORIAL_CLOSURE",
+          "A7_PREP"
+        ],
+        "scope": "Contrôler versionnage, droits, métadonnées, archivage et produire dossier de préparation final sur SHA PR84; sans publication ni mutation applicative.",
+        "next": "Audit ciblé et dossier de métadonnées préparatoires."
       }
     ],
     "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",

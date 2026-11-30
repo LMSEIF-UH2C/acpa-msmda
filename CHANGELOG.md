@@ -2,6 +2,12 @@
 
 Format inspiré de Keep a Changelog. Les numéros renvoient aux pull requests du dépôt. Une fusion ou une CI verte n'est pas une validation scientifique.
 
+## [0.3.0] — préparation, date à fixer
+- Coexistence V2/V3 ; parcours Combiner contextualisé, besoins confirmés, alternatives et limites.
+- Qualification documentaire par fonction, diagnostic distinct du suivi, maintien des exclusions.
+- Base PR84 : 357 tests distincts ON/OFF avant/après fusion ; R et Web réussis. Recette du SHA de publication à établir.
+- Aucune admission scientifique ni preuve nouvelle d'efficacité, aucun DOI/date présumé.
+
 ## [0.2.0] : 25 novembre 2026
 
 Révision consolidée vérifiée : `96ad264` (262 tests sous Python 3.12 et 3.14 ; R 4.5.2 : 29/29) ; après clôture documentaire : 264 tests.

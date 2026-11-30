@@ -1,14 +1,23 @@
 # ACPA/MSMDA — EPS teaching assistant and research engine
+**Proposed v0.3.0 (metadata draft; not published).** Trilingual physical education research demonstrator, adding exploratory technology composition while preserving contextual selection, teacher space, teaching studio and Laboratory. See docs/release-v0.3.0.md and docs/statut-scientifique-v0.3.0.md.
+
+The tested functional base is [51781611](https://github.com/LMSEIF-UH2C/acpa-msmda/commit/51781611b0bb3524daba432bde63c7e544575c76). A version-specific DOI and release date have not been assigned. The historical v0.2.0 release remains separate, including its DOI [10.5281/zenodo.24544420](https://doi.org/10.5281/zenodo.24544420) as declared in the GitHub release. The historical engine DOI below also remains version-specific.
+
+## Local use
+Use Python 3.12. Install with `python -m pip install -r requirements.txt` and launch `streamlit run app.py`. Tests: `python -m unittest discover -s tests -v`. Experimental flags OFF by default. For controlled preview see docs/hosted-preview-v030.md; a preview flag is not authentication. Use synthetic inputs only. This is not a persistent school database or evidence of classroom efficacy.
+
+## Historical v0.2.0 README (retained for reference)
+
 
 **Release v0.2.0 (25 November 2026):** trilingual EPS technology evaluation and teaching assistant (French, Arabic, English). The release code passed 264 automated tests under Python 3.12 and 3.14, and the Laboratory statistics matched an independent R 4.5.2 computation on 29/29 metrics. Intended for research and teacher-facing evaluation; institutional production readiness has not been established.
 
 [Public demonstration](https://acpa-msmda.streamlit.app/) · [Release notes](docs/release-v0.2.0.md) · [Scientific status](docs/statut-scientifique-v0.2.0.md) · [Changelog](CHANGELOG.md) · [Privacy and deployment](docs/privacy-deployment.md)
 
-**Current version DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24544420.svg)](https://doi.org/10.5281/zenodo.24544420)
+**Historical v0.2.0 DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24544420.svg)](https://doi.org/10.5281/zenodo.24544420)
 
 **Archived research engine:** v0.1.1, released separately with the DOI below. Its synthetic catalogue and citation must not be confused with the later application.
 
-## Current application
+### Application in the historical v0.2.0 README
 
 This public implementation is distinct from the doctoral ACPA/MSMDA prototype evaluated in the associated research: the prototype's empirical results (context extraction, expert agreement, usability) do not apply to it. The application catalogue of 2,466 entries derives from a mapping of 45,676 store records (40,759 after deduplication). See [scientific status](docs/statut-scientifique-v0.2.0.md).
 

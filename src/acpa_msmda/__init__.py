@@ -1,7 +1,7 @@
-"""ACPA/MSMDA open-source heuristic engine, demonstration release.
-
-This code performs real context-flag extraction, contextual weighting of 18
-criteria and relative ranking. It is not a statistically calibrated or
-scientifically validated recommender, and uses synthetic catalogue data.
+"""ACPA/MSMDA research demonstrator.
+Rule-based contextual weighting, descriptive ranking and exploratory
+technology composition are not evidence of educational effectiveness.
+Real catalogue entries have heterogeneous documentary evidence;
+synthetic fixtures remain separate.
 """
-__version__ = "0.2.0"
+__version__ = "0.3.0"

@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite this software using the DOI corresponding to the version used."
+message: "Please cite the exact software version, using its DOI once assigned."
 type: software
 title: "ACPA/MSMDA: EPS Technology Evaluation and Teaching Assistant"
 authors:
@@ -22,20 +22,18 @@ keywords:
   - educational technology
   - context-aware recommendation
   - heuristic ranking
+  - exploratory technology composition
   - pedagogical scenarios
   - Morocco
-version: "0.2.0"
-doi: "10.5281/zenodo.24544420"
-date-released: "2026-11-25"
+version: "0.3.0"
 abstract: >-
-  Trilingual research demonstrator for EPS technology evaluation, contextual
-  recommendation, pedagogical scenario design and teaching support. The
-  application uses documented and unverified real-app entries and heuristic
-  matching. The Laboratory provides 32 field instruments, descriptive and
-  inferential statistics checked against R (29/29 metrics) and a three-level
-  restitution. The application catalogue (2,466 entries) derives from a mapping
-  of 45,676 store records. This public implementation is distinct from the
-  doctoral prototype evaluated in the associated research; the prototype's
-  empirical results do not apply to it. This release does not establish
-  empirical educational efficacy, scientific validation of the instruments or
-  institutional production readiness.
+  Trilingual research demonstrator for physical education technology
+  evaluation, contextual selection, exploratory technology composition
+  and teaching support. Role-based documentary leads, platform-family
+  constraints and unresolved needs are distinguished from scientific
+  admission. The teaching studio and field Laboratory are retained.
+  The implementation is distinct from the doctoral prototype evaluated
+  in associated studies. Software tests establish bounded computational
+  and interface behaviour, not educational effectiveness or institutional
+  production readiness. Original code is MIT; third-party resources
+  retain their separate licences described in NOTICE.

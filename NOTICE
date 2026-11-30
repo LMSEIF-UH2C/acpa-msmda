@@ -11,6 +11,8 @@ The published source code is a defined subset of the wider ACPA/MSMDA
 development project. Separate private components, original research data,
 student records and local state are not included.
 
+Proposed v0.3.0 consolidates exploratory role-based composition while preserving teaching and Laboratory functions. The stable v0.2.0 release remains separate. Scientific admission is independent; no claim of verified session cost, classroom efficacy or institutional compliance is made.
+
 The MIT License covers the original included copyrightable software files.
 Third-party fonts retain their own licenses: IBM Plex Sans Arabic under SIL OFL (assets/fonts/IBM-Plex-OFL.txt), Amiri retained under SIL OFL (assets/fonts/OFL.txt),
 DejaVu under its accompanying license. The pictograms in assets/visual-bank/pictograms/

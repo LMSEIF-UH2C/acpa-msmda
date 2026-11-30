@@ -1,0 +1,57 @@
+name: Release candidate metadata and source archive
+on:
+  push:
+    branches: [release/v0.3.0]
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Validate citation metadata against CFF schema
+        run: |
+          python -m pip install cffconvert==2.0.0
+          cffconvert --validate
+      - name: Verify version, scope and archive contents
+        run: |
+          mkdir -p release-evidence
+          python - <<'PY'
+          import ast, json, pathlib, re, subprocess, yaml
+          p=pathlib.Path
+          c=yaml.safe_load(p("CITATION.cff").read_text())
+          source=p("src/acpa_msmda/__init__.py").read_text()
+          version=next(ast.literal_eval(n.value) for n in ast.parse(source).body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=="__version__" for t in n.targets))
+          assert c["version"]==version=="0.3.0"
+          assert "doi" not in c and "date-released" not in c
+          assert not p(".zenodo.json").exists()
+          assert "## [0.3.0]" in p("CHANGELOG.md").read_text()
+          assert "Historical v0.2.0 DOI" in p("README.md").read_text()
+          base="51781611b0bb3524daba432bde63c7e544575c76"
+          changed=subprocess.check_output(["git","diff","--name-only",base,"HEAD"],text=True).splitlines()
+          expected={"CITATION.cff","src/acpa_msmda/__init__.py","README.md","CHANGELOG.md","NOTICE","docs/release-v0.3.0.md","docs/statut-scientifique-v0.3.0.md",".github/workflows/hosted-preview.yml",".github/workflows/lab-r-validation.yml",".github/workflows/experimental-security-a6.yml",".github/workflows/release-candidate-v030.yml"}
+          assert set(changed)==expected, changed
+          tracked=subprocess.check_output(["git","ls-files","-z"]).decode().split("\x00")
+          tracked=[s for s in tracked if s]
+          forbidden=[s for s in tracked if re.search(r"(^|/)(\.env(?:\.|$)|secrets\.toml$|id_rsa$|.*\.(?:sqlite3?|db|pem|key)$|votes\.jsonl$)",s,re.I) or s.startswith("research/")]
+          assert not forbidden, "forbidden tracked paths"
+          report={"commit":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),"functional_base":base,"version":version,"cff_schema":"PASS","tracked_files":len(tracked),"changed_paths":changed,"forbidden_path_matches":len(forbidden),"publication":"NOT_AUTHORIZED","limits":"Path checks are not a content/rights audit. Archive is a candidate, not a release."}
+          p("release-evidence/metadata.json").write_text(json.dumps(report,indent=2)+"\n")
+          print("RELEASE_METADATA_PASS", json.dumps(report))
+          PY
+          git archive --format=zip --prefix=acpa-msmda-v0.3.0-candidate/ HEAD > release-evidence/source-candidate.zip
+          unzip -tq release-evidence/source-candidate.zip
+          (cd release-evidence && sha256sum source-candidate.zip > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success()
+        with:
+          name: release-candidate-proof
+          path: release-evidence/
+          retention-days: 30

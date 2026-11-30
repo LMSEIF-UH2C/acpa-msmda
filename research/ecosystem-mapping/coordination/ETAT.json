@@ -1,41 +1,22 @@
 {
   "schema_version": 1,
-  "revision": 149,
+  "revision": 150,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": {
-    "actor": "interactive_assistant",
-    "intervention_id": "INT-APP-V3-COST-FINAL-0005",
-    "task_id": "ONLINE_V3_COST_ROLE",
-    "acquired_utc": "2026-11-30",
-    "base_head": "dc8d45106e52538832413cc66850ee63285ca9a9",
-    "run_refs": [
-      46332681454,
-      46332681461,
-      46332665642,
-      46337670805,
-      46337670730,
-      46337664210,
-      46338129966,
-      46338129965,
-      46338124211,
-      46338289552,
-      46338289606,
-      46338284141,
-      46338612294
-    ],
-    "resume_note": "PR84 fusionnée au SHA exact 51781611b0bb3524daba432bde63c7e544575c76 (357 tests ON/OFF, Web/R success) ; kit local v3-final ajouté, preuves terminales post-promotion et kit à lire."
-  },
+  "lock": null,
   "last_handoff": {
     "actor": "interactive_assistant",
-    "intervention_id": "INT-APP-V3-RECEPTION-0004",
+    "intervention_id": "INT-APP-V3-COST-FINAL-0005",
     "completed": "2026-11-30",
-    "summary": "Recette post-promotion success, audit documentaire ciblé des trois pistes, profil F7 v3 épinglé et 3/3 jobs 6 démarrages, fiche de réception R01–R09. Code applicatif et publication inchangés. Verrou libéré.",
+    "summary": "PR84 exacte fusionnée 51781611; 357 tests par mode pré/post, Web et R success, kit v3-final 3 OS 6 démarrages, 7 ZIP vérifiés indépendamment, gel fonctionnel, réception réelle et publication distinctes. Verrou libre.",
     "next_application_task": "ONLINE_V3_HOST",
     "run_refs": [
-      46319759456,
-      46327170959
+      46338284141,
+      46338289552,
+      46338289606,
+      46338612294,
+      46338778498
     ]
   },
   "priority_queue": [],
@@ -454,8 +435,8 @@
           "F7_KIT"
         ],
         "scope": "Essai physique des deux SHA, lancement et parcours essentiels avec Internet déconnecté après installation, exports fictifs et secours; ne pas modifier applications.",
-        "evidence": "../PREPARATION_F7_SOUTENANCE_V01.md ; ../FICHE_RECEPTION_V3_LIVREE_V01.md ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46327170959",
-        "next": "Préparer profil v3 dans un dossier neuf avec --profile v3, sur le poste réel ; couper réseau après préparation, tester les deux instances et consigner R09. Le profil A6 reste disponible."
+        "evidence": "../PREPARATION_F7_SOUTENANCE_V01.md ; ../FICHE_RECEPTION_V3_LIVREE_V01.md ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46327170959 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46338778498",
+        "next": "Essayer profil v3-final sur poste physique avec Internet coupé après préparation, parcours et exports ; hors ligne complémentaire à réception en ligne."
       },
       {
         "id": "F7_KIT",
@@ -465,8 +446,8 @@
           "F6_F7_PREP"
         ],
         "scope": "Kit local reproductible sans mutation des plateformes ; essai physique séparé. ; profil v3 épinglé au SHA 58fa46f9, 3 OS et 6 démarrages de santé CI, A6 conservé",
-        "next": "Utiliser profil v3 explicitement dans nouveau dossier ; F7_PHYSICAL WAIT_HUMAN, réseau physiquement coupé et navigation/exports à vérifier.",
-        "evidence": "../f7/README.md ; ../PREPARATION_F7_SOUTENANCE_V01.md ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46255576602 ; profil v3 https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46327170959 ; ../f7/README.md"
+        "next": "Préparer nouveau dossier --profile v3-final ; trois OS validés au périmètre santé CI, essai physique séparé.",
+        "evidence": "../f7/README.md ; ../PREPARATION_F7_SOUTENANCE_V01.md ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46255576602 ; profil v3 https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46327170959 ; ../f7/README.md ; profil v3-final https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46338778498"
       },
       {
         "id": "ONLINE_V3_PREP",
@@ -487,8 +468,8 @@
           "ONLINE_V3_PREP"
         ],
         "scope": "Créer instance séparée Streamlit, OFF initialement, visibilité privée confirmée avant ON ; fournir URL attribuée, aucune release scientifique.",
-        "next": "Vérifier synchronisation Streamlit, SHA servi, accès contrôlé, essai iPhone/micro et coexistence v2. Accès direct aux deux instances non disponible depuis l'environnement d'intervention.",
-        "evidence": "https://github.com/LMSEIF-UH2C/acpa-msmda/blob/deploy/v030-preview/docs/hosted-preview-v030.md ; URL et écran activé confirmés par captures du porteur le 29/11/2026, pas de vérification privée ni recette complète. ; code transféré SHA 46d8ef3bf344051ba91a5dc5c47c179ee89b88d3. ; PR83 fusionnée, branche deploy/v030-preview vérifiée au SHA 58fa46f9b5c0d481bf836560c8df729b67c24b6d ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46319493072"
+        "next": "Vérifier sur tableau de bord Streamlit SHA effectivement servi et visibilité privée ; tester v2/v3 et dictée sur appareil réel, données fictives seulement. Accès direct indisponible depuis outil.",
+        "evidence": "https://github.com/LMSEIF-UH2C/acpa-msmda/blob/deploy/v030-preview/docs/hosted-preview-v030.md ; URL et écran activé confirmés par captures du porteur le 29/11/2026, pas de vérification privée ni recette complète. ; code transféré SHA 46d8ef3bf344051ba91a5dc5c47c179ee89b88d3. ; PR83 fusionnée, branche deploy/v030-preview vérifiée au SHA 58fa46f9b5c0d481bf836560c8df729b67c24b6d ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46319493072 ; PR84 fusionnée SHA 51781611b0bb3524daba432bde63c7e544575c76 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46338612294"
       },
       {
         "id": "ONLINE_V3_UI",
@@ -524,8 +505,8 @@
           "ONLINE_V3_COMPOSITION"
         ],
         "scope": "Vérification documentaire des preuves terminales post-promotion et préparation réception physique; aucune modification applicative ; adaptation du profil local F7 au SHA v3 livré (A6 conservé)",
-        "next": "Réception physique R01–R09, vérification coût par fonction distincte. Pas de validation scientifique ni de publication.",
-        "evidence": "../FICHE_RECEPTION_V3_LIVREE_V01.md ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46319759456 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46327170959"
+        "next": "Réception physique, contrôle hébergement et contraintes non vérifiées documentées ; gel fonctionnel.",
+        "evidence": "../FICHE_RECEPTION_V3_LIVREE_V01.md ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46319759456 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46327170959 ; PR84 https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46338612294 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46338778498 ; 7 ZIP SHA256/CRC vérifiés"
       },
       {
         "id": "ONLINE_V3_COST_ROLE",
@@ -535,8 +516,8 @@
           "ONLINE_V3_POST_PROMOTION_EVIDENCE"
         ],
         "scope": "Qualifier les coûts par fonction et la pertinence des pistes, privilégier les preuves sans supprimer les alternatives inconnues, aucune admission ni garantie de coût",
-        "next": "Promotion réalisée ; contrôle post-promotion et profil local v3-final à conclure, puis réception physique distincte.",
-        "evidence": "https://github.com/LMSEIF-UH2C/acpa-msmda/pull/84 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46338284141 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46338289552 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46338289606"
+        "next": "Gel fonctionnel ; réception physique et contrôle d'hébergement. Réouverture uniquement anomalie reproductible bloquante ou décision explicite.",
+        "evidence": "https://github.com/LMSEIF-UH2C/acpa-msmda/pull/84 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46338284141 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46338289552 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46338289606 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46338612294 ; ../FICHE_RECEPTION_V3_LIVREE_V01.md"
       }
     ],
     "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",
@@ -574,16 +555,25 @@
       "pr": 84,
       "promotion": "fast-forward CAS, PR merged, branch identical to tested candidate",
       "post_promotion_run": 46338612294,
-      "post_promotion_status": "in_progress",
+      "post_promotion_status": "success",
       "streamlit_sync": "NOT_VERIFIED",
       "visibility": "NOT_VERIFIED",
       "rollback": "Conserver SHA précédent; si régression, créer un commit de réversion non destructif ou restauration par opérateur autorisé, test et CAS; ne pas déplacer main ni effacer historique.",
       "release": "NOT_AUTHORIZED",
-      "post_promotion_artifacts": [],
+      "post_promotion_artifacts": [
+        15340119855,
+        15341003641
+      ],
       "local_kit_v3": {
-        "status": "PENDING_CI",
+        "status": "TECH_VERIFIED_HEALTH_ONLY",
         "profile": "v3-final",
         "sha": "51781611b0bb3524daba432bde63c7e544575c76",
+        "run_id": 46338778498,
+        "artifacts": [
+          15341405146,
+          15341197938,
+          15340508432
+        ],
         "physical_offline": "NOT_VERIFIED"
       },
       "previous_delivery": {
@@ -609,7 +599,12 @@
           "physical_offline": "NOT_VERIFIED"
         }
       },
-      "feature_scope": "FROZEN_FOR_PHYSICAL_ACCEPTANCE"
+      "feature_scope": "FROZEN_FOR_PHYSICAL_ACCEPTANCE",
+      "pre_promotion_artifacts": [
+        15341022320,
+        15340602888
+      ],
+      "proof_archives_verified_sha256_crc": 7
     }
   },
   "documentation_policy": {

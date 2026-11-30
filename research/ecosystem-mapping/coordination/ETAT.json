@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 156,
+  "revision": 157,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
@@ -16,9 +16,15 @@
       46379559377,
       46379559419,
       46379559368,
-      46379559451
+      46379559451,
+      46379716232,
+      46379716206,
+      46379716297,
+      46379716199,
+      46379716151,
+      46379716193
     ],
-    "resume_note": "Branche release/v0.3.0 créée au SHA 15eca16f32225d3165a4b52eee9de0a18d2a878c, 7 fichiers métadonnées et 4 fichiers CI uniquement. Recettes exactes à vérifier ; pas de diffusion."
+    "resume_note": "Premier SHA 15eca16f: CFF PASS, archive FAIL import yaml. Correction CI seule 0bd7b05453bef68c9d46cb7667d9d8746973c479; CFF et archive PASS, archive 339 fichiers, SHA256/CRC vérifiés indépendamment; R et sécurité success; vérifier toutes recettes terminales."
   },
   "last_handoff": {
     "actor": "interactive_assistant",
@@ -659,7 +665,7 @@
         "status": "CANDIDATE_CI_PENDING",
         "target_version": "0.3.0",
         "functional_base": "51781611b0bb3524daba432bde63c7e544575c76",
-        "release_sha": "15eca16f32225d3165a4b52eee9de0a18d2a878c",
+        "release_sha": "0bd7b05453bef68c9d46cb7667d9d8746973c479",
         "target_tag": "v0.3.0",
         "tag_lookup": "404",
         "release_lookup": "404",
@@ -667,18 +673,25 @@
         "historical_release_id": 458703284,
         "zenodo_integration": "NOT_VERIFIED",
         "archive_v2": "NOT_VERIFIED",
-        "cff_validation": "PENDING_SCHEMA_VALIDATION",
+        "cff_validation": "PASS",
         "rights": "PENDING_CONFIRMATION",
         "manifest": "../publication-v030/MANIFESTE_PREPARATION.json",
         "candidate_branch": "release/v0.3.0",
         "candidate_runs": [
-          46379559254,
-          46379559476,
-          46379559377,
-          46379559419,
-          46379559368,
-          46379559451
-        ]
+          46379716232,
+          46379716206,
+          46379716297,
+          46379716199,
+          46379716151,
+          46379716193
+        ],
+        "archive_proof": {
+          "id": 15358440910,
+          "run_id": 46379716297,
+          "source_sha256": "1855ed76e6afa3ff7f57d9755025d6f05dfa11589b1959503375bea7d4579965",
+          "outer_sha256": "7e1434495e0758e21a96d3e60eab7200dcb3fd044b935f8b213490b9f47b8229",
+          "files": 339
+        }
       }
     }
   },

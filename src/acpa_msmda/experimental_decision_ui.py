@@ -128,6 +128,8 @@ def render_decision(path, lang):
                             for tool in group["tools"]:
                                 st.write(tool["name"] + " — " + ", ".join(fn(x) for x in tool["roles"]))
                                 st.caption("; ".join(fn(role) + ": " + (msg("usage associé dans la documentation","استخدام مرتبط في الوثائق","related use in documentation") if evidence == "documentary" else msg("indice lexical","مؤشر لفظي","lexical lead")) for role, evidence in tool["role_evidence"].items()))
+                                if tool.get("context_scope") == "conditioning_adaptation":
+                                    st.caption(msg("Outil de condition physique : adaptation à l’APS et à la classe nécessaire.","أداة للياقة البدنية تحتاج إلى تكييف مع النشاط والقسم.","Fitness tool: adapt to the sport and class."))
                                 for role, q in tool.get("role_qualifications", {}).items():
                                     labels = {
                                         "free_scope": msg("Gratuité annoncée pour un usage limité, pas pour la séance entière","مجانية معلنة لاستخدام محدود، وليست للحصة كاملة","Free limited use advertised, not the entire session"),

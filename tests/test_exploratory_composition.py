@@ -140,3 +140,39 @@ class CompositionRegression(unittest.TestCase):
         self.assertEqual(group["tools"][0]["role_qualifications"]["F10"]["cost"],"free_scope")
         self.assertFalse(group["tools"][0]["session_cost_verified"])
         self.assertFalse(group["tools"][0]["device_capacity_verified"])
+
+    def test_contextual_scope_generic_and_declared_sport(self):
+        from acpa_msmda.exploratory_composition import compose
+        def tool(id, name, terms):
+            return {"id":id,"name":name,"source_url":"https://example.org/"+id,
+                    "matched_terms":terms,"offline_hint":True,"store":{"platforms":["iOS"]}}
+        kite = tool("kite","Progression: Kitesurfing Coach",["mesure","video"])
+        ball = tool("ball","Football Tactic Board",["evaluation","tactique"])
+        generic = tool("generic","Fitness Test",["mesure","evaluation"])
+        rec = lambda q:{"matches":[kite,ball,generic]}
+        for req in ("", "relais, collège", "basketball"):
+            rows = explore(["F03"],[],False,0,30,req,recommender=rec)
+            self.assertEqual([x["id"] for x in rows[0]["tools"]],["generic"])
+        self.assertIn("kite",[x["id"] for x in explore(["F03"],[],False,0,1,"kitesurfing",recommender=rec)[0]["tools"]])
+        self.assertIn("ball",[x["id"] for x in explore(["F03"],[],False,0,1,"football",recommender=rec)[0]["tools"]])
+        self.assertFalse(compose(explore(["F03"],[],False,0,30,recommender=rec),["F03"],[])["missing"])
+
+    def test_diagnostic_not_equivalent_to_gradebook(self):
+        def tool(id,name):
+            return {"id":id,"name":name,"source_url":"https://example.org/"+id,
+                    "matched_terms":["evaluation","mesure"],"store":{"platforms":["iOS"]}}
+        grade = tool("grade","Teacher Grade Book")
+        diagnostic = tool("test","Fitness Test")
+        rec = lambda q:{"matches":[grade,diagnostic]}
+        rows = explore(["F03","F10"],[],False,0,30,recommender=rec)
+        self.assertEqual(rows[0]["tools"][0]["id"],"test")
+        self.assertEqual(rows[1]["tools"][0]["id"],"grade")
+        self.assertTrue(all(not x["session_cost_verified"] for row in rows for x in row["tools"]))
+
+    def test_onform_paid_teacher_plan(self):
+        from acpa_msmda.exploratory_role_evidence import role_evidence
+        onform = {"id":"onform","name":"Onform","source_url":"https://apps.apple.com/ma/app/onform-video-analysis-app/id1490334045",
+                  "matched_terms":["video"],"store":{"platforms":["iOS"]}}
+        self.assertEqual(role_evidence(onform["source_url"],"F04")["cost"],"paid_plan_trial")
+        self.assertFalse(explore(["F04"],[],False,0,30,recommender=lambda q:{"matches":[onform]})[0]["tools"])
+        self.assertTrue(explore(["F04"],[],False,50,30,recommender=lambda q:{"matches":[onform]})[0]["tools"])

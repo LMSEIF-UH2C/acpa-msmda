@@ -55,7 +55,53 @@ def _document(tool):
     return " ".join([tool.get("name", ""), *tool.get("uses", []),
                      *tool.get("features_announced", [])])
 
-def _lead(tool, function, wanted, offline, budget):
+# Explicit sport names in titles are a scope signal, not a classification
+# of all tools. General conditioning and measurement can be cross-APS.
+CONDITIONING = frozenset({"course", "endurance", "vitesse", "intervalles", "marche",
+    "musculation", "renforcement", "souplesse", "echauffement", "saut"})
+SPECIALIZED = ACTIVITIES - CONDITIONING
+SPORT_VARIANTS = {"voile": ("kitesurfing", "kiteboarding", "kitefoiling", "windsurfing"),
+                  "surf": ("surfboard", "bodyboarding")}
+ROLE_CUES = {
+    "F03": ("diagnostic", "fitness test", "physical fitness test", "beep test", "bleep test",
+            "shuttle run", "cooper test", "motor test", "assessment rubric", "baseline assessment",
+            "test physique", "test moteur", "evaluation diagnostique", "اختبار بدني"),
+    "F10": ("gradebook", "grade book", "rubric", "assessment record", "workout logger",
+            "training log", "progress tracking", "record results", "suivi des eleves",
+            "carnet de notes", "journal de bord", "تتبع النتائج"),
+    "F05": ("interval timer", "workout timer", "circuit training", "exercise timer",
+            "training drills", "chronometre", "minuteur"),
+    "F04": ("video analysis", "slow motion", "tactical board", "video feedback",
+            "analyse video", "ralenti", "tableau tactique"),
+    "F02": ("team generator", "random teams", "team picker", "group generator",
+            "rotation timer", "generateur d equipes"),
+    "F06": ("stopwatch", "lap timer", "chronometre", "measurement", "mesure"),
+}
+
+def _activities(text):
+    found = set(keywords_in(text)) & ACTIVITIES
+    for activity, variants in SPORT_VARIANTS.items():
+        if _phrase_hits(text, variants):
+            found.add(activity)
+    return found
+
+def _scope(tool, activities):
+    title = _activities(tool.get("name", ""))
+    specialized = title & SPECIALIZED
+    if specialized and not specialized.intersection(activities):
+        return None
+    if activities and title and not title.intersection(activities):
+        return "conditioning_adaptation"
+    if specialized:
+        return "activity_specific"
+    if title & CONDITIONING:
+        return "conditioning_adaptation" if not title.intersection(activities) else "activity_specific"
+    return "not_specialized_by_title"
+
+def _lead(tool, function, wanted, offline, budget, activities=()):
+    scope = _scope(tool, set(activities))
+    if scope is None:
+        return None
     url = tool.get("source_url") or ""
     parsed = urlsplit(url)
     if parsed.scheme != "https" or not parsed.hostname:
@@ -78,6 +124,9 @@ def _lead(tool, function, wanted, offline, budget):
     # Unknown costs remain conditional, never verified free.
     if budget == 0 and qualification["cost"] == "paid_plan_trial":
         return None
+    # A grade book, timer or individual log does not establish a diagnostic
+    # protocol. Use explicit role cues only to prioritize lexical leads.
+    cue = bool(_phrase_hits(_document(tool), ROLE_CUES.get(function, ())))
     documented_terms = {k for term in tool.get("uses", []) for k in keywords_in(term)}
     # Generic plan/schedule terms buried in store descriptions are insufficient for planning.
     if function == "F01" and "planification" not in keywords_in(_document(tool)):
@@ -90,7 +139,7 @@ def _lead(tool, function, wanted, offline, budget):
     return {"id": tool["id"], "name": tool["name"], "source_url": url,
             "evidence": "documentary" if documented else "lexical",
             "matched_terms": sorted((wanted & set(tool.get("matched_terms", []))) or explicit_hits),
-            "role_qualification": qualification, "price_label": str(price), "offline_announced": works_offline(tool),
+            "role_qualification": qualification, "context_scope": scope, "role_cue": cue, "price_label": str(price), "offline_announced": works_offline(tool),
             "platforms": list(store.get("platforms") or []),
             "privacy_verified": False, "accessibility_verified": False,
             "session_cost_verified": False, "device_capacity_verified": False}
@@ -102,7 +151,7 @@ def explore(required, optional, offline, budget, devices, request="", *, recomme
         raise ValueError("Unknown platform family")
     if budget < 0 or devices < 0:
         raise ValueError("Invalid context")
-    activities = sorted(set(keywords_in(request)) & ACTIVITIES)
+    activities = sorted(_activities(request))
     functions = list(dict.fromkeys([*required, *optional]))
     extra = None
     result = []
@@ -120,9 +169,9 @@ def explore(required, optional, offline, budget, devices, request="", *, recomme
                     for rank, tool in enumerate(recommender(query)["matches"]):
                         if not wanted.intersection(tool.get("matched_terms", [])):
                             continue
-                        lead = _lead(tool, function, wanted, offline, budget)
+                        lead = _lead(tool, function, wanted, offline, budget, activities)
                         if lead:
-                            key = (fit_priority(lead["role_qualification"]), cost_priority(lead["role_qualification"]), lead["evidence"] != "documentary", bool(activities and not activity_terms), rank, lead["id"])
+                            key = (lead["context_scope"] == "conditioning_adaptation", not lead["role_cue"], fit_priority(lead["role_qualification"]), cost_priority(lead["role_qualification"]), lead["evidence"] != "documentary", bool(activities and not activity_terms), rank, lead["id"])
                             if lead["id"] not in candidates or key < candidates[lead["id"]][0]:
                                 candidates[lead["id"]] = (key, lead)
             elif function in EXPLICIT:
@@ -132,9 +181,9 @@ def explore(required, optional, offline, budget, devices, request="", *, recomme
                     hits = _phrase_hits(_document(tool), EXPLICIT[function])
                     if not hits:
                         continue
-                    lead = _lead(tool, function, wanted, offline, budget)
+                    lead = _lead(tool, function, wanted, offline, budget, activities)
                     if lead:
-                        key = (fit_priority(lead["role_qualification"]), cost_priority(lead["role_qualification"]), lead["evidence"] != "documentary", False, -len(hits), lead["id"])
+                        key = (lead["context_scope"] == "conditioning_adaptation", not lead["role_cue"], fit_priority(lead["role_qualification"]), cost_priority(lead["role_qualification"]), lead["evidence"] != "documentary", False, -len(hits), lead["id"])
                         candidates[lead["id"]] = (key, lead)
         # Retain at most three candidates per family and per need. A single global
         # shortlist can erase the only viable iOS/Android alternatives.
@@ -168,11 +217,12 @@ def compose(rows, required, optional, limit=3, platform=None):
                     continue
                 counts[family] = counts.get(family, 0) + 1
                 pool = by_family.setdefault(family, {})
-                entry = pool.setdefault(tool["id"], {**tool, "roles": set(), "role_evidence": {}, "role_qualifications": {}, "ranks": {}})
+                entry = pool.setdefault(tool["id"], {**tool, "roles": set(), "role_evidence": {}, "role_qualifications": {}, "role_cues": {}, "ranks": {}})
                 role = row["function"]
                 entry["roles"].add(role)
                 entry["role_evidence"][role] = tool.get("evidence", "lexical")
                 entry["role_qualifications"][role] = tool.get("role_qualification", {"cost":"unknown","fit":"unknown"})
+                entry["role_cues"][role] = tool.get("role_cue", False)
                 entry["ranks"][role] = rank
     best_all = []
     for family, pool in by_family.items():
@@ -194,7 +244,11 @@ def compose(rows, required, optional, limit=3, platform=None):
                 qualifications = {role: [x["role_qualifications"][role] for x in group if role in x["roles"]] for role in roles}
                 fit = sum(min(fit_priority(q) for q in qualifications[role]) for role in roles & required)
                 cost = sum(min(cost_priority(q) for q in qualifications[role]) for role in roles & required)
-                key = (-len(roles & required), family == "unknown", fit, cost, -len(documented & required),
+                role_cues = {role for x in group for role, cue in x["role_cues"].items() if cue}
+                adapted = {role for role in roles & required
+                           if all(x.get("context_scope") == "conditioning_adaptation"
+                                  for x in group if role in x["roles"])}
+                key = (-len(roles & required), family == "unknown", len(adapted), -len(role_cues & required), fit, cost, -len(documented & required),
                        -len(roles & optional), size, sum(min(x["ranks"].values()) for x in group),
                        tuple(sorted(x["id"] for x in group)))
                 best.append((key, group, roles, family))
@@ -202,7 +256,7 @@ def compose(rows, required, optional, limit=3, platform=None):
                 del best[3:]
         best_all.extend(best)
     def pack(group, roles, family):
-        return {"tools": [{**{k:v for k,v in x.items() if k not in ("roles","ranks","role_qualification")},
+        return {"tools": [{**{k:v for k,v in x.items() if k not in ("roles","ranks","role_qualification","role_cue")},
                             "roles": sorted(x["roles"])} for x in group],
                 "platform_family": family, "platform_compatibility_verified": False,
                 "missing": sorted(required - roles), "missing_optional": sorted(optional - roles)}

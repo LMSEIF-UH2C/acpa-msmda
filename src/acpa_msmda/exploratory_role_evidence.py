@@ -7,7 +7,7 @@ import re
 OBSERVED_ON = "2026-11-30"
 RECORDS = {
     "1462277793": {
-        "source": "https://alphaprogression.com/en/blog/alpha-progression-vs-macrofactor-workouts",
+        "source": "https://alphaprogression.com/en/blog/alpha-progression-guide",
         "roles": {
             "F03": ("unknown", "indirect", "individual_measurements"),
             "F10": ("free_scope", "specific", "individual_logging_csv"),
@@ -23,6 +23,15 @@ RECORDS = {
             "F06": ("unknown", "indirect", "basic_intervals"),
             "F10": ("unknown", "indirect", "timer_history"),
             "F01": ("unknown", "indirect", "timer_history"),
+        },
+    },
+    "1490334045": {
+        "source": "https://onform.com/pricing/",
+        "roles": {
+            "F04": ("paid_plan_trial", "specific", "teacher_video_plan"),
+            "F07": ("paid_plan_trial", "specific", "teacher_video_plan"),
+            "F14": ("paid_plan_trial", "specific", "teacher_video_plan"),
+            "F10": ("paid_plan_trial", "indirect", "teacher_video_plan"),
         },
     },
     "596598472": {
@@ -49,4 +58,4 @@ def cost_priority(record):
     return {"free_scope": 0, "unknown": 1, "paid_plan_trial": 2}.get(record.get("cost"), 1)
 
 def fit_priority(record):
-    return {"specific": 0, "unknown": 1, "indirect": 2}.get(record.get("fit"), 1)
+    return {"specific": 0, "indirect": 1, "unknown": 2}.get(record.get("fit"), 2)

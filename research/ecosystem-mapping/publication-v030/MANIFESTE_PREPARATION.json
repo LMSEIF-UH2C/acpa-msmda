@@ -1,5 +1,5 @@
 {
-  "status": "DRAFT_NOT_PUBLISHED",
+  "status": "CANDIDATE_TECH_VERIFIED_NOT_PUBLISHED",
   "target_version": "0.3.0",
   "target_tag": "v0.3.0",
   "functional_base": "51781611b0bb3524daba432bde63c7e544575c76",
@@ -10,7 +10,7 @@
   "historical_v2_doi_declared": "10.5281/zenodo.24544420",
   "doi_v3": null,
   "release_date": null,
-  "release_sha": null,
+  "release_sha": "0bd7b05453bef68c9d46cb7667d9d8746973c479",
   "metadata_route": "CITATION.cff only; no .zenodo.json present",
   "proposed_target_branch": "release/v0.3.0",
   "draft_files": {
@@ -21,5 +21,34 @@
     "NOTICE": "NOTICE.draft",
     "docs/release-v0.3.0.md": "release-v0.3.0.md",
     "docs/statut-scientifique-v0.3.0.md": "statut-scientifique-v0.3.0.md"
+  },
+  "candidate_branch": "release/v0.3.0",
+  "candidate_tree": "cad6e949ca4c1e99d2c0e9d950e616aefa64ac48",
+  "candidate_runs": [
+    46379716232,
+    46379716199,
+    46379716151,
+    46379716297,
+    46379716193,
+    46379716206
+  ],
+  "archive_proof": {
+    "id": 15358440910,
+    "run_id": 46379716297,
+    "source_sha256": "1855ed76e6afa3ff7f57d9755025d6f05dfa11589b1959503375bea7d4579965",
+    "outer_sha256": "7e1434495e0758e21a96d3e60eab7200dcb3fd044b935f8b213490b9f47b8229",
+    "files": 339,
+    "tree_reconstructed": true
+  },
+  "cff_validation": "PASS",
+  "security": {
+    "status": "PASS_BOUNDED",
+    "run_id": 46379716193,
+    "declared_dependencies": 50,
+    "audited_dependencies": 50,
+    "known_advisories": 0,
+    "secret_matches": 0,
+    "refs": 93,
+    "commits": 881
   }
 }

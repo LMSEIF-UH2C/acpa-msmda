@@ -1,38 +1,24 @@
 {
   "schema_version": 1,
-  "revision": 157,
+  "revision": 158,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": {
-    "actor": "interactive_assistant",
-    "intervention_id": "INT-APP-A7-CANDIDATE-0008",
-    "task_id": "A7_RELEASE_CANDIDATE",
-    "acquired_utc": "2026-11-30",
-    "base_head": "a27386711f7a410af79f639a1560af91e095783d",
-    "run_refs": [
-      46379559254,
-      46379559476,
-      46379559377,
-      46379559419,
-      46379559368,
-      46379559451,
-      46379716232,
-      46379716206,
-      46379716297,
-      46379716199,
-      46379716151,
-      46379716193
-    ],
-    "resume_note": "Premier SHA 15eca16f: CFF PASS, archive FAIL import yaml. Correction CI seule 0bd7b05453bef68c9d46cb7667d9d8746973c479; CFF et archive PASS, archive 339 fichiers, SHA256/CRC vérifiés indépendamment; R et sécurité success; vérifier toutes recettes terminales."
-  },
+  "lock": null,
   "last_handoff": {
     "actor": "interactive_assistant",
-    "intervention_id": "INT-APP-A7-READY-0007",
+    "intervention_id": "INT-APP-A7-CANDIDATE-0008",
     "completed": "2026-11-30",
-    "summary": "Sept brouillons et dossier A7 V02 prêts, aucune intégration applicative ni publication, verrou libre.",
+    "summary": "Candidat 0bd7b054 sur release/v0.3.0, six workflows success, CFF valide, 339 fichiers/5 ZIP contrôlés, arbre reconstruit exact, main/deploy inchangés. Publication distincte bloquée par droits/Zenodo/autorisation. Verrou libre.",
     "next_application_task": "A7",
-    "run_refs": []
+    "run_refs": [
+      46379716232,
+      46379716199,
+      46379716151,
+      46379716297,
+      46379716193,
+      46379716206
+    ]
   },
   "priority_queue": [],
   "tasks": [
@@ -558,12 +544,13 @@
       },
       {
         "id": "A7_RELEASE_CANDIDATE",
-        "status": "IN_PROGRESS",
+        "status": "TECH_VERIFIED",
         "deps": [
           "A7_FINAL_PREPARATION"
         ],
         "scope": "Candidat de publication isolé, validation métadonnées, CI et archive de preuve; aucune diffusion officielle.",
-        "next": "Contrôle des brouillons, création de branche exacte et recette."
+        "next": "Candidat de version recetté, ne pas modifier main/deploy. Confirmer droits/auteurs, Zenodo intégration et autorisation distincte de diffusion ; contrôler tag et métadonnées finales. A7/F8 bloqués tant que conditions manquent.",
+        "evidence": "https://github.com/LMSEIF-UH2C/acpa-msmda/tree/release/v0.3.0 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46379716232 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46379716199 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46379716151 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46379716297 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46379716193 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46379716206 ; ../publication-v030/DOSSIER_A7_FINAL_V02.md"
       }
     ],
     "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",
@@ -662,7 +649,7 @@
         "physical_offline": "NOT_VERIFIED"
       },
       "release_preparation": {
-        "status": "CANDIDATE_CI_PENDING",
+        "status": "CANDIDATE_TECH_VERIFIED_AWAITING_RELEASE_GATES",
         "target_version": "0.3.0",
         "functional_base": "51781611b0bb3524daba432bde63c7e544575c76",
         "release_sha": "0bd7b05453bef68c9d46cb7667d9d8746973c479",
@@ -679,19 +666,38 @@
         "candidate_branch": "release/v0.3.0",
         "candidate_runs": [
           46379716232,
-          46379716206,
-          46379716297,
           46379716199,
           46379716151,
-          46379716193
+          46379716297,
+          46379716193,
+          46379716206
         ],
         "archive_proof": {
           "id": 15358440910,
           "run_id": 46379716297,
           "source_sha256": "1855ed76e6afa3ff7f57d9755025d6f05dfa11589b1959503375bea7d4579965",
           "outer_sha256": "7e1434495e0758e21a96d3e60eab7200dcb3fd044b935f8b213490b9f47b8229",
-          "files": 339
-        }
+          "files": 339,
+          "tree_reconstructed": true
+        },
+        "candidate_tree": "cad6e949ca4c1e99d2c0e9d950e616aefa64ac48",
+        "security": {
+          "status": "PASS_BOUNDED",
+          "run_id": 46379716193,
+          "declared_dependencies": 50,
+          "audited_dependencies": 50,
+          "known_advisories": 0,
+          "secret_matches": 0,
+          "refs": 93,
+          "commits": 881
+        },
+        "proof_archive_ids": [
+          15358440910,
+          15357538091,
+          15357134299,
+          15358281511,
+          15358171764
+        ]
       }
     }
   },

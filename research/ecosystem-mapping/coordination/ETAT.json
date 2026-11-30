@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 155,
+  "revision": 156,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
@@ -10,8 +10,15 @@
     "task_id": "A7_RELEASE_CANDIDATE",
     "acquired_utc": "2026-11-30",
     "base_head": "a27386711f7a410af79f639a1560af91e095783d",
-    "run_refs": [],
-    "resume_note": "Accord pour intégrer les métadonnées sur branche isolée et recetter. Aucun tag, release, DOI, mutation main/deploy ni changement d'accès."
+    "run_refs": [
+      46379559254,
+      46379559476,
+      46379559377,
+      46379559419,
+      46379559368,
+      46379559451
+    ],
+    "resume_note": "Branche release/v0.3.0 créée au SHA 15eca16f32225d3165a4b52eee9de0a18d2a878c, 7 fichiers métadonnées et 4 fichiers CI uniquement. Recettes exactes à vérifier ; pas de diffusion."
   },
   "last_handoff": {
     "actor": "interactive_assistant",
@@ -649,10 +656,10 @@
         "physical_offline": "NOT_VERIFIED"
       },
       "release_preparation": {
-        "status": "DRAFT_FILES_READY",
+        "status": "CANDIDATE_CI_PENDING",
         "target_version": "0.3.0",
         "functional_base": "51781611b0bb3524daba432bde63c7e544575c76",
-        "release_sha": null,
+        "release_sha": "15eca16f32225d3165a4b52eee9de0a18d2a878c",
         "target_tag": "v0.3.0",
         "tag_lookup": "404",
         "release_lookup": "404",
@@ -662,7 +669,16 @@
         "archive_v2": "NOT_VERIFIED",
         "cff_validation": "PENDING_SCHEMA_VALIDATION",
         "rights": "PENDING_CONFIRMATION",
-        "manifest": "../publication-v030/MANIFESTE_PREPARATION.json"
+        "manifest": "../publication-v030/MANIFESTE_PREPARATION.json",
+        "candidate_branch": "release/v0.3.0",
+        "candidate_runs": [
+          46379559254,
+          46379559476,
+          46379559377,
+          46379559419,
+          46379559368,
+          46379559451
+        ]
       }
     }
   },

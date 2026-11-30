@@ -336,3 +336,7 @@ Base PR84 51781611b0bb3524daba432bde63c7e544575c76 vérifiée ; A6 ancêtre (20 
 
 ## Rev155 — réservation candidat de publication
 30/11/2026 — INT-APP-A7-CANDIDATE-0008. Accord du porteur pour intégration sur branche isolée et validation du candidat. Aucune publication effective, tag, DOI, fusion main, mise à jour deploy ou droits d'accès autorisée par cette étape.
+
+
+## Rev156 — candidat isolé créé
+30/11/2026 — 15eca16f32225d3165a4b52eee9de0a18d2a878c, branche release/v0.3.0, parent PR84 51781611, intégration de sept fichiers métadonnées (README clarifie DOI historique) et quatre workflows (déclencheurs ciblés et validation CFF/archive). Aucun changement du moteur hors version/docstring, assets/data, main/deploy. Tag/release v0.3.0 absents au contrôle juste avant branche. Runs exacts : Public web demo 46379559254 in_progress ; Tests ACPA MSMDA 46379559476 in_progress ; A6 isolated security verification 46379559377 in_progress ; Hosted preview local acceptance 46379559419 in_progress ; Independent R validation 46379559368 in_progress ; Release candidate metadata and source archive 46379559451 completed. Verrou conservé jusqu'aux preuves terminales.

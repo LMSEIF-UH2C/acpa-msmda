@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 146,
+  "revision": 147,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
@@ -16,9 +16,12 @@
       46332665642,
       46337670805,
       46337670730,
-      46337664210
+      46337664210,
+      46338129966,
+      46338129965,
+      46338124211
     ],
-    "resume_note": "Reprise même acteur après trois runs terminal success. Candidat 49ec85e846774102fa8162c5973874cb71be6e83 corrige spécialisation APS, indices diagnostiques et coût Onform ; CI à contrôler avant promotion."
+    "resume_note": "49ec85e8 trois runs terminal success (355 tests par mode), mais F03 gradebook lexical : candidat 9ebb3edda566c8a3c8358afcde2990025ef4df9a impose indice diagnostique direct, recherche existante complémentaire et pistes indirectes hors composition. CI à contrôler."
   },
   "last_handoff": {
     "actor": "interactive_assistant",

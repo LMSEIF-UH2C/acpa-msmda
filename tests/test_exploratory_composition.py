@@ -197,3 +197,14 @@ class CompositionRegression(unittest.TestCase):
         self.assertTrue(all(x["role_cues"]["F03"] for x in group["tools"] if "F03" in x["roles"]))
         rows = explore(["F03","F10"],[],False,0,30,recommender=rec,loader=lambda:[])
         self.assertEqual(compose(rows,["F03","F10"],[])["missing"],["F03"])
+
+    def test_diagnostic_fallback_respects_catalogue_eligibility(self):
+        def fixture(id, scores):
+            return {"id":id,"name":"Beep Test "+id,"source_url":"https://example.org/"+id,
+                    "offline_hint":True,"criteria_scores":scores,"store":{"platforms":["iOS"]}}
+        excluded = fixture("outside", {"C13":"SO"})
+        online_only = fixture("online", {"C13":10,"C6":1.0})
+        allowed = fixture("ok", {"C13":10,"C6":10})
+        rows = explore(["F03"],[],True,0,1,recommender=lambda q:{"matches":[]},
+                       loader=lambda:[excluded,online_only,allowed])
+        self.assertEqual([x["id"] for x in rows[0]["tools"]],["ok"])

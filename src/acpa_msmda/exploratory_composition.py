@@ -5,6 +5,7 @@ from .real_catalog import recommend, load_real_tools, VERIFIED, NOT_EPS, DEVICE_
 from .keywords import keywords_in, ACTIVITIES
 from .context_engine import normalize_text
 from .store_info import works_offline
+from .scoring import relevant
 from .exploratory_role_evidence import role_evidence, cost_priority, fit_priority
 
 FUNCTION_TERMS = {
@@ -63,7 +64,7 @@ SPECIALIZED = ACTIVITIES - CONDITIONING
 SPORT_VARIANTS = {"voile": ("kitesurfing", "kiteboarding", "kitefoiling", "windsurfing"),
                   "surf": ("surfboard", "bodyboarding")}
 ROLE_CUES = {
-    "F03": ("diagnostic", "fitness test", "physical fitness test", "beep test", "bleep test",
+    "F03": ("diagnostic assessment", "fitness test", "physical fitness test", "beep test", "bleep test",
             "shuttle run", "cooper test", "luc leger", "yo yo test", "yoyo test", "motor test",
             "assessment rubric", "baseline assessment", "fitness assessment", "vertical jump test",
             "test physique", "test moteur", "test de cooper", "test navette", "test de leger",
@@ -111,6 +112,9 @@ def _lead(tool, function, wanted, offline, budget, activities=()):
     store = tool.get("store") or {}
     if store.get("available") is False or NOT_EPS.search(tool["name"]):
         return None
+    rated = tool.get("criteria_scores")
+    if rated and (not relevant(rated) or (offline and rated.get("C6") == 1.0)):
+        return None  # preserve the existing catalogue eligibility exclusions
     if tool.get("device") or tool.get("requirement") == "materiel" or DEVICE_BRANDS.search(tool["name"]):
         return None  # no supplementary equipment was declared
     if offline and (tool.get("requirement") == "internet" or store.get("uses_internet") is True

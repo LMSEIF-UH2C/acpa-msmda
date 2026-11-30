@@ -1,10 +1,20 @@
 {
   "schema_version": 1,
-  "revision": 139,
+  "revision": 140,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": null,
+  "lock": {
+    "actor": "interactive_assistant",
+    "intervention_id": "INT-APP-V3-RECEPTION-0004",
+    "task_id": "ONLINE_V3_POST_PROMOTION_EVIDENCE",
+    "acquired_utc": "2026-11-30",
+    "base_head": "64f8b348978326dc1c2eda4da5d499931945c459",
+    "run_refs": [
+      46319759456
+    ],
+    "resume_note": "Clôture documentaire de la recette post-promotion terminale et fiche de réception, sans modification du code ni validation physique."
+  },
   "last_handoff": {
     "actor": "interactive_assistant",
     "intervention_id": "INT-APP-V3-CLOSURE-0003",
@@ -500,6 +510,15 @@
         "scope": "Composition exploratoire documentaire, pistes lexicales par rôle, familles de distribution distinctes, limites explicites, aucune admission scientifique ou garantie de coût/compatibilité",
         "evidence": "https://github.com/LMSEIF-UH2C/acpa-msmda/pull/83 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46319493072 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46319499323 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46319499327 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46319759456",
         "next": "SHA testé promu sur deploy/v030-preview; ONLINE_V3_HOST et F7_PHYSICAL WAIT_HUMAN, preuve F1, A7/F8 BLOCKED. Vérifier contrôle redondant post-promotion si non terminal."
+      },
+      {
+        "id": "ONLINE_V3_POST_PROMOTION_EVIDENCE",
+        "status": "IN_PROGRESS",
+        "deps": [
+          "ONLINE_V3_COMPOSITION"
+        ],
+        "scope": "Vérification documentaire des preuves terminales post-promotion et préparation réception physique; aucune modification applicative",
+        "next": "Consigner résultats, limites et fiche de réception, libérer verrou."
       }
     ],
     "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",

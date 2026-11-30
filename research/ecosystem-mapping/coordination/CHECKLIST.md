@@ -1,6 +1,6 @@
 # Checklist de coordination — 29/11/2026
 Révision courante 139; [état machine](ETAT.json) faisant foi. [Règles](README.md) · [Journal](JOURNAL.md).
-**Verrou : libre — rev139 ; ONLINE_V3_COMPOSITION TECH_VERIFIED (périmètre expérimental).** [Dossier de passage](../GATE_VALIDATION_EQUIPE_V01.md).
+**Verrou : INT-APP-V3-RECEPTION-0004 — rev140 ; réception documentaire.** [Dossier de passage](../GATE_VALIDATION_EQUIPE_V01.md).
 14 acquis techniques, 5 interventions humaines, 5 bloqués. Récupération historique terminée au périmètre disponible; proposition de limitation à approuver, aucun passage confirmatoire autorisé.
 | ID | Phase | Jalon | État | Responsable | Dépendances | Preuve / suite |
 |---|---:|---|---|---|---|---|
@@ -331,3 +331,7 @@ Recette spécifique de composition et audit rédactionnel. Web 46307356301 et R 
 
 
 **État courant rev139 :** SHA testé promu sur deploy/v030-preview; ONLINE_V3_HOST et F7_PHYSICAL WAIT_HUMAN, preuve F1, A7/F8 BLOCKED. Vérifier contrôle redondant post-promotion si non terminal. https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46319493072 ; https://github.com/LMSEIF-UH2C/acpa-msmda/pull/83
+
+
+## Rev140 — réservation réception documentaire
+30/11/2026 — interactive_assistant, INT-APP-V3-RECEPTION-0004. Run 46319759456 terminal success, SHA 58fa46f9 confirmé. Reprise autorisée par demande de continuation; uniquement preuves post-promotion et réception documentaire, aucun changement de code, de visibilité, ni publication.

@@ -1,6 +1,6 @@
 # Checklist de coordination — 29/11/2026
-Révision courante 161; [état machine](ETAT.json) faisant foi. [Règles](README.md) · [Journal](JOURNAL.md).
-**Verrou : libre — rev161 ; Sync now déclaré, confirmation de diffusion requise.** [Dossier de passage](../GATE_VALIDATION_EQUIPE_V01.md).
+Révision courante 162; [état machine](ETAT.json) faisant foi. [Règles](README.md) · [Journal](JOURNAL.md).
+**Verrou : libre — rev162 ; conditions confirmées, publication opérateur en attente.** [Dossier de passage](../GATE_VALIDATION_EQUIPE_V01.md).
 14 acquis techniques, 5 interventions humaines, 5 bloqués. Récupération historique terminée au périmètre disponible; proposition de limitation à approuver, aucun passage confirmatoire autorisé.
 | ID | Phase | Jalon | État | Responsable | Dépendances | Preuve / suite |
 |---|---:|---|---|---|---|---|
@@ -423,3 +423,7 @@ Le porteur fournit une capture du tableau de bord Zenodo GitHub : LMSEIF-UH2C/ac
 
 ## Rev161 — synchronisation Zenodo déclarée par le porteur (30/11/2026)
 Le porteur précise avoir cliqué sur Sync now avant la capture rev160. L'intégration affichée ON pour LMSEIF-UH2C/acpa-msmda et le DOI historique affiché sont donc observés après l'action déclarée de synchronisation. Le libellé « updated 2 months ago » demeure sur la capture ; ne pas en déduire une réussite technique du rafraîchissement ou du webhook. Ne pas redemander la même action. Parcours retenu : release GitHub unique sur SHA recetté 0bd7b05453bef68c9d46cb7667d9d8746973c479, puis contrôle effectif Zenodo. Aucun dépôt manuel concurrent. Confirmation auteurs/droits et autorisation explicite de diffusion restent requises. Connecteur sans création de release, formulaire opérateur nécessaire. Aucun changement main/deploy/release, aucun tag/DOI ou changement d'accès. Verrou libre.
+
+
+## Rev162 — accord du porteur sur les trois conditions de diffusion (30/11/2026)
+Le porteur répond « Je confirme les 3 » aux points : maintien des trois auteurs dans l'ordre Youness Moudettir, Siham Ouhrir, Said Lotfi ; maintien de MIT pour le code et licences propres aux ressources ; publication V3 sans remplacement V2. Accord enregistré dans ce périmètre, non certification juridique indépendante des droits tiers. Le clic explicite de publication par le porteur dans GitHub sera l'acte final de diffusion ; aucune publication par assistant. Contrôle avant préparation du formulaire : release/v0.3.0 identique au SHA recetté 0bd7b05453bef68c9d46cb7667d9d8746973c479, main b4727bf9 et A6 09420373 inchangés, tag et release v0.3.0 API 404. Le connecteur ne fournit aucune action de création de release. Formulaire opérateur : nouveau tag v0.3.0, cible release/v0.3.0, titre ACPA/MSMDA v0.3.0, notes de version conformes à la recette et aux limites scientifiques. Préférer une release de recherche non désignée comme latest si l'interface le permet, pour garder V2 référence stable ; pas de fusion main/deploy, pas de dépôt Zenodo manuel concurrent. Contrôler tag résolu et DOI attribué après publication. La preuve des octets de l'archive V2, le fonctionnement effectif de la passerelle et la configuration d'hébergement restent non établis ; cette publication de source n'autorise pas l'élargissement de l'accès à la preview ni l'usage de données réelles. A7/F8 en attente de l'acte opérateur et des contrôles requis, aucun tag/release/DOI créé. Verrou libre.

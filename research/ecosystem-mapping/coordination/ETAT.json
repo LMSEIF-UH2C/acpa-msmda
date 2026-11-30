@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "revision": 161,
+  "revision": 162,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
   "lock": null,
   "last_handoff": {
     "actor": "interactive_assistant",
-    "intervention_id": "INT-APP-A7-ZENODO-SYNC-0011",
+    "intervention_id": "INT-APP-A7-TERMS-0012",
     "completed": "2026-11-30",
-    "summary": "Sync now déclaré avant capture, ON affiché. Résultat webhook non prouvé. Attente confirmation droits/auteurs et publication. Verrou libre.",
+    "summary": "Accord sur trois conditions, candidat intact, aucun tag/release. Formulaire opérateur nécessaire, contrôles post-publication à faire.",
     "next_application_task": "A7",
     "run_refs": []
   },
@@ -365,7 +365,7 @@
           "A6",
           "release approval"
         ],
-        "next": "Zenodo ON affiché après action Sync now déclarée ; ne pas répéter. Confirmer auteurs/droits et diffusion officielle, puis release opérateur et contrôle DOI."
+        "next": "Trois conditions confirmées par porteur ; acte final de publication via formulaire opérateur, contrôle tag/DOI. Pas de mutation main/deploy."
       },
       {
         "id": "A7_PREP",
@@ -642,7 +642,7 @@
         "physical_offline": "NOT_VERIFIED"
       },
       "release_preparation": {
-        "status": "CANDIDATE_TECH_VERIFIED_AWAITING_RELEASE_GATES",
+        "status": "TECH_VERIFIED_OWNER_TERMS_CONFIRMED_OPERATOR_RELEASE_PENDING",
         "target_version": "0.3.0",
         "functional_base": "51781611b0bb3524daba432bde63c7e544575c76",
         "release_sha": "0bd7b05453bef68c9d46cb7667d9d8746973c479",
@@ -654,7 +654,7 @@
         "zenodo_integration": "ENABLED_ON_SCREENSHOT_SYNC_REQUESTED_BY_OWNER",
         "archive_v2": "NOT_VERIFIED",
         "cff_validation": "PASS",
-        "rights": "PENDING_CONFIRMATION",
+        "rights": "OWNER_CONFIRMED_EXISTING_LICENSE_SCOPE",
         "manifest": "../publication-v030/MANIFESTE_PREPARATION.json",
         "candidate_branch": "release/v0.3.0",
         "candidate_runs": [
@@ -699,7 +699,7 @@
           "installation": "CONNECTOR_NOT_ALLOWED",
           "historical_record": "UNREACHABLE",
           "datacite": "UNREACHABLE",
-          "next": "Confirm authors and redistribution rights, explicit release authorization; one GitHub release through operator and verify Zenodo processing",
+          "next": "Owner GitHub form, verify actual tag and DOI after publication",
           "owner_screenshot": {
             "date": "2026-11-30",
             "repository": "LMSEIF-UH2C/acpa-msmda",
@@ -710,6 +710,19 @@
             "sync_now_clicked_before_capture": true,
             "sync_success": "NOT_INDEPENDENTLY_VERIFIED"
           }
+        },
+        "authors": "OWNER_CONFIRMED_EXISTING_ORDER",
+        "dual_version": "OWNER_CONFIRMED_V2_PRESERVED",
+        "owner_decision": {
+          "date": "2026-11-30",
+          "statement": "Je confirme les 3",
+          "scope": [
+            "existing authors and order",
+            "MIT code and separate resource licences",
+            "publish V3 without replacing V2"
+          ],
+          "publication_action": "PENDING_OWNER_GITHUB_FORM",
+          "independent_rights_audit": "NOT_PERFORMED"
         }
       }
     }

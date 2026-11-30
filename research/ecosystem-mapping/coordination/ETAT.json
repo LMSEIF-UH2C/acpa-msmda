@@ -1,36 +1,19 @@
 {
   "schema_version": 1,
-  "revision": 142,
+  "revision": 143,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": {
+  "lock": null,
+  "last_handoff": {
     "actor": "interactive_assistant",
     "intervention_id": "INT-APP-V3-RECEPTION-0004",
-    "task_id": "ONLINE_V3_POST_PROMOTION_EVIDENCE",
-    "acquired_utc": "2026-11-30",
-    "base_head": "64f8b348978326dc1c2eda4da5d499931945c459",
+    "completed": "2026-11-30",
+    "summary": "Recette post-promotion success, audit documentaire ciblé des trois pistes, profil F7 v3 épinglé et 3/3 jobs 6 démarrages, fiche de réception R01–R09. Code applicatif et publication inchangés. Verrou libéré.",
+    "next_application_task": "ONLINE_V3_HOST",
     "run_refs": [
       46319759456,
       46327170959
-    ],
-    "resume_note": "F7 v3 CI en cours 46327170959 ; fiche réception et vérification documentaire des trois pistes FR ; coût CoachNow non compatible à 0 DH sans preuve spécifique. Aucune nouvelle admission ni modification applicative."
-  },
-  "last_handoff": {
-    "actor": "interactive_assistant",
-    "intervention_id": "INT-APP-V3-CLOSURE-0003",
-    "completed": "2026-11-29",
-    "summary": "Clôture technique bornée et promotion fast-forward de la PR83 au SHA testé 58fa46f9b5c0d481bf836560c8df729b67c24b6d; 350 tests par mode, navigateur ON/OFF, Web et R réussis. Recette hébergeur physique non attestée; contrôle redondant post-promotion in_progress. A7/F8 restent bloqués.",
-    "next_application_task": "ONLINE_V3_HOST",
-    "run_refs": [
-      46307351965,
-      46307356301,
-      46307356266,
-      46319128935,
-      46319493072,
-      46319499323,
-      46319499327,
-      46319759456
     ]
   },
   "priority_queue": [],
@@ -449,8 +432,8 @@
           "F7_KIT"
         ],
         "scope": "Essai physique des deux SHA, lancement et parcours essentiels avec Internet déconnecté après installation, exports fictifs et secours; ne pas modifier applications.",
-        "evidence": "../PREPARATION_F7_SOUTENANCE_V01.md",
-        "next": "Suivre f7/README.md : préparer puis déconnecter Internet, lancer et vérifier les parcours essentiels et exports fictifs sur le poste physique ; consigner preuves, anomalies et décision."
+        "evidence": "../PREPARATION_F7_SOUTENANCE_V01.md ; ../FICHE_RECEPTION_V3_LIVREE_V01.md ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46327170959",
+        "next": "Préparer profil v3 dans un dossier neuf avec --profile v3, sur le poste réel ; couper réseau après préparation, tester les deux instances et consigner R09. Le profil A6 reste disponible."
       },
       {
         "id": "F7_KIT",
@@ -459,9 +442,9 @@
           "F3",
           "F6_F7_PREP"
         ],
-        "scope": "Kit local reproductible sans mutation des plateformes ; essai physique séparé.",
-        "next": "F7_PHYSICAL sur poste réel avec réseau effectivement coupé après préparation ; F1_F2 reliquat indépendant. Pas de publication.",
-        "evidence": "../f7/README.md ; ../PREPARATION_F7_SOUTENANCE_V01.md ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46255576602"
+        "scope": "Kit local reproductible sans mutation des plateformes ; essai physique séparé. ; profil v3 épinglé au SHA 58fa46f9, 3 OS et 6 démarrages de santé CI, A6 conservé",
+        "next": "Utiliser profil v3 explicitement dans nouveau dossier ; F7_PHYSICAL WAIT_HUMAN, réseau physiquement coupé et navigation/exports à vérifier.",
+        "evidence": "../f7/README.md ; ../PREPARATION_F7_SOUTENANCE_V01.md ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46255576602 ; profil v3 https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46327170959 ; ../f7/README.md"
       },
       {
         "id": "ONLINE_V3_PREP",
@@ -514,12 +497,12 @@
       },
       {
         "id": "ONLINE_V3_POST_PROMOTION_EVIDENCE",
-        "status": "IN_PROGRESS",
+        "status": "TECH_VERIFIED",
         "deps": [
           "ONLINE_V3_COMPOSITION"
         ],
         "scope": "Vérification documentaire des preuves terminales post-promotion et préparation réception physique; aucune modification applicative ; adaptation du profil local F7 au SHA v3 livré (A6 conservé)",
-        "next": "Lire conclusion terminale F7 et preuves, consigner puis libérer verrou. R01–R09 physiques à réaliser.",
+        "next": "Réception physique R01–R09, vérification coût par fonction distincte. Pas de validation scientifique ni de publication.",
         "evidence": "../FICHE_RECEPTION_V3_LIVREE_V01.md ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46319759456 ; https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46327170959"
       }
     ],
@@ -566,7 +549,19 @@
       "post_promotion_artifacts": [
         15333337415,
         15333531833
-      ]
+      ],
+      "local_kit_v3": {
+        "status": "TECH_VERIFIED_HEALTH_ONLY",
+        "profile": "v3",
+        "sha": "58fa46f9b5c0d481bf836560c8df729b67c24b6d",
+        "run_id": 46327170959,
+        "artifacts": [
+          15335728494,
+          15336277602,
+          15336547627
+        ],
+        "physical_offline": "NOT_VERIFIED"
+      }
     }
   },
   "documentation_policy": {

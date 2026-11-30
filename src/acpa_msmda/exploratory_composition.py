@@ -5,6 +5,7 @@ from .real_catalog import recommend, load_real_tools, VERIFIED, NOT_EPS, DEVICE_
 from .keywords import keywords_in, ACTIVITIES
 from .context_engine import normalize_text
 from .store_info import works_offline
+from .exploratory_role_evidence import role_evidence, cost_priority, fit_priority
 
 FUNCTION_TERMS = {
     "F01": "planification", "F02": "equipes ateliers", "F03": "evaluation mesure",
@@ -72,6 +73,11 @@ def _lead(tool, function, wanted, offline, budget):
     paid = bool(_phrase_hits(str(price), ("payant", "payante", "paid", "مدفوع")))
     if budget == 0 and paid:
         return None
+    qualification = role_evidence(url, function)
+    # A coach subscription/trial is not a durable zero-budget path.
+    # Unknown costs remain conditional, never verified free.
+    if budget == 0 and qualification["cost"] == "paid_plan_trial":
+        return None
     documented_terms = {k for term in tool.get("uses", []) for k in keywords_in(term)}
     # Generic plan/schedule terms buried in store descriptions are insufficient for planning.
     if function == "F01" and "planification" not in keywords_in(_document(tool)):
@@ -84,7 +90,7 @@ def _lead(tool, function, wanted, offline, budget):
     return {"id": tool["id"], "name": tool["name"], "source_url": url,
             "evidence": "documentary" if documented else "lexical",
             "matched_terms": sorted((wanted & set(tool.get("matched_terms", []))) or explicit_hits),
-            "price_label": str(price), "offline_announced": works_offline(tool),
+            "role_qualification": qualification, "price_label": str(price), "offline_announced": works_offline(tool),
             "platforms": list(store.get("platforms") or []),
             "privacy_verified": False, "accessibility_verified": False,
             "session_cost_verified": False, "device_capacity_verified": False}
@@ -116,7 +122,7 @@ def explore(required, optional, offline, budget, devices, request="", *, recomme
                             continue
                         lead = _lead(tool, function, wanted, offline, budget)
                         if lead:
-                            key = (lead["evidence"] != "documentary", bool(activities and not activity_terms), rank, lead["id"])
+                            key = (fit_priority(lead["role_qualification"]), cost_priority(lead["role_qualification"]), lead["evidence"] != "documentary", bool(activities and not activity_terms), rank, lead["id"])
                             if lead["id"] not in candidates or key < candidates[lead["id"]][0]:
                                 candidates[lead["id"]] = (key, lead)
             elif function in EXPLICIT:
@@ -128,7 +134,7 @@ def explore(required, optional, offline, budget, devices, request="", *, recomme
                         continue
                     lead = _lead(tool, function, wanted, offline, budget)
                     if lead:
-                        key = (lead["evidence"] != "documentary", False, -len(hits), lead["id"])
+                        key = (fit_priority(lead["role_qualification"]), cost_priority(lead["role_qualification"]), lead["evidence"] != "documentary", False, -len(hits), lead["id"])
                         candidates[lead["id"]] = (key, lead)
         # Retain at most three candidates per family and per need. A single global
         # shortlist can erase the only viable iOS/Android alternatives.
@@ -162,10 +168,11 @@ def compose(rows, required, optional, limit=3, platform=None):
                     continue
                 counts[family] = counts.get(family, 0) + 1
                 pool = by_family.setdefault(family, {})
-                entry = pool.setdefault(tool["id"], {**tool, "roles": set(), "role_evidence": {}, "ranks": {}})
+                entry = pool.setdefault(tool["id"], {**tool, "roles": set(), "role_evidence": {}, "role_qualifications": {}, "ranks": {}})
                 role = row["function"]
                 entry["roles"].add(role)
                 entry["role_evidence"][role] = tool.get("evidence", "lexical")
+                entry["role_qualifications"][role] = tool.get("role_qualification", {"cost":"unknown","fit":"unknown"})
                 entry["ranks"][role] = rank
     best_all = []
     for family, pool in by_family.items():
@@ -184,7 +191,10 @@ def compose(rows, required, optional, limit=3, platform=None):
                 documented = {role for x in group for role, evidence in x["role_evidence"].items() if evidence == "documentary"}
                 if size > limit and (not best or len(roles & required) <= -best[0][0][0]):
                     continue
-                key = (-len(roles & required), family == "unknown", -len(documented & required),
+                qualifications = {role: [x["role_qualifications"][role] for x in group if role in x["roles"]] for role in roles}
+                fit = sum(min(fit_priority(q) for q in qualifications[role]) for role in roles & required)
+                cost = sum(min(cost_priority(q) for q in qualifications[role]) for role in roles & required)
+                key = (-len(roles & required), family == "unknown", fit, cost, -len(documented & required),
                        -len(roles & optional), size, sum(min(x["ranks"].values()) for x in group),
                        tuple(sorted(x["id"] for x in group)))
                 best.append((key, group, roles, family))
@@ -192,7 +202,7 @@ def compose(rows, required, optional, limit=3, platform=None):
                 del best[3:]
         best_all.extend(best)
     def pack(group, roles, family):
-        return {"tools": [{**{k:v for k,v in x.items() if k not in ("roles","ranks")},
+        return {"tools": [{**{k:v for k,v in x.items() if k not in ("roles","ranks","role_qualification")},
                             "roles": sorted(x["roles"])} for x in group],
                 "platform_family": family, "platform_compatibility_verified": False,
                 "missing": sorted(required - roles), "missing_optional": sorted(optional - roles)}

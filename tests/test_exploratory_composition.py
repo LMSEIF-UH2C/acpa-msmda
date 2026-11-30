@@ -112,3 +112,31 @@ class CompositionRegression(unittest.TestCase):
                 self.assertFalse(result["platform_compatibility_verified"])
                 if offline:
                     self.assertTrue(all(t["offline_announced"] for t in result["tools"]))
+
+    def test_role_cost_exact_identity_and_zero_budget(self):
+        from acpa_msmda.exploratory_composition import compose
+        from acpa_msmda.exploratory_role_evidence import role_evidence
+        coach = {"id":"coach","name":"CoachNow","source_url":"https://apps.apple.com/ma/app/coachnow/id596598472","matched_terms":["video"],"store":{"price":"Gratuit","platforms":["iOS"]}}
+        unknown = {"id":"unknown","name":"Other Coach","source_url":"https://example.org/id596598472","matched_terms":["video"],"store":{"price":"Gratuit","platforms":["iOS"]}}
+        self.assertEqual(role_evidence(unknown["source_url"],"F04")["cost"],"unknown")
+        self.assertEqual(role_evidence(coach["source_url"],"F04")["cost"],"paid_plan_trial")
+        def rec(query):
+            return {"matches":[coach,unknown]}
+        self.assertEqual([x["id"] for x in explore(["F04"],[],False,0,1,recommender=rec)[0]["tools"]],["unknown"])
+        options = explore(["F04"],[],False,50,1,recommender=rec)
+        self.assertEqual({x["id"] for x in options[0]["tools"]},{"coach","unknown"})
+        self.assertTrue(all(not x["session_cost_verified"] for x in options[0]["tools"]))
+        self.assertIn("F04",compose(options,["F04"],[])["tools"][0]["role_qualifications"])
+
+    def test_distinct_role_cost_and_fit_not_session_validation(self):
+        from acpa_msmda.exploratory_composition import compose
+        from acpa_msmda.exploratory_role_evidence import role_evidence
+        alpha = {"id":"alpha","name":"Alpha Progression","source_url":"https://apps.apple.com/fr/app/alpha/id1462277793","matched_terms":["evaluation","mesure"],"store":{"price":"Gratuit","platforms":["iOS"]}}
+        self.assertEqual(role_evidence(alpha["source_url"],"F03")["fit"],"indirect")
+        self.assertEqual(role_evidence(alpha["source_url"],"F10")["cost"],"free_scope")
+        rows = explore(["F03","F10"],[],False,0,30,recommender=lambda q:{"matches":[alpha]})
+        group = compose(rows,["F03","F10"],[])
+        self.assertEqual(group["tools"][0]["role_qualifications"]["F03"]["cost"],"unknown")
+        self.assertEqual(group["tools"][0]["role_qualifications"]["F10"]["cost"],"free_scope")
+        self.assertFalse(group["tools"][0]["session_cost_verified"])
+        self.assertFalse(group["tools"][0]["device_capacity_verified"])

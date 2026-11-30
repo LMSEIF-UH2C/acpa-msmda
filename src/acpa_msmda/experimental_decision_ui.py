@@ -128,6 +128,18 @@ def render_decision(path, lang):
                             for tool in group["tools"]:
                                 st.write(tool["name"] + " — " + ", ".join(fn(x) for x in tool["roles"]))
                                 st.caption("; ".join(fn(role) + ": " + (msg("usage associé dans la documentation","استخدام مرتبط في الوثائق","related use in documentation") if evidence == "documentary" else msg("indice lexical","مؤشر لفظي","lexical lead")) for role, evidence in tool["role_evidence"].items()))
+                                for role, q in tool.get("role_qualifications", {}).items():
+                                    labels = {
+                                        "free_scope": msg("Gratuité annoncée pour un usage limité, pas pour la séance entière","مجانية معلنة لاستخدام محدود، وليست للحصة كاملة","Free limited use advertised, not the entire session"),
+                                        "paid_plan_trial": msg("Abonnement ou essai annoncé","اشتراك أو فترة تجريبية معلنة","Subscription or trial advertised"),
+                                        "unknown": msg("Coût de la fonction à vérifier","يجب التحقق من كلفة الوظيفة","Function cost to verify"),
+                                    }
+                                    fit = {"specific": msg("fonction annoncée","وظيفة معلنة","advertised function"),
+                                           "indirect": msg("usage indirect, à adapter","استخدام غير مباشر يحتاج إلى تكييف","indirect use; adaptation needed"),
+                                           "unknown": msg("lien fonctionnel à vérifier","يجب التحقق من الصلة الوظيفية","functional link to verify")}
+                                    if q.get("source"):
+                                        st.caption(fn(role) + " — " + labels[q["cost"]] + " · " + fit[q["fit"]] + " · " + q["observed_on"])
+                                        st.link_button(msg("Preuve de la fonction et du tarif","دليل الوظيفة والتسعير","Function and pricing evidence"), q["source"], key=f"role_evidence_{key}_{tool['id']}_{role}")
                                 if tool.get("price_label"):
                                     st.caption(msg("Prix affiché par la source (pas le coût de séance)","سعر المصدر وليس كلفة الحصة","Source price, not session cost") + ": " + tool["price_label"])
                                 if tool.get("platforms"):
@@ -151,6 +163,10 @@ def render_decision(path, lang):
                             st.write(fn(option["function"]))
                             for tool in option["tools"][:3]:
                                 st.write(tool["name"])
+                                q = tool.get("role_qualification", {})
+                                if q.get("source"):
+                                    st.caption(msg("Conditions de la fonction à vérifier","شروط الوظيفة تحتاج إلى تحقق","Function conditions to verify"))
+                                    st.link_button(msg("Preuve de la fonction et du tarif","دليل الوظيفة والتسعير","Function and pricing evidence"), q["source"], key=f"role_option_{option['function']}_{tool['id']}")
                                 st.link_button(msg("Source documentaire","المصدر الوثائقي","Documentary source"), tool["source_url"], key=f"composition_source_{option['function']}_{tool['id']}")
                             if not option["tools"]:
                                 st.caption(msg("Aucune piste identifiée pour ce besoin.","لم يتم تحديد مسار لهذه الحاجة.","No lead identified for this need."))

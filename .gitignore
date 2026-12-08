@@ -21,3 +21,6 @@ data/feedback/
 *.pfx
 id_rsa
 id_ed25519
+
+# GoEPS portal browser recipe screenshots
+recipe-evidence/

@@ -1,10 +1,16 @@
 # Portail GoEPS : architecture, mise en production et rapport
 
-Portail général **GoEPS**, « L’EPS pour tous », servi à l’adresse `go-eps.space` par le service Railway V3 existant. ACPA/MSMDA V3 reste accessible directement sur `v3.go-eps.space`. ACPA/MSMDA V2 (`v2.go-eps.space`) et EPS Endurance (`endurance.go-eps.space`) gardent leurs services et leurs adresses.
+Portail général **GoEPS**, « L’EPS pour tous », en production à l’adresse `https://go-eps.space` depuis le 8 décembre 2026.
 
-Coordination : tâche A8-GOEPS, intervention INT-APP-GOEPS-0001 (registre `research/ecosystem-mapping/coordination`, révision 166).
+**Production actuelle :** site statique servi par Cloudflare (Worker `goeps`, offre gratuite), construit depuis le dossier `goeps-public/` de la branche `deploy/goeps-portal`. Le guide de publication et d’exploitation est [GOEPS_CLOUDFLARE.md](GOEPS_CLOUDFLARE.md).
 
-## 1. Architecture
+ACPA/MSMDA V3 (`v3.go-eps.space`), ACPA/MSMDA V2 (`v2.go-eps.space`) et EPS Endurance (`endurance.go-eps.space`) restent servies par Railway, sans modification.
+
+**Version Railway (sections 1 et 2 ci-dessous) :** première réalisation, fusionnée par la PR #85 dans `deploy/v030-preview`, mais jamais activée. Railway Trial ne permet pas d’ajouter un second domaine au service V3. Le lanceur `goeps_app.py` reste inactif tant que la commande de démarrage du service V3 n’est pas modifiée. Ces sections sont conservées comme solution de repli documentée.
+
+Coordination : tâche A8-GOEPS, interventions INT-APP-GOEPS-0001 (révisions 166 et 167) et INT-APP-GOEPS-0002 (révisions 168 et 169), registre `research/ecosystem-mapping/coordination`.
+
+## 1. Architecture de la version Railway (inactive)
 
 Le service garde un seul processus Streamlit. Un lanceur ASGI (`goeps_app.py`) utilise l’API officielle `st.App` de Streamlit 1.67, version épinglée dans `requirements.txt`. Il place un middleware (`src/goeps_portal`) devant l’application V3 :
 
@@ -53,7 +59,7 @@ Le contenu se trouve dans `src/goeps_portal/content.py` :
 
 Un espace sans application reste affiché « À venir », sans lien ni fonctionnalité fictive. Les espaces Sport scolaire, Recherche, Institutions et Inspection sont dans ce cas ; leurs descriptions désignent un public, pas une affiliation.
 
-## 2. Mise en production
+## 2. Mise en production de la version Railway (non appliquée)
 
 ### Railway (service V3 existant, aucune création)
 
@@ -125,3 +131,7 @@ Solution de repli sans changement de DNS :
 | 2026-12-08 | G3 | 370 tests réussis (357 + 13). Recette locale réussie sur Chromium, WebKit et Firefox, avec 0 violation axe. V3 servie par le lanceur identique à la V3 lancée directement : accueil, trois langues, modules Évaluer, Explorer et Scénario, aucune exception, aucune erreur JavaScript. | sorties de tests, captures locales |
 | 2026-12-08 | G3 (CI) | Workflow « Portail GoEPS » vert : tests 3.12 et 3.14, démarrage réel, routage, recette des trois navigateurs. Anomalie corrigée : Playwright 1.52 indisponible sur l’image ubuntu-latest (26.04), job fixé sur ubuntu-24.04 avec Playwright 1.63. | PR #85 |
 | 2026-12-08 | G4 | En attente : fusion de la PR #85 dans `deploy/v030-preview` par le porteur (refusée à l’assistant par l’environnement), puis commande de démarrage Railway. | registre rev167 |
+| 2026-12-08 | Changement d’hébergement | Railway Trial ne permet pas d’ajouter un second domaine au service V3. Le porteur active Cloudflare (offre gratuite) sur `go-eps.space` et demande une version statique. Archive `goeps-cloudflare-pages.zip` (12 fichiers, SHA-256 `d0c1755b71e0ba80c324dcf1e591321b4c17fcbbb0d079f2d5961cfc1ab6fd3c`) : trois pages fixes FR/AR/EN, script local pour la langue et le thème, `_headers`, `_redirects`, 404 trilingue. Recette locale réussie sous `wrangler pages dev` (Chromium, WebKit, Firefox, 0 violation axe). | archive livrée au porteur |
+| 2026-12-08 | G4 | Branche dédiée `deploy/goeps-portal` (depuis `ee5b26f`) : `df49c86` dossier `goeps-public/` (12 fichiers vérifiés octet par octet après envoi), `a1e1329` déclenchement du build, `4eb8b9d` `wrangler.jsonc`. Worker `goeps` relié au dépôt, branche de production `deploy/goeps-portal`. Anomalies corrigées : premier build lancé sur `main` (échec attendu) ; page 404 vide car Wrangler n’a pas d’option en ligne de commande pour `not_found_handling`, d’où le fichier `wrangler.jsonc`. | Cloudflare, déploiements du Worker |
+| 2026-12-08 | G5 | DNS géré par Cloudflare : enregistrement A de l’apex (`81.88.48.71`) supprimé ; domaine personnalisé `go-eps.space` associé au Worker ; `www` passé en Proxied avec une règle de redirection 301 vers `https://go-eps.space/${1}` ; `v2`, `v3`, `endurance`, messagerie et TXT Railway inchangés en « DNS only ». Web Analytics (RUM), activé d’office par Cloudflare, désactivé : son script injecté était bloqué par la CSP et produisait des erreurs dans WebKit. | captures du porteur, en-têtes HTTP |
+| 2026-12-08 | G6 | Recette en production réussie : certificat Let’s Encrypt valide jusqu’au 8 mars 2027 ; 9 fichiers publics identiques octet par octet au ZIP ; 404 trilingue ; `/fr` et `/index.html` en 301 ; `wrangler.jsonc` et `_headers` non exposés ; HSTS, CSP, `nosniff` présents ; `www` en 301 avec chemin et paramètres conservés ; v2, v3 et endurance servies par Railway ; recette Playwright réussie sur WebKit, Chromium et Firefox, 0 violation axe. Limite : accès `http://www` non testé (environnement de test limité à HTTPS). | registre rev169 |

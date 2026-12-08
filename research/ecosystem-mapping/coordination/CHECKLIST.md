@@ -1,6 +1,6 @@
 # Checklist de coordination — 29/11/2026
-Révision courante 168; [état machine](ETAT.json) faisant foi. [Règles](README.md) · [Journal](JOURNAL.md).
-**Verrou : INT-APP-GOEPS-0002 (interactive_assistant) — rev168 ; tâche A8-GOEPS, mise à jour du registre et des guides après mise en production.**
+Révision courante 169; [état machine](ETAT.json) faisant foi. [Règles](README.md) · [Journal](JOURNAL.md).
+**Verrou : libre — rev169 ; A8-GOEPS acquis technique vérifié, portail GoEPS en production sur https://go-eps.space (Cloudflare).**
 14 acquis techniques, 5 interventions humaines, 5 bloqués. Récupération historique terminée au périmètre disponible; proposition de limitation à approuver, aucun passage confirmatoire autorisé.
 | ID | Phase | Jalon | État | Responsable | Dépendances | Preuve / suite |
 |---|---:|---|---|---|---|---|
@@ -445,3 +445,5 @@ Deux captures du compte Zenodo du porteur montrent la version v0.3.0 publiée le
 Réservation INT-APP-GOEPS-0001 le 2026-12-08 sur demande explicite du porteur : portail GoEPS trilingue sur go-eps.space, servi par le service Railway V3 existant ; v3.go-eps.space, v2.go-eps.space et endurance.go-eps.space inchangés. Aucun moteur, catalogue, jeu de données ou résultat scientifique modifié. État : INTERVENTION HUMAINE — PR #85 (CI verte), puis commande de démarrage et domaines Railway, puis DNS.
 
 Réservation INT-APP-GOEPS-0002 le 2026-12-08 : enregistrement de la mise en production du portail sur Cloudflare et mise à jour des guides. État : EN COURS.
+
+Clôture INT-APP-GOEPS-0002 (rev169) : portail en production sur https://go-eps.space, servi par Cloudflare (Worker `goeps`, branche `deploy/goeps-portal`, dossier `goeps-public/`). Recette G6 réussie : HTTPS, fichiers identiques à l’archive, 404 trilingue, en-têtes de sécurité, `www` en 301, v2/v3/endurance inchangés sur Railway, WebKit/Chromium/Firefox, 0 violation axe. Web Analytics désactivé. Guides : `docs/GOEPS_CLOUDFLARE.md`, `docs/GOEPS_PORTAL.md`. Version Railway (PR #85) inactive. État : ACQUIS TECHNIQUE VÉRIFIÉ. Aucun statut scientifique modifié.

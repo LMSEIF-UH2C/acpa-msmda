@@ -1,24 +1,16 @@
 {
   "schema_version": 1,
-  "revision": 168,
+  "revision": 169,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": {
-    "actor": "interactive_assistant",
-    "intervention_id": "INT-APP-GOEPS-0002",
-    "task_id": "A8-GOEPS",
-    "acquired_utc": "2026-12-08T09:24:00Z",
-    "base_head": "b6f1705cf57d59c8730f54fcdb0c84289c014cbb",
-    "run_refs": [],
-    "resume_note": "Mise à jour du registre et des guides après la mise en production du portail GoEPS sur Cloudflare (Worker goeps, branche deploy/goeps-portal), sur demande explicite du porteur du 08/12/2026. Aucun moteur, algorithme, catalogue, jeu de données ou résultat scientifique modifié."
-  },
+  "lock": null,
   "last_handoff": {
     "actor": "interactive_assistant",
-    "intervention_id": "INT-APP-GOEPS-0001",
+    "intervention_id": "INT-APP-GOEPS-0002",
     "completed": "2026-12-08",
-    "summary": "Portail GoEPS développé et testé (PR #85 vers deploy/v030-preview, CI verte : 370 tests, recette Chromium/WebKit/Firefox, routage par domaine). Fusion, commande de démarrage Railway, domaines personnalisés et DNS en attente d’actions du porteur. Aucun changement scientifique. Verrou libre.",
-    "next_application_task": "A8-GOEPS (G4-G6 après actions du porteur)",
+    "summary": "Portail GoEPS en production sur https://go-eps.space, servi par Cloudflare (Worker goeps, branche deploy/goeps-portal, dossier goeps-public). Recette G6 réussie (WebKit, Chromium, Firefox, 0 violation axe, fichiers identiques à l’archive). www en 301, v2/v3/endurance inchangés sur Railway, Web Analytics désactivé. Guides docs/GOEPS_PORTAL.md et docs/GOEPS_CLOUDFLARE.md mis à jour (be1f424). Aucun changement scientifique ni Railway. Verrou libre.",
+    "next_application_task": "A8-GOEPS : vérification iPhone par le porteur (facultative) ; aucune autre action requise",
     "run_refs": []
   },
   "priority_queue": [],
@@ -586,16 +578,16 @@
       },
       {
         "id": "A8-GOEPS",
-        "status": "IN_PROGRESS",
+        "status": "TECH_VERIFIED",
         "deps": [],
-        "scope": "Portail général GoEPS trilingue (FR/AR/EN) servi par le service Railway V3 existant selon le domaine ; V3 inchangée sur v3.go-eps.space ; aucune modification scientifique.",
+        "scope": "Portail général GoEPS trilingue (FR/AR/EN) sur go-eps.space, site statique servi par Cloudflare (Worker goeps, branche deploy/goeps-portal) ; V2, V3 et Endurance inchangées sur Railway ; aucune modification scientifique. Version Railway (PR #85) fusionnée mais inactive, conservée en repli.",
         "request": {
           "authority": "project_owner",
           "recorded_utc": "2026-12-08T01:17:09Z",
           "statement": "Réalisation complète du portail GoEPS jusqu’à sa mise en production, autonomie technique déléguée dans ce périmètre."
         },
-        "evidence": "https://github.com/LMSEIF-UH2C/acpa-msmda/pull/85 ; docs/GOEPS_PORTAL.md",
-        "next": "Porteur : fusionner PR #85 ; Railway V3 : commande de démarrage goeps_app.py et domaines go-eps.space/www ; DNS apex (ALIAS Nominalia ou serveurs de noms Cloudflare). Puis recette G6 en production."
+        "evidence": "https://go-eps.space ; branche deploy/goeps-portal (df49c86, a1e1329, 4eb8b9d, be1f424) ; docs/GOEPS_CLOUDFLARE.md ; docs/GOEPS_PORTAL.md ; PR #85",
+        "next": "Mise en production et recette G6 terminées le 2026-12-08. Vérification visuelle sur iPhone par le porteur. Mises à jour futures : goeps-public/ sur deploy/goeps-portal."
       }
     ],
     "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",

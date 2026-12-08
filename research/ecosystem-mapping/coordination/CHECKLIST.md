@@ -1,6 +1,6 @@
 # Checklist de coordination — 29/11/2026
-Révision courante 165; [état machine](ETAT.json) faisant foi. [Règles](README.md) · [Journal](JOURNAL.md).
-**Verrou : libre — rev165 ; rapport final remis, réserves archive et recherche distinctes.** [Dossier de passage](../GATE_VALIDATION_EQUIPE_V01.md).
+Révision courante 166; [état machine](ETAT.json) faisant foi. [Règles](README.md) · [Journal](JOURNAL.md).
+**Verrou : INT-APP-GOEPS-0001 (interactive_assistant) — rev166 ; tâche A8-GOEPS, portail GoEPS en cours.**
 14 acquis techniques, 5 interventions humaines, 5 bloqués. Récupération historique terminée au périmètre disponible; proposition de limitation à approuver, aucun passage confirmatoire autorisé.
 | ID | Phase | Jalon | État | Responsable | Dépendances | Preuve / suite |
 |---|---:|---|---|---|---|---|
@@ -439,3 +439,7 @@ Deux captures du compte Zenodo du porteur montrent la version v0.3.0 publiée le
 
 ## Rev165 — rapport final illustré de clôture applicative et synthèse exploratoire (30/11/2026)
 À la demande du porteur, production de deux livrables remis dans la conversation : ACPA_MSMDA_Rapport_final_2026-11-30.pdf (20 pages A4, rendu contrôlé) et ACPA_MSMDA_Rapport_final_2026-11-30.md (texte, tableaux, schémas Mermaid et liens). La base documentaire est figée au commit e8402fa404eda48af99b809bbf3834d80a50d6ab, rev164 ; 50 références et preuves reliées aux audits, aux workflows et aux DOI. Huit figures numérotées : filiation E5/E6, flux historique réconcilié, chaîne méthodologique, couverture observée des pilotes, unités proposées 10D/97P, évolution de la logique algorithmique (mise en forme fidèle au principe retenu par le porteur), comparaison fictive I/P/E et chronologie des versions. Le rapport distingue 45 676 enregistrements sources, 40 759 après dédoublonnage, 2 466 fiches historiques ; accord historique entre IA après correction rétrospective et non accord humain ; limites de rejeu, identités non arbitrées, contribution méthodologique et abstention ASC-01, intégrité sémantique ASC-02, diagnostic/rétroaction ASC-03. Recettes techniques par SHA exact, 357 tests distincts et 1785 exécutions sur release, R 29/29, publication GitHub/Zenodo v0.3.0. Le manuscrit V191 est référencé via la matrice F2 réconciliée, sans nouvelle relecture privée ni attribution des effets aux logiciels. Le PDF et MD complets sont remis localement, non déposés sur GitHub dans cette intervention ; le rapport maître reste append-only. Nouvelle tentative d'accès à la notice Zenodo et à DataCite indisponible ; réserve d'archive maintenue. Ce bilan finalise le document de développement, pas l'article confirmatoire. Aucun changement des gates scientifiques, ni du code, des releases, DOI, branches opérationnelles ou droits. Verrou libre.
+
+
+## Piste application — A8-GOEPS (portail général)
+Réservation INT-APP-GOEPS-0001 le 2026-12-08 sur demande explicite du porteur : portail GoEPS trilingue sur go-eps.space, servi par le service Railway V3 existant ; v3.go-eps.space, v2.go-eps.space et endurance.go-eps.space inchangés. Aucun moteur, catalogue, jeu de données ou résultat scientifique modifié. État : EN COURS.

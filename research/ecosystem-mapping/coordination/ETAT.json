@@ -1,10 +1,18 @@
 {
   "schema_version": 1,
-  "revision": 165,
+  "revision": 166,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": null,
+  "lock": {
+    "actor": "interactive_assistant",
+    "intervention_id": "INT-APP-GOEPS-0001",
+    "task_id": "A8-GOEPS",
+    "acquired_utc": "2026-12-08T01:17:09Z",
+    "base_head": "728269153e47fe9e2d42f2100f046868593f520c",
+    "run_refs": [],
+    "resume_note": "Portail GoEPS (go-eps.space) intégré au projet V3 sur demande explicite du porteur du 08/12/2026 : G1 vérification, G2 développement, G3 tests, G4 déploiement sur le service Railway V3 existant, G5 domaine et DNS, G6 recette. Aucun moteur, algorithme, catalogue, jeu de données ou résultat scientifique modifié."
+  },
   "last_handoff": {
     "actor": "interactive_assistant",
     "intervention_id": "INT-APP-FINAL-REPORT-0015",
@@ -575,6 +583,19 @@
         "scope": "Synthèse documentaire illustrée de clôture applicative et développement méthodologique exploratoire; sans validation empirique nouvelle.",
         "evidence": "PDF et MD remis au porteur dans la conversation, source rev164; registre et rapport maître rev165.",
         "next": "Validation éditoriale du porteur; contrôle indépendant de l'archive Zenodo si accessible; article confirmatoire distinct."
+      },
+      {
+        "id": "A8-GOEPS",
+        "status": "IN_PROGRESS",
+        "deps": [],
+        "scope": "Portail général GoEPS trilingue (FR/AR/EN) servi par le service Railway V3 existant selon le domaine ; V3 inchangée sur v3.go-eps.space ; aucune modification scientifique.",
+        "request": {
+          "authority": "project_owner",
+          "recorded_utc": "2026-12-08T01:17:09Z",
+          "statement": "Réalisation complète du portail GoEPS jusqu’à sa mise en production, autonomie technique déléguée dans ce périmètre."
+        },
+        "evidence": "pending",
+        "next": "G1 à G6"
       }
     ],
     "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",

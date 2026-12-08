@@ -1,0 +1,10 @@
+// Portail GoEPS (go-eps.space) : site statique servi par Cloudflare Workers.
+// Les fichiers publics sont dans goeps-public ; la page 404.html est servie pour toute adresse inconnue.
+{
+  "name": "goeps",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./goeps-public",
+    "not_found_handling": "404-page"
+  }
+}

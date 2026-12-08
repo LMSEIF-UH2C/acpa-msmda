@@ -1,6 +1,6 @@
 # Checklist de coordination — 29/11/2026
-Révision courante 169; [état machine](ETAT.json) faisant foi. [Règles](README.md) · [Journal](JOURNAL.md).
-**Verrou : libre — rev169 ; A8-GOEPS acquis technique vérifié, portail GoEPS en production sur https://go-eps.space (Cloudflare).**
+Révision courante 170; [état machine](ETAT.json) faisant foi. [Règles](README.md) · [Journal](JOURNAL.md).
+**Verrou : INT-APP-GOEPS-0003 (interactive_assistant) — rev170 ; tâche A8-GOEPS, inscription de la vérification iPhone.**
 14 acquis techniques, 5 interventions humaines, 5 bloqués. Récupération historique terminée au périmètre disponible; proposition de limitation à approuver, aucun passage confirmatoire autorisé.
 | ID | Phase | Jalon | État | Responsable | Dépendances | Preuve / suite |
 |---|---:|---|---|---|---|---|

@@ -1,10 +1,18 @@
 {
   "schema_version": 1,
-  "revision": 169,
+  "revision": 170,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": null,
+  "lock": {
+    "actor": "interactive_assistant",
+    "intervention_id": "INT-APP-GOEPS-0003",
+    "task_id": "A8-GOEPS",
+    "acquired_utc": "2026-12-08T09:29:00Z",
+    "base_head": "d1dfa5eaa376bfa46b27dd16b34a46782f96e8f2",
+    "run_refs": [],
+    "resume_note": "Inscription de la vérification visuelle sur iPhone déclarée par le porteur le 08/12/2026. Documentation seule."
+  },
   "last_handoff": {
     "actor": "interactive_assistant",
     "intervention_id": "INT-APP-GOEPS-0002",

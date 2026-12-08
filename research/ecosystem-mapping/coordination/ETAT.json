@@ -1,24 +1,16 @@
 {
   "schema_version": 1,
-  "revision": 166,
+  "revision": 167,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": {
-    "actor": "interactive_assistant",
-    "intervention_id": "INT-APP-GOEPS-0001",
-    "task_id": "A8-GOEPS",
-    "acquired_utc": "2026-12-08T01:17:09Z",
-    "base_head": "728269153e47fe9e2d42f2100f046868593f520c",
-    "run_refs": [],
-    "resume_note": "Portail GoEPS (go-eps.space) intégré au projet V3 sur demande explicite du porteur du 08/12/2026 : G1 vérification, G2 développement, G3 tests, G4 déploiement sur le service Railway V3 existant, G5 domaine et DNS, G6 recette. Aucun moteur, algorithme, catalogue, jeu de données ou résultat scientifique modifié."
-  },
+  "lock": null,
   "last_handoff": {
     "actor": "interactive_assistant",
-    "intervention_id": "INT-APP-FINAL-REPORT-0015",
-    "completed": "2026-11-30",
-    "summary": "Rapport final illustré 20 pages et MD préparés sur rev164; limitations historiques/scientifiques conservées, notice API inaccessible, aucun changement applicatif ou scientifique. Verrou libre.",
-    "next_application_task": "A7",
+    "intervention_id": "INT-APP-GOEPS-0001",
+    "completed": "2026-12-08",
+    "summary": "Portail GoEPS développé et testé (PR #85 vers deploy/v030-preview, CI verte : 370 tests, recette Chromium/WebKit/Firefox, routage par domaine). Fusion, commande de démarrage Railway, domaines personnalisés et DNS en attente d’actions du porteur. Aucun changement scientifique. Verrou libre.",
+    "next_application_task": "A8-GOEPS (G4-G6 après actions du porteur)",
     "run_refs": []
   },
   "priority_queue": [],
@@ -586,7 +578,7 @@
       },
       {
         "id": "A8-GOEPS",
-        "status": "IN_PROGRESS",
+        "status": "WAIT_HUMAN",
         "deps": [],
         "scope": "Portail général GoEPS trilingue (FR/AR/EN) servi par le service Railway V3 existant selon le domaine ; V3 inchangée sur v3.go-eps.space ; aucune modification scientifique.",
         "request": {
@@ -594,8 +586,8 @@
           "recorded_utc": "2026-12-08T01:17:09Z",
           "statement": "Réalisation complète du portail GoEPS jusqu’à sa mise en production, autonomie technique déléguée dans ce périmètre."
         },
-        "evidence": "pending",
-        "next": "G1 à G6"
+        "evidence": "https://github.com/LMSEIF-UH2C/acpa-msmda/pull/85 ; docs/GOEPS_PORTAL.md",
+        "next": "Porteur : fusionner PR #85 ; Railway V3 : commande de démarrage goeps_app.py et domaines go-eps.space/www ; DNS apex (ALIAS Nominalia ou serveurs de noms Cloudflare). Puis recette G6 en production."
       }
     ],
     "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",

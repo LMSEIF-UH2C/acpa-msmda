@@ -1,6 +1,6 @@
 # Checklist de coordination — 29/11/2026
-Révision courante 166; [état machine](ETAT.json) faisant foi. [Règles](README.md) · [Journal](JOURNAL.md).
-**Verrou : INT-APP-GOEPS-0001 (interactive_assistant) — rev166 ; tâche A8-GOEPS, portail GoEPS en cours.**
+Révision courante 167; [état machine](ETAT.json) faisant foi. [Règles](README.md) · [Journal](JOURNAL.md).
+**Verrou : libre — rev167 ; A8-GOEPS en attente d’actions du porteur (fusion PR #85, Railway, DNS).**
 14 acquis techniques, 5 interventions humaines, 5 bloqués. Récupération historique terminée au périmètre disponible; proposition de limitation à approuver, aucun passage confirmatoire autorisé.
 | ID | Phase | Jalon | État | Responsable | Dépendances | Preuve / suite |
 |---|---:|---|---|---|---|---|
@@ -442,4 +442,4 @@ Deux captures du compte Zenodo du porteur montrent la version v0.3.0 publiée le
 
 
 ## Piste application — A8-GOEPS (portail général)
-Réservation INT-APP-GOEPS-0001 le 2026-12-08 sur demande explicite du porteur : portail GoEPS trilingue sur go-eps.space, servi par le service Railway V3 existant ; v3.go-eps.space, v2.go-eps.space et endurance.go-eps.space inchangés. Aucun moteur, catalogue, jeu de données ou résultat scientifique modifié. État : EN COURS.
+Réservation INT-APP-GOEPS-0001 le 2026-12-08 sur demande explicite du porteur : portail GoEPS trilingue sur go-eps.space, servi par le service Railway V3 existant ; v3.go-eps.space, v2.go-eps.space et endurance.go-eps.space inchangés. Aucun moteur, catalogue, jeu de données ou résultat scientifique modifié. État : INTERVENTION HUMAINE — PR #85 (CI verte), puis commande de démarrage et domaines Railway, puis DNS.

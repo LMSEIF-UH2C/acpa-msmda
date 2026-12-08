@@ -1,0 +1,69 @@
+name: F6 pinned dual-version non-regression
+on:
+  push:
+    branches: [research/ecosystem-mapping-pilot]
+    paths:
+      - 'research/ecosystem-mapping/f6/check_contexts.py'
+      - '.github/workflows/research-f6-non-regression.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify both versions in independent clones
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/f6"
+          out="$base/evidence"
+          mkdir -p "$out"
+          harness="$PWD/research/ecosystem-mapping/f6/check_contexts.py"
+          stable=b4727bf9f200ee58c7b0920f9f153ef4ae05127d
+          candidate=09420373213e10951d2fca6239b480022c0a021c
+          git ls-tree -r "$stable" > "$out/stable-tree.txt"
+          git ls-tree -r "$candidate" > "$out/candidate-tree.txt"
+          git diff --name-status "$stable" "$candidate" > "$out/diff.txt"
+          failed=0
+          for mode in stable candidate; do
+            if [ "$mode" = stable ]; then sha="$stable"; else sha="$candidate"; fi
+            git clone --no-hardlinks --no-checkout "$PWD" "$base/$mode"
+            git -C "$base/$mode" checkout --detach "$sha"
+            test "$(git -C "$base/$mode" rev-parse HEAD)" = "$sha"
+            python -m venv "$base/venv-$mode"
+            py="$base/venv-$mode/bin/python"
+            "$py" -m pip install -r "$base/$mode/requirements.txt" > "$out/$mode-install.log" 2>&1
+            "$py" -m pip check
+            "$py" -m pip freeze > "$out/$mode-packages.txt"
+            sha256sum "$base/$mode/requirements.txt" > "$out/$mode-requirements.sha256"
+            (cd "$base/$mode" && env ACPA_EXPERIMENTAL_ECOSYSTEM=0 ACPA_EXPERIMENTAL_INTERNAL_REVIEW=0 "$py" -m unittest discover -s tests -p 'test_*.py' -v) > "$out/$mode-tests.log" 2>&1 || failed=1
+            tail -n 6 "$out/$mode-tests.log"
+            (cd "$base/$mode" && "$py" "$harness" "$base/$mode" "$mode" "$out") || failed=1
+            # Identical candidate AppTest harness on each pinned source: fix runner-clock fixture
+            # only in copied harness, not in either application.
+            git -C "$base/$mode" diff --exit-code
+            git -C "$base/$mode" diff --cached --exit-code
+          done
+          for mode in stable candidate; do
+            sed "s@ROOT = Path(__file__).resolve().parents\[1\]@ROOT = Path('$base/$mode')@" "$base/candidate/scripts/check_release_flows.py" > "$out/$mode-flows.py"
+            grep -F "ROOT = Path('$base/$mode')" "$out/$mode-flows.py"
+            (cd "$base/$mode" && env ACPA_EXPERIMENTAL_ECOSYSTEM=0 ACPA_EXPERIMENTAL_INTERNAL_REVIEW=0 "$base/venv-$mode/bin/python" "$out/$mode-flows.py" --output "$out/$mode-flows.json") > "$out/$mode-flows.log" 2>&1 || failed=1
+            tail -n 5 "$out/$mode-flows.log"
+          done
+          diff -u "$out/stable-historical.json" "$out/candidate-historical.json" > "$out/historical-comparison.diff" || failed=1
+          if [ "$failed" = 0 ]; then echo "F6_NON_REGRESSION_PASS"; fi
+          exit "$failed"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: f6-dual-version-evidence
+          path: ${{ runner.temp }}/f6/evidence/

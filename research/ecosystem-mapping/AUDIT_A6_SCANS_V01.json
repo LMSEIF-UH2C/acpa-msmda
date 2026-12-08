@@ -1,0 +1,813 @@
+{
+  "date": "2026-11-28",
+  "status": "FINDINGS_AND_HARNESS_ERROR",
+  "source_run": 46195713403,
+  "scan_summary": {
+    "utc": "2026-11-28T22:15:27.774926+00:00",
+    "commit": "5750a31ae63e686dc22154ba4828181b1634ed53",
+    "requirements_sha256": "4b5a15a917f3a53c01dfa0aae76549d28ce309fed7e12bbd2a884ec4f76c03a2",
+    "reachable_refs": 88,
+    "reachable_commits": 757,
+    "shallow": "false",
+    "limits": [
+      "reachable fetched refs only; not deleted refs or external storage",
+      "pattern scanner may miss secrets",
+      "pinned requirements list only; no dependency resolution, no OS or runtime audit",
+      "advisory source PyPI; time-dependent"
+    ],
+    "secret_scan": {
+      "tool": "gitleaks",
+      "version": "8.30.1",
+      "returncode": 0,
+      "status": "NO_MATCHES_IN_SCANNED_HISTORY",
+      "findings": 0,
+      "rule_counts": {}
+    },
+    "dependency_scan": {
+      "tool": "pip-audit",
+      "version": "2.10.1",
+      "returncode": 1,
+      "status": "ADVISORIES_FOUND",
+      "declared_packages": 43,
+      "audited_packages": 43,
+      "missing_or_skipped": [],
+      "findings": [
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-2249",
+          "fix_versions": [
+            "12.1.1"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-2250",
+          "fix_versions": [
+            "12.2.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-165",
+          "fix_versions": [
+            "12.2.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-2251",
+          "fix_versions": [
+            "12.2.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-2874",
+          "fix_versions": [
+            "12.2.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-2252",
+          "fix_versions": [
+            "12.2.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-165",
+          "fix_versions": [
+            "12.2.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-2250",
+          "fix_versions": [
+            "12.2.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-2253",
+          "fix_versions": [
+            "12.3.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-2251",
+          "fix_versions": [
+            "12.2.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-2255",
+          "fix_versions": [
+            "12.3.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-2257",
+          "fix_versions": [
+            "12.3.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-2256",
+          "fix_versions": [
+            "12.3.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-2254",
+          "fix_versions": [
+            "12.3.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-2252",
+          "fix_versions": [
+            "12.2.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-2249",
+          "fix_versions": [
+            "12.1.1"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-2874",
+          "fix_versions": [
+            "12.2.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-3453",
+          "fix_versions": [
+            "12.3.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-3451",
+          "fix_versions": [
+            "12.3.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-3493",
+          "fix_versions": [
+            "12.3.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-2254",
+          "fix_versions": [
+            "12.3.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-2253",
+          "fix_versions": [
+            "12.3.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-2256",
+          "fix_versions": [
+            "12.3.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-2255",
+          "fix_versions": [
+            "12.3.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-3454",
+          "fix_versions": [
+            "12.3.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-3451",
+          "fix_versions": [
+            "12.3.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-3494",
+          "fix_versions": [
+            "12.3.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-3495",
+          "fix_versions": [
+            "12.3.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-3496",
+          "fix_versions": [
+            "12.3.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-3453",
+          "fix_versions": [
+            "12.3.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-3454",
+          "fix_versions": [
+            "12.3.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-3495",
+          "fix_versions": [
+            "12.3.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-3496",
+          "fix_versions": [
+            "12.3.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-3494",
+          "fix_versions": [
+            "12.3.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-3493",
+          "fix_versions": [
+            "12.3.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-4327",
+          "fix_versions": [
+            "13.0.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-4328",
+          "fix_versions": [
+            "13.0.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-4326",
+          "fix_versions": [
+            "13.0.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-4339",
+          "fix_versions": [
+            "13.0.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-4340",
+          "fix_versions": [
+            "13.0.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-4343",
+          "fix_versions": [
+            "13.0.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-4334",
+          "fix_versions": [
+            "13.0.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-4337",
+          "fix_versions": [
+            "13.0.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-4341",
+          "fix_versions": [
+            "13.0.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-4330",
+          "fix_versions": [
+            "13.0.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-4338",
+          "fix_versions": [
+            "13.0.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-4335",
+          "fix_versions": [
+            "13.0.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-4336",
+          "fix_versions": [
+            "13.0.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-4331",
+          "fix_versions": [
+            "13.0.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-4332",
+          "fix_versions": [
+            "13.0.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-4329",
+          "fix_versions": [
+            "13.0.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-4342",
+          "fix_versions": [
+            "13.0.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "PYSEC-2026-4363",
+          "fix_versions": [
+            "13.0.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "CVE-2026-112895",
+          "fix_versions": [
+            "13.0.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "CVE-2026-112400",
+          "fix_versions": [
+            "13.0.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "CVE-2026-112897",
+          "fix_versions": [
+            "13.0.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "CVE-2026-112395",
+          "fix_versions": [
+            "13.0.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "CVE-2026-112404",
+          "fix_versions": [
+            "13.0.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "CVE-2026-112899",
+          "fix_versions": [
+            "13.0.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "CVE-2026-112900",
+          "fix_versions": [
+            "13.0.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "CVE-2026-112893",
+          "fix_versions": [
+            "13.0.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "CVE-2026-112891",
+          "fix_versions": [
+            "13.0.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "CVE-2026-112390",
+          "fix_versions": [
+            "13.0.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "CVE-2026-112401",
+          "fix_versions": [
+            "13.0.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "CVE-2026-112391",
+          "fix_versions": [
+            "13.0.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "CVE-2026-112894",
+          "fix_versions": [
+            "13.0.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "CVE-2026-112406",
+          "fix_versions": [
+            "13.0.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "CVE-2026-112399",
+          "fix_versions": [
+            "13.0.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "CVE-2026-112892",
+          "fix_versions": [
+            "13.0.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "CVE-2026-112393",
+          "fix_versions": [
+            "13.0.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "CVE-2026-96638",
+          "fix_versions": [
+            "13.0.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "CVE-2026-96640",
+          "fix_versions": [
+            "13.0.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "CVE-2026-96778",
+          "fix_versions": [
+            "13.0.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "GHSA-78g4-xqwv-q3g8",
+          "fix_versions": [
+            "13.0.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "CVE-2026-128067",
+          "fix_versions": [
+            "13.0.0"
+          ]
+        },
+        {
+          "package": "pillow",
+          "version": "11.3.0",
+          "id": "CVE-2026-128066",
+          "fix_versions": [
+            "13.0.0"
+          ]
+        },
+        {
+          "package": "streamlit",
+          "version": "1.52.0",
+          "id": "PYSEC-2026-2285",
+          "fix_versions": [
+            "1.54.0"
+          ]
+        },
+        {
+          "package": "streamlit",
+          "version": "1.52.0",
+          "id": "PYSEC-2026-212",
+          "fix_versions": [
+            "1.53.1"
+          ]
+        },
+        {
+          "package": "streamlit",
+          "version": "1.52.0",
+          "id": "PYSEC-2026-2285",
+          "fix_versions": [
+            "1.54.0"
+          ]
+        },
+        {
+          "package": "streamlit",
+          "version": "1.52.0",
+          "id": "PYSEC-2026-212",
+          "fix_versions": [
+            "1.53.1"
+          ]
+        }
+      ]
+    }
+  },
+  "distinct_package_advisory_ids": 61,
+  "raw_advisory_rows": 80,
+  "distinct_by_package": {
+    "pillow": 59,
+    "streamlit": 2
+  },
+  "advisory_count_limit": "IDs are not necessarily distinct underlying vulnerabilities; cross-ID aliases and exploitability not adjudicated.",
+  "artifacts": [
+    {
+      "id": 15282899752,
+      "reported_sha256": "88adea68e96518b35ec26c212cb1911a7f87f0d4258ecf8ae9f02335defe1e28"
+    },
+    {
+      "id": 15284035138,
+      "reported_sha256": "de76f86f7c3e0d440c48ff74caf75506534af3a8a49984929c01610bb5befa3b"
+    }
+  ],
+  "archive_hashes_recomputed": false,
+  "isolated_tests": {
+    "context": "PASS_BOUNDED_TWO_APPTEST_INSTANCES",
+    "feedback": {
+      "same_session_duplicate_rejected": true,
+      "separate_session_accepted": true,
+      "aggregate": 2
+    },
+    "excel": {
+      "pass": 9
+    },
+    "photo": {
+      "pass": 2
+    },
+    "longitudinal": {
+      "status": "IMPORT_ERROR",
+      "error": "ModuleNotFoundError: No module named acpa_msmda"
+    },
+    "remaining": [
+      "test_journal_backup.py",
+      "test_experimental_ecosystem.py"
+    ],
+    "remaining_status": "NOT_RUN_IN_FOCUSED_JOB"
+  },
+  "candidate": {
+    "commit": "523c00c3ba2aa8f9a2850ceef6c7c6a83dc70c7b",
+    "requirements_unchanged": true,
+    "pillow": "13.0.0",
+    "streamlit": "1.67.0",
+    "rejected_minimum_pair": "Streamlit 1.54.0 declares Pillow <13",
+    "upstream_metadata": [
+      "https://github.com/streamlit/streamlit/blob/1.54.0/lib/pyproject.toml",
+      "https://github.com/streamlit/streamlit/blob/1.67.0/lib/pyproject.toml",
+      "https://pypi.org/project/pillow/13.0.0/"
+    ],
+    "scope": "Separate virtual environment Python 3.12/3.14, pip check, freeze, independent dependency scan and full suite. Streamlit 1.67 introduces ASGI dependencies; no compatibility assumed, actual browser regression still needed before adoption.",
+    "runs": [
+      {
+        "id": 46196842215,
+        "name": "Independent R validation",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46196842215"
+      },
+      {
+        "id": 46196842191,
+        "name": "Mobile navigation REC-Y002",
+        "status": "in_progress",
+        "conclusion": null,
+        "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46196842191"
+      },
+      {
+        "id": 46196842184,
+        "name": "Tests ACPA MSMDA",
+        "status": "in_progress",
+        "conclusion": null,
+        "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46196842184"
+      },
+      {
+        "id": 46196842194,
+        "name": "Public web demo",
+        "status": "in_progress",
+        "conclusion": null,
+        "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46196842194"
+      },
+      {
+        "id": 46196838316,
+        "name": "A6 candidate dependency upgrade",
+        "status": "in_progress",
+        "conclusion": null,
+        "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46196838316"
+      },
+      {
+        "id": 46196838220,
+        "name": "A6 isolated security verification",
+        "status": "completed",
+        "conclusion": "failure",
+        "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46196838220"
+      }
+    ]
+  },
+  "previous_runs": [
+    {
+      "id": 46195718321,
+      "name": "Independent R validation",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46195718321"
+    },
+    {
+      "id": 46195718331,
+      "name": "Public web demo",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46195718331"
+    },
+    {
+      "id": 46195718342,
+      "name": "Tests ACPA MSMDA",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46195718342"
+    },
+    {
+      "id": 46195718403,
+      "name": "Mobile navigation REC-Y002",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46195718403"
+    },
+    {
+      "id": 46195713403,
+      "name": "A6 isolated security verification",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/LMSEIF-UH2C/acpa-msmda/actions/runs/46195713403"
+    }
+  ]
+}

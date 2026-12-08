@@ -398,3 +398,7 @@ Deux captures du compte Zenodo du porteur montrent la version v0.3.0 publiée le
 
 ## Rev170 — réservation A8-GOEPS, vérification iPhone (2026-12-08)
 2026-12-08T09:29:00Z · interactive_assistant · INT-APP-GOEPS-0003 · tâche A8-GOEPS. Demande explicite du porteur : inscrire sa vérification visuelle du portail sur iPhone. HEAD de départ d1dfa5eaa376bfa46b27dd16b34a46782f96e8f2 ; verrou libre rev169.
+
+
+## Rev171 — vérification iPhone enregistrée, A8-GOEPS clos, verrou libéré (2026-12-08)
+2026-12-08T09:30:00Z · interactive_assistant · INT-APP-GOEPS-0003. Le porteur déclare avoir vérifié le portail https://go-eps.space sur iPhone. Vérification déclarée, sans capture versée au dépôt. A8-GOEPS reste TECH_VERIFIED et est clos. Verrou libéré.

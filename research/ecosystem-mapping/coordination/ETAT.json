@@ -1,24 +1,16 @@
 {
   "schema_version": 1,
-  "revision": 170,
+  "revision": 171,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": {
-    "actor": "interactive_assistant",
-    "intervention_id": "INT-APP-GOEPS-0003",
-    "task_id": "A8-GOEPS",
-    "acquired_utc": "2026-12-08T09:29:00Z",
-    "base_head": "d1dfa5eaa376bfa46b27dd16b34a46782f96e8f2",
-    "run_refs": [],
-    "resume_note": "Inscription de la vérification visuelle sur iPhone déclarée par le porteur le 08/12/2026. Documentation seule."
-  },
+  "lock": null,
   "last_handoff": {
     "actor": "interactive_assistant",
-    "intervention_id": "INT-APP-GOEPS-0002",
+    "intervention_id": "INT-APP-GOEPS-0003",
     "completed": "2026-12-08",
-    "summary": "Portail GoEPS en production sur https://go-eps.space, servi par Cloudflare (Worker goeps, branche deploy/goeps-portal, dossier goeps-public). Recette G6 réussie (WebKit, Chromium, Firefox, 0 violation axe, fichiers identiques à l’archive). www en 301, v2/v3/endurance inchangés sur Railway, Web Analytics désactivé. Guides docs/GOEPS_PORTAL.md et docs/GOEPS_CLOUDFLARE.md mis à jour (be1f424). Aucun changement scientifique ni Railway. Verrou libre.",
-    "next_application_task": "A8-GOEPS : vérification iPhone par le porteur (facultative) ; aucune autre action requise",
+    "summary": "Vérification visuelle du portail GoEPS sur iPhone déclarée effectuée par le porteur le 08/12/2026, enregistrée. A8-GOEPS clos : portail en production sur https://go-eps.space (Cloudflare). Aucun changement scientifique ni Railway. Verrou libre.",
+    "next_application_task": "Aucune pour A8-GOEPS ; prochaine tâche selon décision du porteur",
     "run_refs": []
   },
   "priority_queue": [],
@@ -595,7 +587,7 @@
           "statement": "Réalisation complète du portail GoEPS jusqu’à sa mise en production, autonomie technique déléguée dans ce périmètre."
         },
         "evidence": "https://go-eps.space ; branche deploy/goeps-portal (df49c86, a1e1329, 4eb8b9d, be1f424) ; docs/GOEPS_CLOUDFLARE.md ; docs/GOEPS_PORTAL.md ; PR #85",
-        "next": "Mise en production et recette G6 terminées le 2026-12-08. Vérification visuelle sur iPhone par le porteur. Mises à jour futures : goeps-public/ sur deploy/goeps-portal."
+        "next": "Clos le 2026-12-08 : mise en production, recette G6 et vérification iPhone du porteur faites. Mises à jour futures : goeps-public/ sur deploy/goeps-portal (voir docs/GOEPS_CLOUDFLARE.md)."
       }
     ],
     "integration_commit": "09420373213e10951d2fca6239b480022c0a021c",

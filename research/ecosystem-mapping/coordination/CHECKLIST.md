@@ -1,6 +1,6 @@
 # Checklist de coordination — 29/11/2026
-Révision courante 170; [état machine](ETAT.json) faisant foi. [Règles](README.md) · [Journal](JOURNAL.md).
-**Verrou : INT-APP-GOEPS-0003 (interactive_assistant) — rev170 ; tâche A8-GOEPS, inscription de la vérification iPhone.**
+Révision courante 171; [état machine](ETAT.json) faisant foi. [Règles](README.md) · [Journal](JOURNAL.md).
+**Verrou : libre — rev171 ; A8-GOEPS clos, portail GoEPS en production sur https://go-eps.space (Cloudflare), vérifié sur iPhone par le porteur.**
 14 acquis techniques, 5 interventions humaines, 5 bloqués. Récupération historique terminée au périmètre disponible; proposition de limitation à approuver, aucun passage confirmatoire autorisé.
 | ID | Phase | Jalon | État | Responsable | Dépendances | Preuve / suite |
 |---|---:|---|---|---|---|---|
@@ -447,3 +447,5 @@ Réservation INT-APP-GOEPS-0001 le 2026-12-08 sur demande explicite du porteur :
 Réservation INT-APP-GOEPS-0002 le 2026-12-08 : enregistrement de la mise en production du portail sur Cloudflare et mise à jour des guides. État : EN COURS.
 
 Clôture INT-APP-GOEPS-0002 (rev169) : portail en production sur https://go-eps.space, servi par Cloudflare (Worker `goeps`, branche `deploy/goeps-portal`, dossier `goeps-public/`). Recette G6 réussie : HTTPS, fichiers identiques à l’archive, 404 trilingue, en-têtes de sécurité, `www` en 301, v2/v3/endurance inchangés sur Railway, WebKit/Chromium/Firefox, 0 violation axe. Web Analytics désactivé. Guides : `docs/GOEPS_CLOUDFLARE.md`, `docs/GOEPS_PORTAL.md`. Version Railway (PR #85) inactive. État : ACQUIS TECHNIQUE VÉRIFIÉ. Aucun statut scientifique modifié.
+
+Vérification visuelle sur iPhone déclarée effectuée par le porteur le 2026-12-08 (INT-APP-GOEPS-0003, rev171). A8-GOEPS clos.

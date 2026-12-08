@@ -1,10 +1,18 @@
 {
   "schema_version": 1,
-  "revision": 167,
+  "revision": 168,
   "branch": "research/ecosystem-mapping-pilot",
   "scientific_version": "0.1.58",
   "scientific_baseline_commit": "c7da29efe69974ebc365dbf0aa942f95ec5846df",
-  "lock": null,
+  "lock": {
+    "actor": "interactive_assistant",
+    "intervention_id": "INT-APP-GOEPS-0002",
+    "task_id": "A8-GOEPS",
+    "acquired_utc": "2026-12-08T09:24:00Z",
+    "base_head": "b6f1705cf57d59c8730f54fcdb0c84289c014cbb",
+    "run_refs": [],
+    "resume_note": "Mise à jour du registre et des guides après la mise en production du portail GoEPS sur Cloudflare (Worker goeps, branche deploy/goeps-portal), sur demande explicite du porteur du 08/12/2026. Aucun moteur, algorithme, catalogue, jeu de données ou résultat scientifique modifié."
+  },
   "last_handoff": {
     "actor": "interactive_assistant",
     "intervention_id": "INT-APP-GOEPS-0001",
@@ -578,7 +586,7 @@
       },
       {
         "id": "A8-GOEPS",
-        "status": "WAIT_HUMAN",
+        "status": "IN_PROGRESS",
         "deps": [],
         "scope": "Portail général GoEPS trilingue (FR/AR/EN) servi par le service Railway V3 existant selon le domaine ; V3 inchangée sur v3.go-eps.space ; aucune modification scientifique.",
         "request": {
